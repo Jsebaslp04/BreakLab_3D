@@ -1,0 +1,23 @@
+{
+  "short_name": "BreakLab 3D",
+  "name": "BreakLab 3D - Impresiones 3D y Productos Personalizados",
+  "description": "Impresiones 3D y productos personalizados en Bogotá: figuras 3D, mugs, vasos, rompecabezas, llaveros y kits temáticos.",
+  "icons": [
+    {
+      "src": "/break_lab_favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/break_lab_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#f78fa7",
+  "display": "standalone",
+  "orientation": "portrait"
+}

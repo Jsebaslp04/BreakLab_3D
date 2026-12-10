@@ -1,0 +1,76 @@
+.snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+.snowToggleBtn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(197, 140, 147, 0.4);
+    border-radius: 9999px;
+    color: var(--secondary, #5a3c28);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(90, 60, 40, 0.12), 0 0 10px rgba(255, 255, 255, 0.8);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+.snowToggleBtn:hover {
+    background: #ffffff;
+    border-color: var(--primary, #c58c93);
+    color: var(--primary-hover, #af747b);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 22px rgba(197, 140, 147, 0.25);
+}
+
+.snowIcon {
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.snowToggleBtn:hover .snowIcon {
+    transform: rotate(45deg);
+}
+
+.statusIndicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statusInactive {
+    background: #94a3b8;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .snowToggleBtn {
+        bottom: 18px;
+        left: 16px;
+        padding: 6px 11px;
+        font-size: 0.74rem;
+        gap: 6px;
+    }
+}

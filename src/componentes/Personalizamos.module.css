@@ -1,0 +1,386 @@
+.container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-dark);
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-medium);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 1.6rem 1.5rem 2rem;
+    border-radius: 24px;
+    text-decoration: none;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15), box-shadow 0.4s ease, border-color 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    z-index: 1;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.iconWrapper {
+    background: white;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.card:hover .iconWrapper {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+    font-size: 3.2rem;
+    transition: transform 0.3s ease;
+}
+
+.imageWrapper {
+    background: white;
+    width: 100%;
+    height: 210px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    z-index: 2;
+    position: relative;
+}
+
+.card:hover .imageWrapper {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+.categoryImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover .categoryImg {
+    transform: scale(1.08);
+}
+
+.cardTitle {
+    color: var(--text-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    margin-bottom: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    z-index: 2;
+}
+
+.exploreBtn {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--secondary);
+    padding: 0.65rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card:hover .exploreBtn {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 20px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+/* Card Glow Orbs background effect */
+.card::after {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.15;
+    bottom: -40px;
+    left: -40px;
+    z-index: -1;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.6s ease;
+}
+
+.card:hover::after {
+    transform: scale(1.4) translate(15px, -15px);
+    opacity: 0.28;
+}
+
+/* Card Glow Orbs top right */
+.card::before {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    filter: blur(35px);
+    opacity: 0.12;
+    top: -30px;
+    right: -30px;
+    z-index: -1;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.6s ease;
+}
+
+.card:hover::before {
+    transform: scale(1.3) translate(-10px, 10px);
+    opacity: 0.22;
+}
+
+/* Thematic Backgrounds for Cards */
+.themePlayful {
+    background: linear-gradient(135deg, #fffdf2 0%, #fffcf0 50%, #fff6d6 100%);
+    border: 1.5px solid rgba(245, 158, 11, 0.12);
+}
+
+.themePlayful::after,
+.themePlayful::before {
+    background: #f59e0b;
+}
+
+.themePlayful:hover {
+    border-color: rgba(245, 158, 11, 0.28);
+    box-shadow: 0 20px 45px rgba(245, 158, 11, 0.14);
+}
+
+.themeRomantic {
+    background: linear-gradient(135deg, #fffcfd 0%, var(--bg-pink) 50%, var(--primary-light) 100%);
+    border: 1.5px solid var(--border-primary);
+}
+
+.themeRomantic::after,
+.themeRomantic::before {
+    background: var(--primary);
+}
+
+.themeRomantic:hover {
+    border-color: var(--primary-hover);
+    box-shadow: var(--shadow-primary);
+}
+
+.themeMasculine {
+    background: linear-gradient(135deg, #fbfdff 0%, #f4f9ff 50%, #e3f1ff 100%);
+    border: 1.5px solid rgba(14, 165, 233, 0.12);
+}
+
+.themeMasculine::after,
+.themeMasculine::before {
+    background: #0ea5e9;
+}
+
+.themeMasculine:hover {
+    border-color: rgba(14, 165, 233, 0.28);
+    box-shadow: 0 20px 45px rgba(14, 165, 233, 0.14);
+}
+
+.themeFestive {
+    background: linear-gradient(135deg, #fdfbff 0%, #fbf5ff 50%, #f2e3ff 100%);
+    border: 1.5px solid rgba(139, 92, 246, 0.12);
+}
+
+.themeFestive::after,
+.themeFestive::before {
+    background: #8b5cf6;
+}
+
+.themeFestive:hover {
+    border-color: rgba(139, 92, 246, 0.28);
+    box-shadow: 0 20px 45px rgba(139, 92, 246, 0.18);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem 1rem 4rem;
+        margin: 1.5rem auto;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 1.2rem 1rem 1.6rem;
+    }
+
+    .imageWrapper {
+        width: 100%;
+        height: 160px;
+        margin-bottom: 1.1rem;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .card {
+        padding: 0.9rem 0.75rem 1.3rem;
+        border-radius: 16px;
+    }
+
+    .imageWrapper {
+        width: 100%;
+        height: 130px;
+        margin-bottom: 0.8rem;
+        border-radius: 12px;
+    }
+
+    .cardTitle {
+        font-size: 0.98rem;
+        margin-bottom: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .exploreBtn {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.75rem;
+    }
+}
+
+
+
+.categoryLayout {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.mainContent {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.mobileCategoryBar {
+    display: none;
+    margin-bottom: 1.5rem;
+}
+
+.mobileFilterBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1.5px solid var(--primary, #c58c93);
+    border-radius: 16px;
+    color: var(--secondary, #5a3c28);
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(197, 140, 147, 0.15);
+    transition: all 0.2s ease;
+}
+
+.mobileFilterBtn:hover {
+    background: var(--primary-light, #f9f1f2);
+    border-color: var(--primary-hover, #af747b);
+}
+
+.mobileFilterIcon {
+    font-size: 1.15rem;
+}
+
+.mobileFilterText {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-dark, #3a2518);
+    font-size: 0.92rem;
+}
+
+.mobileFilterText strong {
+    color: var(--primary-hover, #af747b);
+}
+
+.mobileFilterAction {
+    font-weight: 700;
+    font-size: 0.82rem;
+    background: linear-gradient(135deg, #c58c93, #af747b);
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(197, 140, 147, 0.3);
+}
+
+@media (max-width: 991px) {
+    .categoryLayout {
+        display: block;
+    }
+
+    .mobileCategoryBar {
+        display: block;
+    }
+}
