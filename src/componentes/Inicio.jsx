@@ -467,6 +467,57 @@ export function Inicio() {
                         'figuras-3d-t-rex-product',
                         'colgador-3d-huevo-frito'
                     ],
+                    'pareja_navidad': [
+                        'esferas-navidad-nombres-flotantes-3d',
+                        'pesebre-navideno-sagrada-familia-love-3d',
+                        'adornos-navidad-jengibre-mickey-minnie-3d'
+                    ],
+                    'pareja_personalizados': [
+                        'kit-regalo-como-entrenar-a-tu-dragon',
+                        'mugs-parejas',
+                        'mug-borde-asa-dorada',
+                        'mug-blanco'
+                    ],
+                    'mama_navidad': [
+                        'pesebre-navideno-sagrada-familia-love-3d',
+                        'esferas-navidad-nombres-flotantes-3d',
+                        'colgante-navidad-huellita-mascota-3d'
+                    ],
+                    'mama_personalizados': [
+                        'kit-regalo-como-entrenar-a-tu-dragon',
+                        'mug-borde-asa-dorada',
+                        'mug-blanco'
+                    ],
+                    'papa_navidad': [
+                        'esferas-navidad-nombres-flotantes-3d',
+                        'esferas-navidenas-grinch-3d',
+                        'colgantes-navidad-santa-claus-frosty-3d'
+                    ],
+                    'papa_personalizados': [
+                        'llavero-one-piece-destapador',
+                        'mug-interior-color',
+                        'tarro-mason-jar'
+                    ],
+                    'nino_navidad': [
+                        'adornos-navidad-jengibre-mickey-minnie-3d',
+                        'esferas-navidenas-grinch-3d',
+                        'colgantes-navidad-renos-personalizados-3d'
+                    ],
+                    'nino_personalizados': [
+                        'figuras-3d-bomb-mario-bross-product',
+                        'llavero-pikachu-rectangular',
+                        'rompecabezas-super-mario'
+                    ],
+                    'amigo_navidad': [
+                        'esferas-navidenas-grinch-3d',
+                        'sueteres-navidenos-ugly-sweater-3d',
+                        'colgante-navidad-huellita-mascota-3d'
+                    ],
+                    'amigo_personalizados': [
+                        'llavero-mario-luigi',
+                        'llavero-one-piece-destapador',
+                        'tarro-mason-jar'
+                    ],
                     'amigo_chocolates': ['llavero-mario-luigi', 'llavero-one-piece-destapador', 'tarro-mason-jar']
                 };
 
@@ -748,7 +799,7 @@ export function Inicio() {
                                             >
                                                 <Link to={`/producto/${product.id}`} className={styles.rec_product_link}>
                                                     <div className={styles.rec_image_wrapper}>
-                                                        {product.image.endsWith('.mp4') ? (
+                                                        {typeof product.image === 'string' && product.image.endsWith('.mp4') ? (
                                                             <video
                                                                 src={product.image}
                                                                 className={styles.rec_product_image}

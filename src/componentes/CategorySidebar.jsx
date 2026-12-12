@@ -178,6 +178,7 @@ export const isCategoryActive = (currentId, itemId) => {
     if (itemId === 'figuras-3d' && (currentId.startsWith('figuras-3d') || (currentId.includes('3d') && !currentId.includes('llavero')))) return true;
     if (itemId === 'llaveros-impresion-3d' && (currentId === 'llaveros-impresion-3d' || currentId === 'llaveros-3d')) return true;
     if (itemId === 'llaveros-acrilicos-personalizados' && (currentId === 'llaveros-acrilicos-personalizados' || currentId === 'llaveros-acrilicos')) return true;
+    if (itemId === 'llaveros-sublimacion' && (currentId === 'llaveros-sublimacion' || currentId === 'llaveros-metalizados-personalizados' || currentId === 'llaveros-metalicos' || currentId === 'llaveros')) return true;
     if (itemId === 'llaveros-metalizados-personalizados' && (currentId === 'llaveros-metalizados-personalizados' || currentId === 'llaveros-metalicos')) return true;
     if (itemId === 'llaveros' && currentId === 'llaveros') return true;
     return false;

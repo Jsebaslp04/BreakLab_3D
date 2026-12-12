@@ -2329,6 +2329,7 @@ Fabricados en cerámica premium de 11 oz con interior y asa de color según el c
 
 // Helper to determine what the product includes based on its name/category
 export const getIncludedItems = (product) => {
+    if (!product) return [];
     if (product.included) {
         return product.included;
     }
@@ -2561,7 +2562,7 @@ export const getIncludedItems = (product) => {
 export const PACK_UNIT_PRICE = 15900;
 
 export const isPackProduct = (product) => {
-    if (!product) return false;
+    if (!product || product.price == null) return false;
     if (product.id === 'mugs-parejas' || product.allowUnitPurchase === false) return false;
     const id = product.id || '';
     const name = (product.name || '').toLowerCase();
@@ -2897,6 +2898,7 @@ export const getProductOptions = (product) => {
 };
 
 export const getCategoryProducts = (categoryId) => {
+    if (!categoryId || typeof categoryId !== 'string') return [];
     if (categoryId === 'especial-navidad' || categoryId === 'navidad' || categoryId === 'merry-christmas' || categoryId === 'navideno') {
         return PRODUCTS_DB['especial-navidad'] || [];
     }
@@ -3110,6 +3112,9 @@ export const getCategoryProducts = (categoryId) => {
 };
 
 export const getProductById = (productId) => {
+    if (!productId || typeof productId !== 'string') {
+        return null;
+    }
     if (productId === 'combo-caballeros-del-zodiaco-saint-seiya-caballeros-zodiaco-grupo') {
         productId = 'combo-caballeros-del-zodiaco-completo';
     }

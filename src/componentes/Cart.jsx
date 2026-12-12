@@ -20,12 +20,14 @@ export const Cart = () => {
         window.scrollTo(0, 0);
     }, []);
 
-    const total = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    const total = cartItems.reduce((acc, item) => acc + ((Number(item.price) || 0) * (Number(item.quantity) || 1)), 0);
 
     const handleCheckout = () => {
         let text = "¡Hola BreakLab! 👋 Quiero finalizar mi compra:%0A%0A";
         cartItems.forEach(item => {
-            text += `• ${item.quantity}x ${item.name} ($${(item.price * item.quantity).toLocaleString()})%0A`;
+            const itemPrice = Number(item.price) || 0;
+            const itemQty = Number(item.quantity) || 1;
+            text += `• ${itemQty}x ${encodeURIComponent(item.name || 'Producto')} ($${(itemPrice * itemQty).toLocaleString('es-CO')})%0A`;
             if (item.selectedOptions?.para && item.selectedOptions.para !== 'No especificado') {
                 text += `  Para: ${encodeURIComponent(item.selectedOptions.para)}%0A`;
             }
@@ -33,7 +35,7 @@ export const Cart = () => {
                 text += `  Dedicatoria: "${encodeURIComponent(item.selectedOptions.dedicatoria)}"%0A`;
             }
         });
-        text += `%0A*Total Estimado: $${total.toLocaleString()} COP*`;
+        text += `%0A*Total Estimado: $${total.toLocaleString('es-CO')} COP*`;
         
         window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
     };
@@ -56,7 +58,7 @@ export const Cart = () => {
                             </div>
                             <h3>Tu carrito está vacío</h3>
                             <p>¡Agrega productos para empezar a comprar!</p>
-                            <Link to="/Personalizamos" className={styles.continueBtn}>
+                            <Link to="/Sublimacion" className={styles.continueBtn}>
                                 Explorar Catálogo
                             </Link>
                         </div>
@@ -67,7 +69,7 @@ export const Cart = () => {
                                     <div key={item.id} className={styles.cartItem}>
                                         <div className={styles.itemContainer}>
                                             {item.image ? (
-                                                item.image.endsWith('.mp4') ? (
+                                                typeof item.image === 'string' && item.image.endsWith('.mp4') ? (
                                                     <video 
                                                         src={item.image} 
                                                         className={styles.itemImage} 
@@ -83,10 +85,24 @@ export const Cart = () => {
                                                         className={styles.itemImage} 
                                                     />
                                                 )
+                                            ) : item.icon ? (
+                                                <div
+                                                    className={styles.itemImage}
+                                                    style={{
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        fontSize: '2.2rem',
+                                                        background: 'var(--bg-cream)'
+                                                    }}
+                                                    aria-hidden="true"
+                                                >
+                                                    {item.icon}
+                                                </div>
                                             ) : null}
                                             <div className={styles.itemInfo}>
                                                 <h4>{item.name}</h4>
-                                                <p className={styles.itemPrice}>${item.price.toLocaleString()}</p>
+                                                <p className={styles.itemPrice}>${(Number(item.price) || 0).toLocaleString('es-CO')}</p>
                                                 {item.selectedOptions?.para && item.selectedOptions.para !== 'No especificado' && (
                                                     <p style={{ margin: '0.2rem 0', fontSize: '0.85rem', color: 'var(--text-medium)' }}>
                                                         <strong>Para:</strong> {item.selectedOptions.para}
@@ -100,6 +116,7 @@ export const Cart = () => {
                                                 
                                                 {/* Selector de color dinámico en el carrito */}
                                                 {(() => {
+                                                    if (!item.productId) return null;
                                                     const product = getProductById(item.productId);
                                                     const options = product ? getProductOptions(product) : [];
                                                     const colorOpt = options.find(o => o.name === 'color');
@@ -141,7 +158,7 @@ export const Cart = () => {
                             </div>
 
                             <div className={styles.addMoreSection}>
-                                <Link to="/Personalizamos" className={styles.addMoreLink}>
+                                <Link to="/Sublimacion" className={styles.addMoreLink}>
                                     + Deseo añadir más productos
                                 </Link>
                             </div>
@@ -149,7 +166,7 @@ export const Cart = () => {
                             <div className={styles.footer}>
                                 <div className={styles.totalRow}>
                                     <span>Total Estimado:</span>
-                                    <strong>${total.toLocaleString()}</strong>
+                                    <strong>${total.toLocaleString('es-CO')}</strong>
                                 </div>
                                 <button className={styles.whatsappBtn} onClick={handleCheckout}>
                                     <span className={styles.waIcon}>💬</span>

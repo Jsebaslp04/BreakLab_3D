@@ -58,7 +58,7 @@ export function MagicParticles() {
 
             draw(c) {
                 c.save();
-                c.globalAlpha = this.alpha;
+                c.globalAlpha = Math.max(0, this.alpha);
                 c.fillStyle = this.color;
                 c.shadowBlur = 6;
                 c.shadowColor = this.color;

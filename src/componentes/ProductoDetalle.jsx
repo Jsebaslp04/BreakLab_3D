@@ -15,7 +15,10 @@ export function ProductoDetalle() {
     const [lightboxImageIdx, setLightboxImageIdx] = useState(0);
     const { addToCart } = useCart();
 
-    const product = getProductById(id || 'figuras-3d-t-rex-product');
+    const product = getProductById(id || 'figuras-3d-t-rex-product') || getProductById('figuras-3d-t-rex-product');
+    const productImages = Array.isArray(product.images) && product.images.length > 0 ? product.images : [product.image].filter(Boolean);
+    const safeImageIdx = activeImageIdx < productImages.length ? activeImageIdx : 0;
+    const safeLightboxIdx = lightboxImageIdx < productImages.length ? lightboxImageIdx : 0;
     const options = getProductOptions(product);
 
     const [selectedOptions, setSelectedOptions] = useState(() => {
@@ -110,7 +113,7 @@ export function ProductoDetalle() {
             } else if (categoryId === 'llaveros-acrilicos') {
                 categoryId = 'llaveros-acrilicos-personalizados';
             } else if (categoryId === 'llaveros-metalicos') {
-                categoryId = 'llaveros-metalizados-personalizados';
+                categoryId = 'llaveros-sublimacion';
             } else if (categoryId.includes('llavero')) {
                 categoryId = 'llaveros';
             }
@@ -179,7 +182,9 @@ export function ProductoDetalle() {
             if (selectedSug[sug.id]) {
                 sugToAdd.push({
                     id: `${sug.id}-${Date.now()}`,
+                    productId: null,
                     name: sug.name,
+                    icon: sug.icon,
                     price: sug.price,
                     quantity: 1
                 });
@@ -294,12 +299,12 @@ export function ProductoDetalle() {
                         )}
 
                         <div className={styles.mainImage} onClick={() => {
-                            setLightboxImageIdx(activeImageIdx);
+                            setLightboxImageIdx(safeImageIdx);
                             setIsLightboxOpen(true);
                         }}>
-                            {product.images[activeImageIdx]?.endsWith('.mp4') ? (
+                            {typeof productImages[safeImageIdx] === 'string' && productImages[safeImageIdx].endsWith('.mp4') ? (
                                 <video
-                                    src={product.images[activeImageIdx]}
+                                    src={productImages[safeImageIdx]}
                                     className={styles.detailImage}
                                     autoPlay
                                     muted
@@ -313,7 +318,7 @@ export function ProductoDetalle() {
                                 />
                             ) : (
                                 <img
-                                    src={product.images[activeImageIdx] || product.image}
+                                    src={productImages[safeImageIdx] || product.image}
                                     alt={`Fotografía de ${product.name} - Detalle de regalo de BreakLab`}
                                     className={styles.detailImage}
                                     loading="eager"
@@ -364,7 +369,9 @@ export function ProductoDetalle() {
                                     <span className={styles.unitPriceOptionBracket}>[</span>
                                     <span className={styles.unitPriceOptionIcon}>{isUnitOption ? '📦' : '🏷️'}</span>
                                     <span className={styles.unitPriceOptionText}>
-                                        {isUnitOption ? `O Pack Completo a $${product.price.toLocaleString()}` : `O Unidad a $${PACK_UNIT_PRICE.toLocaleString()}`}
+                                        {isUnitOption
+                                            ? `O Pack Completo a $${(product.price ?? 0).toLocaleString('es-CO')}`
+                                            : `O Unidad a $${PACK_UNIT_PRICE.toLocaleString('es-CO')}`}
                                     </span>
                                     <span className={styles.unitPriceOptionBracket}>]</span>
                                     <span className={styles.unitPriceOptionPill}>
@@ -393,8 +400,8 @@ export function ProductoDetalle() {
                                                 ? `O 1 unidad por $34.900`
                                                 : `¡Las 3 piezas por solo $89.900!`)
                                             : (selectedOptions.personaje === 'Set Completo x3'
-                                                ? `O Por Unidad a ${product.price.toLocaleString()}`
-                                                : `O Set Completo x3 a ${product.priceMap['Set Completo x3'].toLocaleString()}`)}
+                                                ? `O Por Unidad a $${(product.price ?? 0).toLocaleString('es-CO')}`
+                                                : `O Set Completo x3 a $${(product.priceMap['Set Completo x3'] ?? 0).toLocaleString('es-CO')}`)}
                                     </span>
                                     <span className={styles.unitPriceOptionBracket}>]</span>
                                     <span className={styles.unitPriceOptionPill}>
@@ -421,13 +428,13 @@ export function ProductoDetalle() {
                                         const isSelected = selectedOptions[opt.name] === choice;
                                         let choiceLabel = choice;
                                         if (opt.name === 'presentacion') {
-                                            if (choice === 'Pack Completo') {
-                                                choiceLabel = `📦 Pack Completo ($${product.price.toLocaleString()})`;
+                                            if (choice === 'Pack Completo' && product.price != null) {
+                                                choiceLabel = `📦 Pack Completo ($${product.price.toLocaleString('es-CO')})`;
                                             } else if (choice === 'Por Unidad') {
-                                                choiceLabel = `☕ Por Unidad ($${PACK_UNIT_PRICE.toLocaleString()})`;
+                                                choiceLabel = `☕ Por Unidad ($${PACK_UNIT_PRICE.toLocaleString('es-CO')})`;
                                             }
-                                        } else if (product.priceMap && product.priceMap[choice] !== undefined) {
-                                            choiceLabel = `${choice} ($${product.priceMap[choice].toLocaleString()})`;
+                                        } else if (product.priceMap && product.priceMap[choice] != null) {
+                                            choiceLabel = `${choice} ($${product.priceMap[choice].toLocaleString('es-CO')})`;
                                         }
                                         return (
                                             <button
@@ -588,17 +595,17 @@ export function ProductoDetalle() {
                             </button>
                         )}
 
-                        {product.images[lightboxImageIdx]?.endsWith('.mp4') ? (
+                        {typeof productImages[safeLightboxIdx] === 'string' && productImages[safeLightboxIdx].endsWith('.mp4') ? (
                             <video
-                                src={product.images[lightboxImageIdx]}
+                                src={productImages[safeLightboxIdx]}
                                 className={styles.lightboxImage}
                                 controls
                                 autoPlay
                             />
                         ) : (
                             <img
-                                src={product.images[lightboxImageIdx] || product.image}
-                                alt={`Ampliación de ${product.name} - Imagen ${lightboxImageIdx + 1}`}
+                                src={productImages[safeLightboxIdx] || product.image}
+                                alt={`Ampliación de ${product.name} - Imagen ${safeLightboxIdx + 1}`}
                                 className={styles.lightboxImage}
                             />
                         )}

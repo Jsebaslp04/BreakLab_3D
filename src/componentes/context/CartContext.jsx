@@ -11,16 +11,26 @@ export const CartProvider = ({ children }) => {
 
     const addToCart = (products) => {
         // products can be a single product or an array of products
-        const itemsToAdd = Array.isArray(products) ? products : [products];
-        
+        const itemsToAdd = (Array.isArray(products) ? products : [products]).filter(Boolean);
+        if (itemsToAdd.length === 0) return;
+
         setCartItems(prev => {
-            let newItems = [...prev];
+            const newItems = [...prev];
             itemsToAdd.forEach(product => {
+                const qtyToAdd = Number(product.quantity) || 1;
+                const safePrice = Number(product.price) || 0;
                 const existingIndex = newItems.findIndex(item => item.id === product.id);
                 if (existingIndex >= 0) {
-                    newItems[existingIndex].quantity += product.quantity;
+                    newItems[existingIndex] = {
+                        ...newItems[existingIndex],
+                        quantity: (Number(newItems[existingIndex].quantity) || 0) + qtyToAdd
+                    };
                 } else {
-                    newItems.push(product);
+                    newItems.push({
+                        ...product,
+                        price: safePrice,
+                        quantity: qtyToAdd
+                    });
                 }
             });
             return newItems;
@@ -48,25 +58,31 @@ export const CartProvider = ({ children }) => {
             if (idx === -1) return prev;
             
             const item = prev[idx];
+            if (!item.productId) return prev;
             const product = getProductById(item.productId);
             if (!product) return prev;
             
-            const optString = Object.values(newOptions).join(', ');
-            const optId = Object.values(newOptions).join('-');
-            const newId = `${item.productId}-${optId}`;
+            const optValues = Object.values(newOptions || {}).filter(Boolean);
+            const optString = optValues.join(', ');
+            const optId = optValues.join('-');
+            const newId = optId ? `${item.productId}-${optId}` : item.productId;
 
             let newImage = item.image;
-            if (newOptions.color && product.colorImageMap && product.images) {
-                const imgIdx = product.colorImageMap[newOptions.color];
-                if (imgIdx !== undefined && product.images[imgIdx]) {
-                    newImage = product.images[imgIdx];
+            const imgMap = product.imageMap || product.colorImageMap;
+            if (imgMap && product.images) {
+                for (const val of optValues) {
+                    const imgIdx = imgMap[val];
+                    if (imgIdx !== undefined && product.images[imgIdx]) {
+                        newImage = product.images[imgIdx];
+                        break;
+                    }
                 }
             }
 
             let newPrice = item.price;
             if (product.priceMap) {
-                for (const key of Object.values(newOptions)) {
-                    if (product.priceMap[key] !== undefined) {
+                for (const key of optValues) {
+                    if (product.priceMap[key] != null) {
                         newPrice = product.priceMap[key];
                         break;
                     }
@@ -76,17 +92,20 @@ export const CartProvider = ({ children }) => {
             const updatedItem = {
                 ...item,
                 id: newId,
-                name: `${product.name} (${optString})`,
+                name: optString ? `${product.name} (${optString})` : product.name,
                 price: newPrice,
                 image: newImage,
                 selectedOptions: newOptions
             };
 
             const existingIdx = prev.findIndex(other => other.id === newId);
-            let newItems = [...prev];
+            const newItems = [...prev];
             if (existingIdx !== -1 && existingIdx !== idx) {
-                // If a product with the new options already exists, merge quantities
-                newItems[existingIdx].quantity += item.quantity;
+                // If a product with the new options already exists, merge quantities immutably
+                newItems[existingIdx] = {
+                    ...newItems[existingIdx],
+                    quantity: (Number(newItems[existingIdx].quantity) || 0) + (Number(item.quantity) || 1)
+                };
                 newItems.splice(idx, 1);
             } else {
                 newItems[idx] = updatedItem;

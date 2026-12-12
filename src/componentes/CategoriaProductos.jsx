@@ -36,7 +36,7 @@ function ProductCard({ product }) {
             <div className={styles.cardImageWrapper}>
                 <div className={styles.sliderContainer}>
                     {images.map((img, idx) => (
-                        img.endsWith('.mp4') ? (
+                        typeof img === 'string' && img.endsWith('.mp4') ? (
                             <video
                                 key={idx}
                                 src={img}
