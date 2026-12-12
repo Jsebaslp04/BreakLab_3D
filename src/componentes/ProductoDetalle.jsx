@@ -520,10 +520,21 @@ export function ProductoDetalle() {
                                         key={sug.id}
                                         className={`${styles.suggestedBox} ${selectedSug[sug.id] ? styles.selected : ''}`}
                                         onClick={() => toggleSuggestion(sug.id)}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-pressed={Boolean(selectedSug[sug.id])}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                                e.preventDefault();
+                                                toggleSuggestion(sug.id);
+                                            }
+                                        }}
                                     >
                                         <span className={styles.sugIcon}>{sug.icon}</span>
-                                        <strong>{sug.name}</strong><br />
-                                        <span className={styles.sugPrice}>+${sug.price.toLocaleString()}</span>
+                                        <div className={styles.sugInfo}>
+                                            <strong className={styles.sugName}>{sug.name}</strong>
+                                            <span className={styles.sugPrice}>+${sug.price.toLocaleString('es-CO')}</span>
+                                        </div>
                                         {selectedSug[sug.id] && <div className={styles.checkIcon}>✓</div>}
                                     </div>
                                 ))}
