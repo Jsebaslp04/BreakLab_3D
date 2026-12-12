@@ -2981,6 +2981,8 @@ export const getCategoryProducts = (categoryId) => {
     }
     if (categoryId === 'combos' || categoryId === 'packs') {
         return [
+            ...getCategoryProducts('kit-pareja-dragon'),
+            ...getCategoryProducts('box-tematicas'),
             ...getCategoryProducts('combo-avengers'),
             ...getCategoryProducts('combo-batman'),
             ...getCategoryProducts('combo-bob-esponja'),
@@ -2990,6 +2992,60 @@ export const getCategoryProducts = (categoryId) => {
             ...getCategoryProducts('combo-los-simpson'),
             ...getCategoryProducts('combo-mugs-one-piece')
         ];
+    }
+    const ACCESORIOS_3D_IDS = new Set([
+        'colgador-3d-huevo-frito',
+        'imanes-3d-16cm-personajes-coleccionables',
+        'lagartija-moto-bici-3d'
+    ]);
+    if (categoryId === 'accesorios-3d') {
+        return (PRODUCTS_DB['variedades'] || []).filter(p => ACCESORIOS_3D_IDS.has(p.id));
+    }
+    if (categoryId === 'variedades') {
+        return (PRODUCTS_DB['variedades'] || []).filter(p => !ACCESORIOS_3D_IDS.has(p.id));
+    }
+    if (categoryId === 'llaveros-sublimacion') {
+        const seen = new Set();
+        const mdfSublimados = (PRODUCTS_DB['llaveros'] || []).filter(p =>
+            p.id === 'box-llavero-mdf-formas-variadas' || p.id === 'box-llavero-mdf-rectangular'
+        );
+        return [
+            ...getCategoryProducts('llaveros-acrilicos-personalizados'),
+            ...getCategoryProducts('llaveros-metalizados-personalizados'),
+            ...mdfSublimados
+        ].filter(p => {
+            if (seen.has(p.id)) return false;
+            seen.add(p.id);
+            return true;
+        });
+    }
+    if (categoryId === 'impresiones-3d') {
+        const seen = new Set();
+        return [
+            ...getCategoryProducts('figuras-3d'),
+            ...getCategoryProducts('llaveros-impresion-3d'),
+            ...getCategoryProducts('soportes'),
+            ...getCategoryProducts('accesorios-3d')
+        ].filter(p => {
+            if (seen.has(p.id)) return false;
+            seen.add(p.id);
+            return true;
+        });
+    }
+    if (categoryId === 'sublimacion') {
+        const seen = new Set();
+        return [
+            ...getCategoryProducts('mugs-personalizados'),
+            ...getCategoryProducts('mug-color-interno-corazon'),
+            ...getCategoryProducts('vasos-personalizados'),
+            ...getCategoryProducts('rompecabezas'),
+            ...getCategoryProducts('llaveros-sublimacion'),
+            ...getCategoryProducts('variedades')
+        ].filter(p => {
+            if (seen.has(p.id)) return false;
+            seen.add(p.id);
+            return true;
+        });
     }
     if (categoryId === 'llaveros-impresion-3d' || categoryId === 'llaveros-3d') {
         return PRODUCTS_DB['llaveros-3d'] || [];

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import styles from './Inicio.module.css'
 import { useSEO } from '../hooks/useSEO'
 import { getProductById, PRODUCTS_DB, breakLabLogo } from '../data/products'
+import { HeroPrinterAnimation } from './HeroPrinterAnimation'
 import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-personalizada-breaklab.jpeg'
 import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.png'
 import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.png'
@@ -15,6 +16,74 @@ import iconOcasion from '../assets/Images_inicio/breaklab-icono-ocasion-perfecta
 import iconDisena from '../assets/Images_inicio/breaklab-icono-disena-desde-cero.jpeg'
 import iconExperiencias from '../assets/Images_inicio/breaklab-icono-experiencias-tematicas.jpeg'
 import iconEnvios from '../assets/Images_inicio/breaklab-icono-envios-domicilios.jpeg'
+
+
+export function HeroPromoBanner() {
+    return (
+        <section className={styles.hero_promo} aria-label="Banner principal BreakLab 3D">
+            <div className={styles.hero_promo_grid}>
+                {/* Mitad izquierda: Promocional + Emojis + Llamada a la acción */}
+                <div className={styles.hero_promo_copy}>
+                    <h1 className={styles.hero_promo_title}>
+                        De tu imaginación a tus manos:{' '}
+                        <span className={styles.hero_promo_accent}>Impresión 3D, personalización y sublimación</span>
+                    </h1>
+
+                    <p className={styles.hero_promo_desc}>
+                        Convertimos tus ideas en figuras 3D, mugs sublimados y regalos únicos hechos con alma en nuestro laboratorio.
+                    </p>
+
+                    <div className={styles.hero_promo_services} aria-label="Nuestros servicios">
+                        <Link to="/Impresiones3D" className={`${styles.service_chip} ${styles.chip_3d}`}>
+                            <span className={styles.chip_emoji} aria-hidden="true">🖨️</span>
+                            <span>Impresión 3D</span>
+                        </Link>
+                        <Link to="/Combos" className={`${styles.service_chip} ${styles.chip_custom}`}>
+                            <span className={styles.chip_emoji} aria-hidden="true">🎨</span>
+                            <span>Packs &amp; Kits</span>
+                        </Link>
+                        <Link to="/Sublimacion" className={`${styles.service_chip} ${styles.chip_sub}`}>
+                            <span className={styles.chip_emoji} aria-hidden="true">☕</span>
+                            <span>Sublimación HD</span>
+                        </Link>
+                    </div>
+
+                    <div className={styles.hero_promo_actions}>
+                        <a
+                            href="https://wa.me/573208738961?text=Hola%20BreakLab%203D%2C%20tengo%20una%20idea%20para%20imprimir%20o%20personalizar%20y%20quiero%20cotizarla"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.hero_cta_primary}
+                        >
+                            <span aria-hidden="true">💬</span>
+                            <span>Cotizar mi idea</span>
+                            <span aria-hidden="true">✨</span>
+                            <span className={styles.hero_cta_arrow} aria-hidden="true">→</span>
+                        </a>
+
+                        <Link to="/Impresiones3D" className={styles.hero_cta_secondary}>
+                            <span aria-hidden="true">🚀</span>
+                            <span>Explorar catálogo</span>
+                        </Link>
+                    </div>
+
+                    <div className={styles.hero_trust_strip} aria-label="Ventajas BreakLab 3D">
+                        <span className={styles.trust_item}>⚡ 100% a tu medida</span>
+                        <span className={styles.trust_sep} aria-hidden="true">•</span>
+                        <span className={styles.trust_item}>🎁 Listos para regalar</span>
+                        <span className={styles.trust_sep} aria-hidden="true">•</span>
+                        <span className={styles.trust_item}>🚚 Envíos en Bogotá</span>
+                    </div>
+                </div>
+
+                {/* Mitad derecha: Impresora 3D interactiva con Pikachu, Goku, Sonic y Gengar */}
+                <div className={styles.hero_promo_media}>
+                    <HeroPrinterAnimation />
+                </div>
+            </div>
+        </section>
+    );
+}
 
 
 export function Banner() {
@@ -424,8 +493,9 @@ export function Inicio() {
 
     return (
         <div className={styles.page_container}>
+            <HeroPromoBanner />
+
             <section className={styles.hero_section}>
-                <Banner />
                 <div className={styles.hero_content}>
                     {/* Elementos decorativos animados en segundo plano */}
                     <div className={styles.blob_decorator_1}></div>
@@ -435,7 +505,7 @@ export function Inicio() {
 
                         <span className={styles.hero_tag}>Regalos que cuentan tu historia</span>
 
-                        <h1 className={styles.title}>
+                        <h2 className={styles.title}>
                             Transformamos tus ideas en
                             <span className={styles.gradient_text}> experiencias únicas</span>
                             <span className={styles.heart_icon}>
@@ -449,7 +519,7 @@ export function Inicio() {
                                     </defs>
                                 </svg>
                             </span>
-                        </h1>
+                        </h2>
                         <p className={styles.description}>
                             En Breaklab no entregamos objetos, entregamos recuerdos de un momento inolvidable.
                             Personalización, tecnología 3D, productos artesanales y pasión en cada detalle
@@ -475,6 +545,19 @@ export function Inicio() {
                     </div>
                 </div>
             </section>
+
+            {/* Swiper oculto temporalmente
+            <section className={styles.swiper_showcase_section} aria-label="Colecciones destacadas">
+                <div className={styles.swiper_showcase_inner}>
+                    <div className={styles.swiper_showcase_header}>
+                        <h2 className={styles.section_title}>Explora Nuestras Creaciones <span className={styles.underline}></span></h2>
+                    </div>
+                    <div className={styles.swiper_showcase_frame}>
+                        <Banner />
+                    </div>
+                </div>
+            </section>
+            */}
 
             <section className={styles.gift_finder_section}>
                 <div className={styles.finder_glass_card}>
@@ -597,7 +680,7 @@ export function Inicio() {
                                 <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Ocasión perfecta" />
                             </div>
                             <p className={styles.step_title}>Elige tu experiencia</p>
-                            <p>Selecciona la ocasión perfecta o diseña desde cero una box que capture exactamente lo que quieres decir.</p>
+                            <p>Selecciona la ocasión perfecta o diseña desde cero una box o detalle, que  capture exactamente lo que quieres regalar.</p>
                         </div>
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 2</div>
@@ -605,7 +688,7 @@ export function Inicio() {
                                 <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Diseña desde cero" />
                             </div>
                             <p className={styles.step_title}>Hazlo único</p>
-                            <p>Añade detalles con alma: chocolates, fotos, llaveros o piezas impresas en 3D. ¡Tú diriges la personalización!</p>
+                            <p>Añade detalles con alma: fotos, recuerdos, ideas llaveros o piezas impresas en 3D. ¡Tú diriges la personalización!</p>
                         </div>
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 3</div>

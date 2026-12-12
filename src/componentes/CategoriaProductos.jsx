@@ -197,6 +197,8 @@ const SUBCATEGORIES_CONFIG = {
         { id: 'figuras-3d-t-rex', label: '🦖 Portacelular T-Rex' }
     ],
     'combos': [
+        { id: 'kit-pareja-dragon', label: '🐉 Kit Pareja Dragón' },
+        { id: 'box-tematicas', label: '⚓ Box Temática' },
         { id: 'combo-avengers', label: '🦸 Pack Avengers' },
         { id: 'combo-batman', label: '🦇 Pack Batman' },
         { id: 'combo-bob-esponja', label: '🧽 Pack Bob Esponja' },
@@ -207,6 +209,8 @@ const SUBCATEGORIES_CONFIG = {
         { id: 'combo-mugs-one-piece', label: '🏴‍☠️ Pack One Piece' }
     ],
     'packs': [
+        { id: 'kit-pareja-dragon', label: '🐉 Kit Pareja Dragón' },
+        { id: 'box-tematicas', label: '⚓ Box Temática' },
         { id: 'combo-avengers', label: '🦸 Pack Avengers' },
         { id: 'combo-batman', label: '🦇 Pack Batman' },
         { id: 'combo-bob-esponja', label: '🧽 Pack Bob Esponja' },
@@ -228,6 +232,24 @@ const SUBCATEGORIES_CONFIG = {
         { id: 'llaveros-impresion-3d', label: '👾 Llaveros Impresión 3D' },
         { id: 'llaveros-acrilicos-personalizados', label: '✨ Llaveros Acrílicos Personalizados' },
         { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados Personalizados' }
+    ],
+    'llaveros-sublimacion': [
+        { id: 'llaveros-acrilicos-personalizados', label: '✨ Llaveros Acrílicos' },
+        { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados' }
+    ],
+    'impresiones-3d': [
+        { id: 'figuras-3d', label: '🤖 Figuras 3D' },
+        { id: 'llaveros-impresion-3d', label: '👾 Llaveros 3D' },
+        { id: 'soportes', label: '📱 Soportes 3D' },
+        { id: 'accesorios-3d', label: '🧲 Accesorios 3D' }
+    ],
+    'sublimacion': [
+        { id: 'mugs-personalizados', label: '☕ Mugs Personalizados' },
+        { id: 'mug-color-interno-corazon', label: '💖 Mug Color Interno Corazón' },
+        { id: 'vasos-personalizados', label: '🥤 Vasos Personalizados' },
+        { id: 'rompecabezas', label: '🧩 Rompecabezas' },
+        { id: 'llaveros-sublimacion', label: '🔑 Llaveros Sublimados' },
+        { id: 'variedades', label: '🎁 Detalles y Variedades' }
     ],
     'personalizamos': [
         { id: 'mugs-personalizados', label: '☕ Mugs Personalizados' },
@@ -505,6 +527,15 @@ const getCategoryHeroBanner = (catId) => {
     if (catId === 'llaveros-metalizados-personalizados' || catId === 'llaveros-metalicos') {
         return CATEGORY_HERO_CONFIG['llaveros-metalizados-personalizados'];
     }
+    if (catId === 'llaveros-sublimacion') {
+        return CATEGORY_HERO_CONFIG['llaveros'];
+    }
+    if (catId === 'accesorios-3d' || catId === 'impresiones-3d') {
+        return CATEGORY_HERO_CONFIG['figuras-3d'];
+    }
+    if (catId === 'sublimacion') {
+        return CATEGORY_HERO_CONFIG['personalizamos'];
+    }
     if (catId.startsWith('figuras-3d') || catId.includes('3d')) {
         if (catId.includes('llavero')) return CATEGORY_HERO_CONFIG['llaveros-3d'];
         if (catId.includes('soporte')) return CATEGORY_HERO_CONFIG['soportes'];
@@ -546,6 +577,10 @@ export function CategoriaProductos() {
         if (str === 'especial-navidad' || str === 'navidad' || str === 'merry-christmas') return '🎄 Especial de Navidad';
         if (str === 'los-mas-pedidos') return '⭐ Los Más Pedidos';
         if (str === 'boxs' || str === 'box') return 'Boxs y Kits Personalizados';
+        if (str === 'impresiones-3d') return '🖨️ Impresiones 3D';
+        if (str === 'sublimacion') return '🎨 Sublimación y Personalizados';
+        if (str === 'accesorios-3d') return '🧲 Accesorios y Decoración 3D';
+        if (str === 'llaveros-sublimacion') return '🔑 Llaveros Sublimados y Personalizados';
         if (str === 'personalizamos') return 'Personalizamos Tus Ideas';
         if (str === 'mugs-personalizados') return 'Mugs Personalizados';
         if (str === 'mug-color-interno-corazon') return 'Mug Color Interno Corazón';

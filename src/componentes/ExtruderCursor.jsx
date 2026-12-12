@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const TRAIL_COLORS = ['#c58c93', '#af747b', '#5a3c28'];
+const TRAIL_COLORS = ['#6f1a30', '#5a3c28', '#8c5a3c'];
 const TRAIL_LIFETIME_MS = 380;
 
 export function ExtruderCursor() {
@@ -166,11 +166,11 @@ export function ExtruderCursor() {
                 }}
             >
                 <svg viewBox="0 0 64 76" width="64" height="76" fill="none">
-                    <rect x="16" y="12" width="32" height="4" rx="2" fill="#3a2518" stroke="#c58c93" />
-                    <rect x="14" y="20" width="36" height="18" rx="5" fill="#5a3c28" stroke="#c58c93" strokeWidth="1.5" />
-                    <circle cx="32" cy="29" r="6" fill="#faf2ea" stroke="#af747b" strokeWidth="1.5" />
-                    <rect x="20" y="40" width="24" height="8" rx="2.5" fill="#705445" stroke="#c58c93" />
-                    <polygon points="24,49 40,49 35,64 29,64" fill="#c58c93" stroke="#5a3c28" strokeWidth="1" />
+                    <rect x="16" y="12" width="32" height="4" rx="2" fill="#3a2518" stroke="#6f1a30" />
+                    <rect x="14" y="20" width="36" height="18" rx="5" fill="#5a3c28" stroke="#8c5a3c" strokeWidth="1.5" />
+                    <circle cx="32" cy="29" r="6" fill="#faf2ea" stroke="#6f1a30" strokeWidth="1.5" />
+                    <rect x="20" y="40" width="24" height="8" rx="2.5" fill="#4e1220" stroke="#8c5a3c" />
+                    <polygon points="24,49 40,49 35,64 29,64" fill="#6f1a30" stroke="#3a2518" strokeWidth="1" />
                     <circle cx="32" cy="66.5" r="2.5" fill="#5a3c28" stroke="#faf2ea" strokeWidth="0.75" />
                 </svg>
             </div>

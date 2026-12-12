@@ -1,4 +1,5 @@
 import { AppRouter } from './componentes/Router/AppRouter'
+import { TopBanner } from './componentes/TopBanner'
 import { Menu } from './componentes/Menu'
 import { Footer } from './componentes/Footer'
 import { WhatsAppButton } from './componentes/WhatsAppButton'
@@ -13,6 +14,7 @@ function App() {
     <CartProvider>
       <MagicParticles />
       <ExtruderCursor />
+      <TopBanner />
       <Menu />
       <main id="main-content">
         <AppRouter />

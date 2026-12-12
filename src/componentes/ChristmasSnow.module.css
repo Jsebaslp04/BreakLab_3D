@@ -20,7 +20,7 @@
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(197, 140, 147, 0.4);
+    border: 1.5px solid rgba(107, 29, 47, 0.4);
     border-radius: 9999px;
     color: var(--secondary, #5a3c28);
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -34,10 +34,10 @@
 
 .snowToggleBtn:hover {
     background: #ffffff;
-    border-color: var(--primary, #c58c93);
-    color: var(--primary-hover, #af747b);
+    border-color: var(--primary, #6b1d2f);
+    color: var(--primary-hover, #4e1220);
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 6px 22px rgba(197, 140, 147, 0.25);
+    box-shadow: 0 6px 22px rgba(107, 29, 47, 0.25);
 }
 
 .snowIcon {

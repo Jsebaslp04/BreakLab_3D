@@ -37,8 +37,8 @@ export function MagicParticles() {
                 this.alpha = 1;
                 this.fadeSpeed = isClick ? Math.random() * 0.015 + 0.01 : Math.random() * 0.02 + 0.01;
                 
-                // Sparkle color palette: Muted Rose, Cocoa, Gold
-                const colors = ['#c58c93', '#af747b', '#f9f1f2', '#5a3c28', '#e2b4bd'];
+                // Sparkle color palette: Deep Vinotinto, Espresso, Warm Bronze & Cream
+                const colors = ['#6f1a30', '#4e1020', '#5a3c28', '#8c5a3c', '#d8c2b2'];
                 this.color = colors[Math.floor(Math.random() * colors.length)];
                 
                 // Particle type: 0 = circle, 1 = star/sparkle, 2 = heart

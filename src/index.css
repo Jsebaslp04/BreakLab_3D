@@ -1,40 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 
 :root {
-  /* Brand Primary - Muted Dusty Rose (Chic, Matte and Opaque) */
-  --primary: #c58c93;
-  --primary-hover: #af747b;
-  --primary-light: #f9f1f2;
-  --primary-glow: rgba(197, 140, 147, 0.12);
+  /* Brand Primary - Deep Elegant Vinotinto (Rich, Sophisticated & High Contrast) */
+  --primary: #6b1d2f;
+  --primary-hover: #4e1220;
+  --primary-light: #f4ebe6;
+  --primary-glow: rgba(107, 29, 47, 0.16);
 
-  /* Brand Secondary - Warm Deep Chocolate/Cocoa (Premium and High Contrast) */
+  /* Brand Secondary - Warm Deep Chocolate/Cocoa (Premium Espresso) */
   --secondary: #5a3c28;
-  --secondary-hover: #452b1a;
-  --secondary-light: #f5ebe6;
-  --secondary-glow: rgba(90, 60, 40, 0.15);
+  --secondary-hover: #3f2819;
+  --secondary-light: #f3e8e0;
+  --secondary-glow: rgba(90, 60, 40, 0.16);
 
   /* Background Colors */
   --bg-body: #fdfaf7;     /* Soft ivory, very comfortable to look at */
   --bg-card: #ffffff;     /* Clean white for high readability card background */
   --bg-cream: #faf2ea;    /* Warm cream for sections */
-  --bg-pink: #fbf5f6;     /* Muted rose blush for banners/alerts */
+  --bg-pink: #f5ede6;     /* Warm cappuccino cream for subtle accents */
 
   /* Neutral Text Colors */
   --text-dark: #3a2518;   /* Deep cocoa/charcoal for main text */
-  --text-medium: #705445; /* Medium cocoa for secondary text */
-  --text-light: #a38c80;  /* Light grey-brown for placeholders/meta */
+  --text-medium: #6b4e3f; /* Medium espresso for secondary text */
+  --text-light: #9e8679;  /* Warm taupe for placeholders/meta */
   --text-white: #ffffff;  /* White text */
 
   /* Border / Outline */
-  --border-light: rgba(90, 60, 40, 0.08);
+  --border-light: rgba(90, 60, 40, 0.09);
   --border-medium: rgba(90, 60, 40, 0.18);
-  --border-primary: rgba(197, 140, 147, 0.2);
+  --border-primary: rgba(107, 29, 47, 0.22);
 
   /* Shadow Design Token (Soft and Premium) */
-  --shadow-sm: 0 2px 8px rgba(90, 60, 40, 0.04);
-  --shadow-md: 0 10px 30px rgba(90, 60, 40, 0.06);
-  --shadow-lg: 0 20px 50px rgba(90, 60, 40, 0.1);
-  --shadow-primary: 0 10px 25px rgba(197, 140, 147, 0.15);
+  --shadow-sm: 0 2px 8px rgba(90, 60, 40, 0.05);
+  --shadow-md: 0 10px 30px rgba(90, 60, 40, 0.07);
+  --shadow-lg: 0 20px 50px rgba(90, 60, 40, 0.11);
+  --shadow-primary: 0 10px 25px rgba(78, 18, 32, 0.18);
 
   /* Transitions */
   --transition-fast: all 0.2s ease;

@@ -89,7 +89,7 @@
 
 .info_card_link:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(214, 91, 121, 0.12);
+    box-shadow: 0 8px 20px rgba(107, 29, 47, 0.12);
     border-color: var(--primary-light);
 }
 

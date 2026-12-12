@@ -1,9 +1,333 @@
+/* ============================================================
+   Hero Split Banner — Vinotinto & Café Elegante + Impresora 3D
+   ============================================================ */
+.hero_promo {
+    width: 100%;
+    background:
+        radial-gradient(circle at 75% 48%, rgba(255, 252, 248, 0.92) 0%, transparent 46%),
+        radial-gradient(circle at 12% 22%, rgba(90, 60, 40, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 88% 82%, rgba(107, 29, 47, 0.08) 0%, transparent 48%),
+        linear-gradient(135deg, #fdfaf7 0%, #f6ede5 52%, #efe4da 100%);
+    border-bottom: 1px solid rgba(90, 60, 40, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero_promo_grid {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    min-height: 500px;
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Mitad izquierda: Promocional + Emojis + CTA */
+.hero_promo_copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    max-width: 560px;
+}
+
+.hero_promo_title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.95rem, 3.05vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    margin: 0 0 1.1rem 0;
+}
+
+.hero_promo_accent {
+    font-style: italic;
+    background: linear-gradient(120deg, #6f1a30 0%, #5a3426 55%, #4a101e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero_promo_desc {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text-medium);
+    margin: 0 0 1.5rem 0;
+    max-width: 495px;
+}
+
+/* Chips clickeables con emojis */
+.hero_promo_services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.9rem;
+}
+
+.service_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.48rem 1.05rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(90, 60, 40, 0.14);
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(58, 37, 24, 0.05);
+    transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.chip_emoji {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.service_chip:hover {
+    transform: translateY(-2px);
+    color: #4e1020;
+}
+
+.chip_3d:hover {
+    background: #ffffff;
+    border-color: #6b1d2f;
+    box-shadow: 0 8px 18px rgba(107, 29, 47, 0.14);
+}
+
+.chip_custom:hover {
+    background: #ffffff;
+    border-color: #5a3c28;
+    box-shadow: 0 8px 18px rgba(90, 60, 40, 0.16);
+}
+
+.chip_sub:hover {
+    background: #ffffff;
+    border-color: #7c4a32;
+    box-shadow: 0 8px 18px rgba(90, 60, 40, 0.15);
+}
+
+/* Botones CTA */
+.hero_promo_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.65rem;
+}
+
+.hero_cta_primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.94rem 1.9rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6f1a30 0%, #4e1020 100%);
+    border: 1px solid rgba(255, 232, 224, 0.25);
+    color: #fffaf7;
+    text-decoration: none;
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 28px rgba(78, 16, 32, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.hero_cta_primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent 38%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 62%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: heroBtnSheen 4.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes heroBtnSheen {
+    0%, 58% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.hero_cta_primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 34px rgba(110, 43, 56, 0.38);
+}
+
+.hero_cta_arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.hero_cta_primary:hover .hero_cta_arrow {
+    transform: translateX(3px);
+}
+
+.hero_cta_secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.92rem 1.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(90, 60, 40, 0.2);
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(58, 37, 24, 0.06);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero_cta_secondary:hover {
+    background: #ffffff;
+    border-color: #8b3a4a;
+    color: #6e2b38;
+    transform: translateY(-2px);
+}
+
+/* Micro-tira de confianza */
+.hero_trust_strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-medium);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(90, 60, 40, 0.1);
+    width: 100%;
+}
+
+.trust_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trust_sep {
+    color: var(--primary);
+}
+
+/* Mitad derecha: Impresora 3D interactiva sin fondo */
+.hero_promo_media {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+/* ============================================================
+   Swiper reubicado como vitrina destacada
+   ============================================================ */
+.swiper_showcase_section {
+    width: 100%;
+    padding: 1.5rem 2rem 3.5rem;
+    background: var(--bg-body);
+}
+
+.swiper_showcase_inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.swiper_showcase_header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.swiper_showcase_frame {
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(58, 37, 24, 0.1);
+    border: 1px solid rgba(90, 60, 40, 0.08);
+}
+
+.swiper_showcase_frame .swiper_container {
+    height: 520px;
+    min-height: 420px;
+}
+
+@media (max-width: 960px) {
+    .hero_promo_grid {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.25rem 2.25rem;
+        min-height: auto;
+        gap: 1.5rem;
+    }
+
+    .hero_promo_copy {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero_promo_desc {
+        max-width: 560px;
+    }
+
+    .hero_promo_services,
+    .hero_promo_actions,
+    .hero_trust_strip {
+        justify-content: center;
+    }
+
+    .swiper_showcase_section {
+        padding: 1rem 1rem 2.5rem;
+    }
+
+    .swiper_showcase_frame {
+        border-radius: 20px;
+    }
+
+    .swiper_showcase_frame .swiper_container {
+        height: 400px;
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 540px) {
+    .hero_promo_actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .hero_cta_primary,
+    .hero_cta_secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 .hero_section {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    min-height: calc(100vh - 175px);
     width: 100%;
     padding: 0;
     position: relative;
@@ -48,7 +372,7 @@
 /* Glassmorphic Container Card */
 .hero_glass_card {
     width: 100%;
-    background: linear-gradient(180deg, rgba(254, 235, 238, 0.7) 0%, rgba(255, 255, 255, 0.45) 100%);
+    background: linear-gradient(180deg, rgba(246, 237, 230, 0.78) 0%, rgba(255, 255, 255, 0.6) 100%);
     backdrop-filter: blur(25px) saturate(180%);
     -webkit-backdrop-filter: blur(25px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.6);

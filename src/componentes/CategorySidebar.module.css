@@ -35,7 +35,7 @@
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover {
-    background: var(--primary, #c58c93);
+    background: var(--primary, #6b1d2f);
 }
 
 .sidebarInner {
@@ -63,7 +63,7 @@
 }
 
 .drawerCloseBtn {
-    background: var(--primary-light, #f9f1f2);
+    background: var(--primary-light, #f4ebe6);
     border: none;
     font-size: 1rem;
     width: 32px;
@@ -79,7 +79,7 @@
 
 .drawerCloseBtn:hover {
     background: #f0dfe1;
-    color: var(--primary-hover, #af747b);
+    color: var(--primary-hover, #4e1220);
     transform: rotate(90deg);
 }
 
@@ -91,13 +91,13 @@
     padding: 7px 9px;
     margin-bottom: 0.75rem;
     border-radius: 11px;
-    border: 1.5px solid rgba(197, 140, 147, 0.35);
-    background-color: var(--primary-light, #f9f1f2);
+    border: 1.5px solid rgba(107, 29, 47, 0.35);
+    background-color: var(--primary-light, #f4ebe6);
     color: var(--secondary, #5a3c28);
     font-size: 0.81rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 1px 4px rgba(197, 140, 147, 0.1);
+    box-shadow: 0 1px 4px rgba(107, 29, 47, 0.1);
     transition: all 0.2s ease;
     cursor: pointer;
     width: 100%;
@@ -106,17 +106,17 @@
 
 .topActionBtn:hover {
     background-color: #f3e4e6;
-    border-color: var(--primary, #c58c93);
-    color: var(--primary-hover, #af747b);
+    border-color: var(--primary, #6b1d2f);
+    color: var(--primary-hover, #4e1220);
     transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(197, 140, 147, 0.2);
+    box-shadow: 0 3px 8px rgba(107, 29, 47, 0.2);
 }
 
 .topActionBtnActive {
-    background: linear-gradient(135deg, #c58c93 0%, #af747b 100%) !important;
-    border-color: #af747b !important;
+    background: linear-gradient(135deg, #6b1d2f 0%, #4e1220 100%) !important;
+    border-color: #4e1220 !important;
     color: #ffffff !important;
-    box-shadow: 0 3px 10px rgba(197, 140, 147, 0.35) !important;
+    box-shadow: 0 3px 10px rgba(107, 29, 47, 0.35) !important;
 }
 
 .topActionIcon {
@@ -160,7 +160,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--primary, #c58c93);
+    background: var(--primary, #6b1d2f);
     display: inline-block;
 }
 
@@ -246,26 +246,26 @@
 
 /* Hover state on non-active items */
 .categoryLink:hover:not(.categoryLinkActive) {
-    background-color: var(--primary-light, #f9f1f2);
-    color: var(--primary-hover, #af747b);
+    background-color: var(--primary-light, #f4ebe6);
+    color: var(--primary-hover, #4e1220);
     transform: translateX(2px);
 }
 
 .categoryLink:hover:not(.categoryLinkActive) .categoryThumbWrapper {
-    border-color: var(--primary, #c58c93);
-    box-shadow: 0 2px 5px rgba(197, 140, 147, 0.2);
+    border-color: var(--primary, #6b1d2f);
+    box-shadow: 0 2px 5px rgba(107, 29, 47, 0.2);
 }
 
 .categoryLink:hover:not(.categoryLinkActive) .categoryCount {
-    color: var(--primary-hover, #af747b);
-    background: rgba(197, 140, 147, 0.15);
+    color: var(--primary-hover, #4e1220);
+    background: rgba(107, 29, 47, 0.15);
 }
 
 /* Active State - Signature Warm Rose Gradient */
 .categoryLinkActive {
-    background: linear-gradient(135deg, #c58c93 0%, #af747b 100%) !important;
+    background: linear-gradient(135deg, #6b1d2f 0%, #4e1220 100%) !important;
     color: #ffffff !important;
-    box-shadow: 0 3px 10px rgba(197, 140, 147, 0.32);
+    box-shadow: 0 3px 10px rgba(107, 29, 47, 0.32);
 }
 
 .categoryLinkActive .categoryThumbWrapper {
@@ -345,9 +345,9 @@
 }
 
 .otherSectionLink:hover {
-    background: var(--primary-light, #f9f1f2);
-    border-color: var(--primary, #c58c93);
-    color: var(--primary-hover, #af747b);
+    background: var(--primary-light, #f4ebe6);
+    border-color: var(--primary, #6b1d2f);
+    color: var(--primary-hover, #4e1220);
     transform: translateX(2px);
 }
 

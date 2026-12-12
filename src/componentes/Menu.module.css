@@ -64,13 +64,14 @@
 
 .title {
     font-family: 'Playfair Display', serif;
-    font-size: 2.6rem;
+    font-size: 2.95rem;
     line-height: 1;
-    font-weight: bold;
+    font-weight: 800;
+    color: var(--secondary);
 }
 
 .subtitle {
-    font-size: 0.92rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--secondary);
     font-family: 'Playfair Display', serif;
@@ -237,7 +238,7 @@
 }
 
 .active {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    background: linear-gradient(135deg, #6b1d2f 0%, #522822 100%) !important;
     color: white !important;
     box-shadow: 0 4px 15px var(--primary-glow);
 }
@@ -457,8 +458,8 @@
 }
 
 /* Featured sidebar promo cards styling */
-.megaFeatured, 
-.megaFeaturedCombos, 
+.megaFeatured,
+.megaFeaturedCombos,
 .megaFeaturedPersonalizamos {
     width: 210px;
     padding: 20px;
@@ -482,7 +483,7 @@
 }
 
 .megaFeaturedPersonalizamos {
-    background: linear-gradient(135deg, var(--bg-card) 0%, #f3e6ff 100%);
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-cream) 100%);
 }
 
 .megaFeatured:hover,
@@ -505,8 +506,15 @@
 }
 
 @keyframes floatEmoji {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .featuredTitle {
@@ -550,7 +558,7 @@
 }
 
 /* Tag labels inside titles */
-.badgePopular, 
+.badgePopular,
 .badgeNew {
     display: inline-block;
     font-size: 0.62rem;
@@ -629,15 +637,17 @@
 @keyframes pulseBadge {
     0% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(214, 91, 121, 0.6);
+        box-shadow: 0 0 0 0 rgba(107, 29, 47, 0.55);
     }
+
     70% {
         transform: scale(1.1);
-        box-shadow: 0 0 0 8px rgba(214, 91, 121, 0);
+        box-shadow: 0 0 0 8px rgba(107, 29, 47, 0);
     }
+
     100% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(214, 91, 121, 0);
+        box-shadow: 0 0 0 0 rgba(107, 29, 47, 0);
     }
 }
 
@@ -961,7 +971,11 @@
     }
 
     .title {
-        font-size: 1.9rem;
+        font-size: 2.1rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
     }
 
     .navContainer {
@@ -973,6 +987,7 @@
         display: flex;
     }
 }
+
 @media (max-width: 540px) {
     .logoIcon {
         width: 76px;
@@ -980,11 +995,11 @@
     }
 
     .title {
-        font-size: 1.6rem;
+        font-size: 1.78rem;
     }
 
     .subtitle {
-        font-size: 0.78rem;
+        font-size: 0.86rem;
     }
 }
 
@@ -1011,7 +1026,8 @@
 }
 
 .navLinkHoliday:hover {
-    color: #b91c1c !important;
+    background: linear-gradient(135deg, #6b1d2f 0%, #522822 100%);
+    color: #ffffff !important;
 }
 
 .drawerLinkHoliday {
@@ -1051,7 +1067,7 @@
 
 .searchCloseBtn:hover {
     color: var(--primary);
-    background: rgba(197, 140, 147, 0.15);
+    background: rgba(107, 29, 47, 0.12);
 }
 
 .searchResultsList {

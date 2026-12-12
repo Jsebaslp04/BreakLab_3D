@@ -26,6 +26,7 @@ import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metaliz
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
 import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
 import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
+import imgAccesorios3D from '../assets/Products/Variedades/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
 import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
 
 import imgNavidadBolasNombres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/bolas_navidad_nombres_flotantes_personalizados_impresion_3d_regalo_breaklab.jpeg';
@@ -56,24 +57,15 @@ export const SECTION_CONFIG = {
             { id: "sueteres-navidenos-ugly-sweater-3d", label: "Mini Suéteres 3D", image: imgNavidadSueteres }
         ]
     },
-    boxs: {
-        key: 'boxs',
-        title: 'BOXS Y KITS',
-        icon: '🎁',
-        allLabel: 'Todos los Boxs & Kits',
-        allLink: '/Boxs',
-        items: [
-            { id: "kit-pareja-dragon", label: "Kit Pareja Dragón", image: imgDragonSet },
-            { id: "box-tematicas", label: "Boxs Temáticas", image: imgBoxTematica }
-        ]
-    },
     combos: {
         key: 'combos',
-        title: 'PACKS FAN',
+        title: 'PACKS & KITS',
         icon: '☕',
-        allLabel: 'Todos los Packs Fan',
+        allLabel: 'Todos los Packs & Kits',
         allLink: '/Combos',
         items: [
+            { id: "kit-pareja-dragon", label: "Kit Pareja Dragón", image: imgDragonSet },
+            { id: "box-tematicas", label: "Boxs Temáticas", image: imgBoxTematica },
             { id: "combo-avengers", label: "Pack Avengers", image: imgComboAvengers },
             { id: "combo-batman", label: "Pack Batman", image: imgComboBatman },
             { id: "combo-bob-esponja", label: "Pack Bob Esponja", image: imgComboBobEsponja },
@@ -84,24 +76,34 @@ export const SECTION_CONFIG = {
             { id: "combo-mugs-one-piece", label: "Pack One Piece", image: imgComboOnePiece }
         ]
     },
-    personalizamos: {
-        key: 'personalizamos',
-        title: 'PERSONALIZAMOS',
+    impresiones3d: {
+        key: 'impresiones3d',
+        title: 'IMPRESIONES 3D',
+        icon: '🖨️',
+        allLabel: 'Todo en Impresión 3D',
+        allLink: '/Impresiones3D',
+        items: [
+            { id: "figuras-3d", label: "Figuras 3D", image: imgCatFiguras3D },
+            { id: "llaveros-impresion-3d", label: "Llaveros Impresión 3D", image: imgLlaveros3D },
+            { id: "soportes", label: "Soportes 3D", image: imgSoportes },
+            { id: "accesorios-3d", label: "Accesorios y Decoración 3D", image: imgAccesorios3D }
+        ]
+    },
+    sublimacion: {
+        key: 'sublimacion',
+        title: 'SUBLIMACIÓN',
         icon: '🎨',
-        allLabel: 'Todos los Personalizados',
-        allLink: '/Personalizamos',
+        allLabel: 'Todo en Sublimación',
+        allLink: '/Sublimacion',
         items: [
             { id: "mugs-personalizados", label: "Mugs Personalizados", image: imgCatMugs },
             { id: "mug-color-interno-corazon", label: "Mug Color Interno", image: imgMugCorazon },
             { id: "vasos-personalizados", label: "Vasos Personalizados", image: imgCatVasos },
-            { id: "llaveros", label: "Llaveros (Todos)", image: imgCatLlaveros },
-            { id: "llaveros-impresion-3d", label: "Llaveros Impresión 3D", image: imgLlaveros3D },
-            { id: "llaveros-acrilicos-personalizados", label: "Llaveros Acrílicos Personalizados", image: imgLlaverosAcrilicos },
-            { id: "llaveros-metalizados-personalizados", label: "Llaveros Metalizados Personalizados", image: imgLlaverosMetalizados },
             { id: "rompecabezas", label: "Rompecabezas", image: imgCatRompecabezas },
-            { id: "figuras-3d", label: "Figuras 3D", image: imgCatFiguras3D },
-            { id: "soportes", label: "Soportes Celular", image: imgSoportes },
-            { id: "variedades", label: "Variedades", image: imgCatVariedades }
+            { id: "llaveros-sublimacion", label: "Llaveros Sublimados", image: imgCatLlaveros },
+            { id: "llaveros-acrilicos-personalizados", label: "Llaveros Acrílicos", image: imgLlaverosAcrilicos },
+            { id: "llaveros-metalizados-personalizados", label: "Llaveros Metalizados", image: imgLlaverosMetalizados },
+            { id: "variedades", label: "Detalles y Variedades", image: imgCatVariedades }
         ]
     }
 };
@@ -110,7 +112,7 @@ export const getActiveSectionKey = (activeCategoryId, explicitSection) => {
     if (explicitSection && SECTION_CONFIG[explicitSection]) {
         return explicitSection;
     }
-    if (!activeCategoryId) return 'boxs';
+    if (!activeCategoryId) return 'impresiones3d';
 
     const normalized = String(activeCategoryId).toLowerCase();
     // Comprobación de Especial Navidad
@@ -123,43 +125,52 @@ export const getActiveSectionKey = (activeCategoryId, explicitSection) => {
         return 'navidad';
     }
 
-
-    // Comprobación de Boxs y Kits
-    if (
-        normalized === 'boxs' ||
-        normalized === 'box' ||
-        SECTION_CONFIG.boxs.items.some(it => it.id === normalized)
-    ) {
-        return 'boxs';
-    }
-
-    // Comprobación de Combos / Packs Fan
+    // Comprobación de Combos / Packs & Kits
     if (
         normalized === 'combos' ||
         normalized === 'packs' ||
+        normalized === 'boxs' ||
+        normalized === 'box' ||
         normalized.startsWith('combo-') ||
         SECTION_CONFIG.combos.items.some(it => it.id === normalized)
     ) {
         return 'combos';
     }
 
-    // Comprobación de Personalizamos
+    // Comprobación de Impresiones 3D
     if (
+        normalized === 'impresiones-3d' ||
+        normalized === 'impresiones3d' ||
+        normalized === 'llaveros-3d' ||
+        normalized === 'llaveros-impresion-3d' ||
+        normalized === 'accesorios-3d' ||
+        normalized.startsWith('figuras-3d') ||
+        normalized.startsWith('soporte') ||
+        SECTION_CONFIG.impresiones3d.items.some(it => it.id === normalized)
+    ) {
+        return 'impresiones3d';
+    }
+
+    // Comprobación de Sublimación
+    if (
+        normalized === 'sublimacion' ||
         normalized === 'personalizamos' ||
         normalized === 'personalizados' ||
-        SECTION_CONFIG.personalizamos.items.some(it => it.id === normalized || normalized.startsWith(it.id))
+        normalized === 'llaveros' ||
+        normalized.startsWith('rompecabezas') ||
+        SECTION_CONFIG.sublimacion.items.some(it => it.id === normalized || normalized.startsWith(it.id))
     ) {
-        return 'personalizamos';
+        return 'sublimacion';
     }
 
     // Heurísticas de rescate
-    if (normalized.includes('box') || normalized.includes('dragon')) {
-        return 'boxs';
+    if (normalized.includes('3d') || normalized.includes('soporte')) {
+        return 'impresiones3d';
     }
-    if (normalized.includes('pack') || normalized.includes('combo')) {
+    if (normalized.includes('box') || normalized.includes('dragon') || normalized.includes('pack') || normalized.includes('combo')) {
         return 'combos';
     }
-    return 'personalizamos';
+    return 'sublimacion';
 };
 
 export const isCategoryActive = (currentId, itemId) => {
@@ -176,31 +187,31 @@ export const isCategoryActive = (currentId, itemId) => {
 
 // Accesos alternativos entre departamentos principales
 const OTHER_SECTIONS_INFO = {
-    boxs: [
-        { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
-        { key: 'combos', label: 'Packs Fan', icon: '☕', link: '/Combos' },
-        { key: 'personalizamos', label: 'Personalizados', icon: '🎨', link: '/Personalizamos' }
-    ],
     combos: [
         { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
-        { key: 'boxs', label: 'Boxs y Kits', icon: '🎁', link: '/Boxs' },
-        { key: 'personalizamos', label: 'Personalizados', icon: '🎨', link: '/Personalizamos' }
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' }
     ],
-    personalizamos: [
+    impresiones3d: [
         { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
-        { key: 'boxs', label: 'Boxs y Kits', icon: '🎁', link: '/Boxs' },
-        { key: 'combos', label: 'Packs Fan', icon: '☕', link: '/Combos' }
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
+    ],
+    sublimacion: [
+        { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
     ],
     navidad: [
-        { key: 'boxs', label: 'Boxs y Kits', icon: '🎁', link: '/Boxs' },
-        { key: 'personalizamos', label: 'Personalizados', icon: '🎨', link: '/Personalizamos' },
-        { key: 'combos', label: 'Packs Fan', icon: '☕', link: '/Combos' }
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
     ]
 };
 
 export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose }) {
     const currentSectionKey = getActiveSectionKey(activeCategoryId, sectionKey);
-    const currentSection = SECTION_CONFIG[currentSectionKey] || SECTION_CONFIG.boxs;
+    const currentSection = SECTION_CONFIG[currentSectionKey] || SECTION_CONFIG.combos;
     const otherSections = OTHER_SECTIONS_INFO[currentSectionKey] || [];
     const isAllActive = activeCategoryId === currentSection.key;
 

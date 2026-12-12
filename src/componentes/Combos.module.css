@@ -280,11 +280,11 @@
 /* Hero Banner */
 .heroBanner {
     background: linear-gradient(135deg, #fffaf6 0%, #fbf1f3 50%, #f6e5e9 100%);
-    border: 1.5px solid rgba(197, 140, 147, 0.28);
+    border: 1.5px solid rgba(107, 29, 47, 0.28);
     border-radius: 28px;
     padding: 2.2rem 2rem;
     margin-bottom: 3.5rem;
-    box-shadow: 0 10px 30px rgba(90, 60, 40, 0.05), 0 0 1px rgba(197, 140, 147, 0.2);
+    box-shadow: 0 10px 30px rgba(90, 60, 40, 0.05), 0 0 1px rgba(107, 29, 47, 0.2);
     position: relative;
     overflow: hidden;
 }
@@ -530,19 +530,19 @@
     gap: 12px;
     padding: 12px 18px;
     background: #ffffff;
-    border: 1.5px solid var(--primary, #c58c93);
+    border: 1.5px solid var(--primary, #6b1d2f);
     border-radius: 16px;
     color: var(--secondary, #5a3c28);
     font-family: inherit;
     font-size: 0.95rem;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(197, 140, 147, 0.15);
+    box-shadow: 0 4px 14px rgba(107, 29, 47, 0.15);
     transition: all 0.2s ease;
 }
 
 .mobileFilterBtn:hover {
-    background: var(--primary-light, #f9f1f2);
-    border-color: var(--primary-hover, #af747b);
+    background: var(--primary-light, #f4ebe6);
+    border-color: var(--primary-hover, #4e1220);
 }
 
 .mobileFilterIcon {
@@ -560,17 +560,17 @@
 }
 
 .mobileFilterText strong {
-    color: var(--primary-hover, #af747b);
+    color: var(--primary-hover, #4e1220);
 }
 
 .mobileFilterAction {
     font-weight: 700;
     font-size: 0.82rem;
-    background: linear-gradient(135deg, #c58c93, #af747b);
+    background: linear-gradient(135deg, #6b1d2f, #4e1220);
     color: #ffffff;
     padding: 4px 12px;
     border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(197, 140, 147, 0.3);
+    box-shadow: 0 2px 6px rgba(107, 29, 47, 0.3);
 }
 
 @media (max-width: 991px) {

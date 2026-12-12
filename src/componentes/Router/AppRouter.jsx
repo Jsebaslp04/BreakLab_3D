@@ -1,8 +1,8 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Inicio } from "../Inicio";
-import { Boxs } from "../Boxs";
-import { Personalizamos } from "../Personalizamos";
+import { Impresiones3D } from "../Impresiones3D";
+import { Sublimacion } from "../Sublimacion";
 import { Combos } from "../Combos";
 import { Contacto } from "../Contacto";
 import { Informacion } from "../Informacion";
@@ -14,15 +14,20 @@ export const AppRouter = () => {
     return (
         <Routes>
             <Route path="/" element={<Inicio />} />
-            <Route path="/Boxs" element={<Boxs />} />
-            <Route path="/box" element={<Boxs />} />
-            <Route path="/Box" element={<Boxs />} />
+            <Route path="/Boxs" element={<Navigate to="/Combos" replace />} />
+            <Route path="/box" element={<Navigate to="/Combos" replace />} />
+            <Route path="/Box" element={<Navigate to="/Combos" replace />} />
             <Route path="/Combos" element={<Combos />} />
             <Route path="/combos" element={<Combos />} />
             <Route path="/Packs" element={<Combos />} />
             <Route path="/packs" element={<Combos />} />
-            <Route path="/Personalizamos" element={<Personalizamos />} />
-            <Route path="/personalizamos" element={<Personalizamos />} />
+            <Route path="/Impresiones3D" element={<Impresiones3D />} />
+            <Route path="/impresiones-3d" element={<Impresiones3D />} />
+            <Route path="/impresiones3d" element={<Impresiones3D />} />
+            <Route path="/Sublimacion" element={<Sublimacion />} />
+            <Route path="/sublimacion" element={<Sublimacion />} />
+            <Route path="/Personalizamos" element={<Navigate to="/Sublimacion" replace />} />
+            <Route path="/personalizamos" element={<Navigate to="/Sublimacion" replace />} />
             <Route path="/Envios" element={<Inicio />} />
             <Route path="/envios" element={<Inicio />} />
             <Route path="/Contacto" element={<Contacto />} />

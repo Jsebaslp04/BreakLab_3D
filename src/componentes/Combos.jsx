@@ -5,6 +5,7 @@ import styles from './Combos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
 // Imágenes reales de alta calidad de la carpeta banner-combos-mugs-coleccionables-breaklab
+import { imgDragonSet, imgBoxTematica } from '../data/products';
 import imgComboAvengers from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.png';
 import imgComboBatman from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.png';
 import imgComboBobEsponja from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.jpeg';
@@ -17,9 +18,9 @@ import imgComboOnePiece from '../assets/banner-combos-mugs-coleccionables-breakl
 export const Combos = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
     useSEO({
-        title: "Packs de Mugs Temáticos y Personalizados | BreakLab",
-        description: "Encuentra packs exclusivos de mugs coleccionables en Bogotá. Los Simpson, Friends, One Piece, Avengers, Batman, Bob Esponja, Looney Tunes y más.",
-        keywords: "packs de mugs, tazas coleccionables, mugs personalizados bogota, set de mugs friends, mugs los simpson, breaklab packs"
+        title: "Packs y Kits Coleccionables Personalizados | BreakLab 3D",
+        description: "Encuentra packs exclusivos de mugs coleccionables, Kit Pareja Dragón y Boxs Temáticas en Bogotá: Los Simpson, Friends, One Piece, Avengers, Batman, Bob Esponja, Looney Tunes y más.",
+        keywords: "packs de mugs, kit pareja dragon, box tematica anime, tazas coleccionables, mugs personalizados bogota, breaklab packs"
     });
 
     useEffect(() => {
@@ -27,6 +28,20 @@ export const Combos = () => {
     }, []);
 
     const categories = [
+        {
+            id: 'kit-pareja-dragon',
+            name: 'Kit Pareja Dragón',
+            image: imgDragonSet,
+            alt: 'Kit Regalo Pareja Cómo Entrenar a Tu Dragón Chimuelo y Furia Luminosa BreakLab',
+            theme: styles.themeRomantic
+        },
+        {
+            id: 'box-tematicas',
+            name: 'Box Temática Anime',
+            image: imgBoxTematica,
+            alt: 'Box Sorpresa Temática One Piece Anime BreakLab',
+            theme: styles.themePlayful
+        },
         {
             id: 'combo-avengers',
             name: 'Pack Avengers',
@@ -112,8 +127,8 @@ export const Combos = () => {
 
                 <main className={styles.mainContent}>
                     <div className={styles.header}>
-                <h1 className={styles.title}>Packs de Mugs Coleccionables</h1>
-                <p className={styles.subtitle}>Descubre nuestros espectaculares packs temáticos de tazas. Llévate la colección completa de tus personajes favoritos o regala un detalle inolvidable.</p>
+                <h1 className={styles.title}>Packs y Kits Coleccionables</h1>
+                <p className={styles.subtitle}>Descubre nuestros espectaculares packs temáticos de tazas, kits para pareja y cajas sorpresa. Llévate la colección completa de tus personajes favoritos o regala un detalle inolvidable.</p>
             </div>
 
             <div className={styles.heroBanner}>

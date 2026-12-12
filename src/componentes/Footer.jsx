@@ -29,9 +29,10 @@ export function Footer() {
                 <div className={styles.col}>
                     <h3>Categorías</h3>
                     <ul>
-                        <li><Link to="/Boxs" className={styles.footer_link}>Boxs</Link></li>
+                        <li><Link to="/categoria/especial-navidad" className={styles.footer_link}>Especial Navidad</Link></li>
+                        <li><Link to="/Impresiones3D" className={styles.footer_link}>Impresiones 3D</Link></li>
+                        <li><Link to="/Sublimacion" className={styles.footer_link}>Sublimación</Link></li>
                         <li><Link to="/Combos" className={styles.footer_link}>Packs</Link></li>
-                        <li><Link to="/Personalizamos" className={styles.footer_link}>Personalizamos</Link></li>
                     </ul>
                 </div>
                 <div className={styles.col}>
