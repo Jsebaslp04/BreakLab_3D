@@ -1178,8 +1178,8 @@ export function HeroPrinterAnimation() {
 
         const resize = () => {
             const rect = wrap.getBoundingClientRect();
-            width = Math.max(300, rect.width);
-            height = Math.max(270, rect.height);
+            width = Math.max(240, rect.width);
+            height = Math.max(230, rect.height);
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);

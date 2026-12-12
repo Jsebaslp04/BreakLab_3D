@@ -450,9 +450,8 @@ export const Menu = () => {
                                     </div>
                                     <div className={styles.megaColumn}>
                                         <span className={styles.megaColumnHeader}>🔑 Llaveros y Detalles</span>
-                                        <Link to="/categoria/llaveros-sublimacion" className={styles.megaSubItem}>Todos los Llaveros Sublimados</Link>
+                                        <Link to="/categoria/llaveros-sublimacion" className={styles.megaSubItem}>Llaveros Sublimados</Link>
                                         <Link to="/categoria/llaveros-acrilicos-personalizados" className={styles.megaSubItem}>Llaveros Acrílicos Personalizados</Link>
-                                        <Link to="/categoria/llaveros-metalizados-personalizados" className={styles.megaSubItem}>Llaveros Metalizados Personalizados</Link>
                                         <Link to="/categoria/variedades" className={styles.megaSubItem}>Detalles y Variedades</Link>
                                     </div>
                                 </div>
@@ -557,9 +556,8 @@ export const Menu = () => {
                                 <Link to="/categoria/mug-color-interno-corazon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>💖 Mug Color Interno Corazón</Link>
                                 <Link to="/categoria/vasos-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🥤 Vasos Personalizados</Link>
                                 <Link to="/categoria/rompecabezas" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🧩 Rompecabezas</Link>
-                                <Link to="/categoria/llaveros-sublimacion" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🔑 Llaveros Sublimados (Todos)</Link>
+                                <Link to="/categoria/llaveros-sublimacion" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🔑 Llaveros Sublimados</Link>
                                 <Link to="/categoria/llaveros-acrilicos-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>✨ Llaveros Acrílicos</Link>
-                                <Link to="/categoria/llaveros-metalizados-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🗝️ Llaveros Metalizados</Link>
                                 <Link to="/categoria/variedades" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🎁 Detalles y Variedades</Link>
                             </div>
                         </div>

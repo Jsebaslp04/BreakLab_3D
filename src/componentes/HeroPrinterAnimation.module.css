@@ -36,14 +36,18 @@
 .statusPill {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
     padding: 4px 13px;
+    max-width: 94%;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.85);
     border: 1px solid rgba(90, 60, 40, 0.12);
     color: var(--text-medium);
     font-size: 0.74rem;
     font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
     letter-spacing: 0.01em;
     box-shadow: 0 4px 12px rgba(58, 37, 24, 0.05);
 }
@@ -51,6 +55,7 @@
 .statusDot {
     width: 7px;
     height: 7px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: #6f1a30;
     box-shadow: 0 0 8px rgba(111, 26, 48, 0.5);
@@ -117,11 +122,31 @@
 
 @media (max-width: 540px) {
     .stage {
-        height: 295px;
+        height: 290px;
+    }
+
+    .statusPill {
+        font-size: 0.7rem;
+        padding: 4px 11px;
     }
 
     .charBtn {
-        padding: 4px 10px;
+        padding: 5px 10px;
         font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .stage {
+        height: 255px;
+    }
+
+    .charSwitcher {
+        gap: 5px;
+    }
+
+    .charBtn {
+        padding: 4px 9px;
+        font-size: 0.7rem;
     }
 }

@@ -10,7 +10,6 @@ import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-pe
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
 import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
-import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-destapador-personalizado/llavero_abridor_metalico_personalizable_sublimacion.jpeg';
 import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
 
 export const Sublimacion = () => {
@@ -31,9 +30,8 @@ export const Sublimacion = () => {
         { id: 'mug-color-interno-corazon', name: 'Mug Color Interno Corazón', image: imgMugCorazon, theme: styles.themeFestive },
         { id: 'vasos-personalizados', name: 'Vasos Personalizados', image: imgCatVasos, theme: styles.themeMasculine },
         { id: 'rompecabezas', name: 'Rompecabezas', image: imgCatRompecabezas, theme: styles.themeFestive },
-        { id: 'llaveros-sublimacion', name: 'Llaveros Sublimados (Todos)', image: imgCatLlaveros, theme: styles.themePlayful },
-        { id: 'llaveros-acrilicos-personalizados', name: 'Llaveros Acrílicos', image: imgLlaverosAcrilicos, theme: styles.themePlayful },
-        { id: 'llaveros-metalizados-personalizados', name: 'Llaveros Metalizados', image: imgLlaverosMetalizados, theme: styles.themeMasculine },
+        { id: 'llaveros-sublimacion', name: 'Llaveros Sublimados', image: imgCatLlaveros, theme: styles.themePlayful },
+        { id: 'llaveros-acrilicos-personalizados', name: 'Llaveros Acrílicos', image: imgLlaverosAcrilicos, theme: styles.themeMasculine },
         { id: 'variedades', name: 'Detalles y Variedades', image: imgCatVariedades, theme: styles.themeFestive }
     ];
 

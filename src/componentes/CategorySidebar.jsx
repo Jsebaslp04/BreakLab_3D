@@ -22,7 +22,6 @@ import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-pe
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
 import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
 import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
-import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-destapador-personalizado/llavero_abridor_metalico_personalizable_sublimacion.jpeg';
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
 import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
 import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
@@ -102,7 +101,6 @@ export const SECTION_CONFIG = {
             { id: "rompecabezas", label: "Rompecabezas", image: imgCatRompecabezas },
             { id: "llaveros-sublimacion", label: "Llaveros Sublimados", image: imgCatLlaveros },
             { id: "llaveros-acrilicos-personalizados", label: "Llaveros Acrílicos", image: imgLlaverosAcrilicos },
-            { id: "llaveros-metalizados-personalizados", label: "Llaveros Metalizados", image: imgLlaverosMetalizados },
             { id: "variedades", label: "Detalles y Variedades", image: imgCatVariedades }
         ]
     }

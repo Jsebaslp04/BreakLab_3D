@@ -311,15 +311,52 @@
 }
 
 @media (max-width: 540px) {
+    .hero_promo_grid {
+        padding: 1.45rem 1rem 1.85rem;
+        gap: 1.25rem;
+    }
+
+    .hero_promo_title {
+        font-size: clamp(1.62rem, 6.8vw, 2.05rem);
+        margin-bottom: 0.85rem;
+    }
+
+    .hero_promo_desc {
+        font-size: 0.93rem;
+        line-height: 1.55;
+        margin-bottom: 1.2rem;
+    }
+
+    .hero_promo_services {
+        gap: 0.45rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .service_chip {
+        padding: 0.4rem 0.85rem;
+        font-size: 0.78rem;
+        gap: 5px;
+    }
+
     .hero_promo_actions {
         width: 100%;
         flex-direction: column;
+        gap: 0.7rem;
+        margin-bottom: 1.25rem;
     }
 
     .hero_cta_primary,
     .hero_cta_secondary {
         width: 100%;
         justify-content: center;
+        padding: 0.88rem 1.4rem;
+        font-size: 0.92rem;
+    }
+
+    .hero_trust_strip {
+        font-size: 0.74rem;
+        gap: 0.35rem 0.45rem;
+        padding-top: 0.85rem;
     }
 }
 
@@ -407,7 +444,7 @@
     left: -8%;
     width: 320px;
     height: 320px;
-    background: radial-gradient(circle, rgba(240, 143, 192, 0.35) 0%, rgba(240, 143, 192, 0) 70%);
+    background: radial-gradient(circle, rgba(107, 29, 47, 0.14) 0%, rgba(107, 29, 47, 0) 70%);
     border-radius: 50%;
     filter: blur(40px);
     z-index: 1;

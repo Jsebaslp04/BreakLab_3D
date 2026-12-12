@@ -190,17 +190,22 @@
 /* Móvil y tablet pequeña: texto breve para mantener una sola línea delgada sin cortes */
 @media (max-width: 760px) {
     .inner {
-        padding: 5px 34px 5px 12px;
-        min-height: 34px;
+        padding: 5px 38px 5px 10px;
+        min-height: 36px;
     }
 
     .content {
-        gap: 8px;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        gap: 7px;
         max-width: 100%;
     }
 
     .text {
-        font-size: 0.74rem;
+        font-size: 0.73rem;
+        min-width: 0;
+        flex: 0 1 auto;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -214,12 +219,33 @@
     }
 
     .cta {
-        padding: 2px 9px;
+        padding: 3px 9px;
         font-size: 0.7rem;
     }
 
     .closeBtn {
-        right: 8px;
+        right: 6px;
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .inner {
+        padding: 5px 34px 5px 8px;
+    }
+
+    .content {
+        gap: 6px;
+    }
+
+    .text {
+        font-size: 0.7rem;
+    }
+
+    .cta {
+        padding: 2px 8px;
+        font-size: 0.68rem;
     }
 }
 
