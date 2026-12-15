@@ -547,23 +547,30 @@ export function ProductoDetalle() {
                                 ))}
                             </div>
                             <div className={styles.modalActions}>
-                                <button className={styles.btnSecondary} onClick={handleGoToCart}>
-                                    🛒 Ir al Carrito
-                                </button>
                                 {hasSelection ? (
-                                    <button
-                                        className={styles.btnPrimary}
-                                        onClick={handleAddSuggestionsAndGoToCart}
-                                    >
-                                        ✓ Agregar seleccionados e ir al Carrito
-                                    </button>
+                                    <>
+                                        <button
+                                            className={styles.btnPrimary}
+                                            onClick={handleAddSuggestionsAndGoToCart}
+                                        >
+                                            ✓ Agregar seleccionados e ir al Carrito
+                                        </button>
+                                        <button className={styles.btnSecondary} onClick={handleGoToCart}>
+                                            🛒 Ir al Carrito sin extras
+                                        </button>
+                                    </>
                                 ) : (
-                                    <button
-                                        className={styles.btnContinue}
-                                        onClick={handleContinueShopping}
-                                    >
-                                        Seguir explorando
-                                    </button>
+                                    <>
+                                        <button className={styles.btnPrimary} onClick={handleGoToCart}>
+                                            🛒 Ir al Carrito
+                                        </button>
+                                        <button
+                                            className={styles.btnContinue}
+                                            onClick={handleContinueShopping}
+                                        >
+                                            Seguir explorando
+                                        </button>
+                                    </>
                                 )}
                             </div>
                         </div>
