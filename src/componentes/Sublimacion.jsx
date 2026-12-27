@@ -5,11 +5,10 @@ import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
 import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
-import imgMugCorazon from '../assets/Products/Mugs/taza-blanca-ceramica-asa-corazon-regalo.png';
 import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
+import imgCatTermos from '../assets/Products/Termos_caramañolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramañola.jpeg';
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
-import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
 import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
 
 export const Sublimacion = () => {
@@ -27,11 +26,10 @@ export const Sublimacion = () => {
 
     const categories = [
         { id: 'mugs-personalizados', name: 'Mugs Personalizados', image: imgCatMugs, theme: styles.themePlayful },
-        { id: 'mug-color-interno-corazon', name: 'Mug Color Interno Corazón', image: imgMugCorazon, theme: styles.themeFestive },
         { id: 'vasos-personalizados', name: 'Vasos Personalizados', image: imgCatVasos, theme: styles.themeMasculine },
+        { id: 'termos-personalizados', name: 'Termos Personalizados', image: imgCatTermos, theme: styles.themeRomantic },
         { id: 'rompecabezas', name: 'Rompecabezas', image: imgCatRompecabezas, theme: styles.themeFestive },
         { id: 'llaveros-sublimacion', name: 'Llaveros Sublimados', image: imgCatLlaveros, theme: styles.themePlayful },
-        { id: 'llaveros-acrilicos-personalizados', name: 'Llaveros Acrílicos', image: imgLlaverosAcrilicos, theme: styles.themeMasculine },
         { id: 'variedades', name: 'Detalles y Variedades', image: imgCatVariedades, theme: styles.themeFestive }
     ];
 

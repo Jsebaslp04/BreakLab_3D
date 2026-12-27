@@ -17,10 +17,98 @@
 .header {
     background: var(--primary);
     color: white;
-    padding: 2rem;
+    padding: 1.75rem 2rem;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.headerCount {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.emptyActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.continueBtnSecondary {
+    background: var(--bg-cream);
+    color: var(--primary);
+    border: 1.5px solid var(--border-primary);
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.continueBtnSecondary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.itemPriceRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem;
+}
+
+.itemSubtotal {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+.itemSubtotal strong {
+    color: var(--text-dark);
+}
+
+.itemMetaText {
+    margin: 0.22rem 0;
+    font-size: 0.86rem;
+    color: var(--text-medium);
+    word-break: break-word;
+}
+
+.itemMetaItalic {
+    font-style: italic;
+}
+
+.cartOptionsGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+}
+
+.clearCartBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-medium);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.clearCartBtn:hover {
+    color: #d32f2f;
 }
 
 .headerTitle {
@@ -191,11 +279,16 @@
     background: transparent;
     border: 1px solid #ffcccc;
     color: #d32f2f;
-    padding: 0.6rem 1.2rem;
+    padding: 0.55rem 1.05rem;
     border-radius: 20px;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s;
 }
 
@@ -207,20 +300,27 @@
 }
 
 .addMoreSection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.2rem;
 }
 
 .addMoreLink {
     color: var(--primary);
     text-decoration: none;
     font-weight: 700;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
+    font-size: 1rem;
+    transition: all 0.25s ease;
     background: var(--bg-body);
-    padding: 1rem 2rem;
+    padding: 0.85rem 1.5rem;
     border-radius: 30px;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 1px dashed var(--border-primary);
 }
 
@@ -235,9 +335,33 @@
 /* Footer */
 .footer {
     background: var(--bg-body);
-    padding: 2.5rem;
+    padding: 2rem 2.5rem 2.5rem;
     border-radius: 20px;
     border: 1px solid var(--border-light);
+}
+
+.shippingRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--border-medium);
+    font-size: 0.98rem;
+}
+
+.shippingLabel {
+    font-weight: 700;
+    color: var(--text-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.shippingValue {
+    color: var(--text-medium);
+    text-align: right;
+    line-height: 1.4;
 }
 
 .totalRow {
@@ -367,18 +491,43 @@
     }
 
     .addMoreSection {
+        flex-direction: column;
+        gap: 0.65rem;
         margin-bottom: 1.5rem;
     }
 
     .addMoreLink {
         width: 100%;
-        padding: 0.85rem 1rem;
-        font-size: 0.96rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.94rem;
+    }
+
+    .emptyActions {
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .continueBtn,
+    .continueBtnSecondary {
+        width: 100%;
+        text-align: center;
     }
 
     .footer {
         padding: 1.25rem 1rem;
         border-radius: 16px;
+    }
+
+    .shippingRow {
+        flex-direction: column;
+        gap: 0.3rem;
+        padding-bottom: 0.9rem;
+        margin-bottom: 0.95rem;
+        font-size: 0.9rem;
+    }
+
+    .shippingValue {
+        text-align: left;
     }
 
     .totalRow {

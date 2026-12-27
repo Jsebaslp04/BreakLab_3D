@@ -29,7 +29,6 @@ export function Footer() {
                 <div className={styles.col}>
                     <h3>Categorías</h3>
                     <ul>
-                        <li><Link to="/categoria/especial-navidad" className={styles.footer_link}>Especial Navidad</Link></li>
                         <li><Link to="/Impresiones3D" className={styles.footer_link}>Impresiones 3D</Link></li>
                         <li><Link to="/Sublimacion" className={styles.footer_link}>Sublimación</Link></li>
                         <li><Link to="/Combos" className={styles.footer_link}>Packs</Link></li>
@@ -48,19 +47,19 @@ export function Footer() {
                 <div className={styles.col}>
                     <h3>Síguenos</h3>
                     <div className={styles.social_container}>
-                        <a href="https://wa.me/573208738961" target="_blank" rel="noreferrer" className={`${styles.social_badge} ${styles.whatsapp}`}>
+                        <a href="https://wa.me/573208738961" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.whatsapp}`}>
                             <img src={whatsappIcon} alt="WhatsApp" className={styles.social_icon} />
                             <span>WhatsApp</span>
                         </a>
-                        <a href="https://www.facebook.com/profile.php?id=61573469891570&locale=es_LA" target="_blank" rel="noreferrer" className={`${styles.social_badge} ${styles.facebook}`}>
+                        <a href="https://www.facebook.com/profile.php?id=61573469891570&locale=es_LA" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.facebook}`}>
                             <img src={facebookIcon} alt="Facebook" className={styles.social_icon} />
                             <span>Facebook</span>
                         </a>
-                        <a href="https://www.instagram.com/breaklab.colombia/" target="_blank" rel="noreferrer" className={`${styles.social_badge} ${styles.instagram}`}>
+                        <a href="https://www.instagram.com/breaklab.colombia/" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.instagram}`}>
                             <img src={instagramIcon} alt="Instagram" className={styles.social_icon} />
                             <span>Instagram</span>
                         </a>
-                        <a href="https://www.tiktok.com/@breaklab6" target="_blank" rel="noreferrer" className={`${styles.social_badge} ${styles.tiktok}`}>
+                        <a href="https://www.tiktok.com/@breaklab6" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.tiktok}`}>
                             <img src={tiktokIcon} alt="TikTok" className={styles.social_icon} />
                             <span>TikTok</span>
                         </a>

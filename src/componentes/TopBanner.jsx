@@ -22,12 +22,12 @@ const ANNOUNCEMENTS = [
         external: false,
     },
     {
-        id: "navidad",
-        badge: "Temporada",
-        text: "Especial Navidad disponible: adornos y recuerdos personalizados en 3D",
-        shortText: "Especial Navidad en 3D disponible",
-        ctaLabel: "Ver colección",
-        to: "/categoria/especial-navidad",
+        id: "nuevos-3d",
+        badge: "¡Nuevo!",
+        text: "🔥 Nuevas figuras 3D, lámparas y portavasos articulados — ¡haz que tu espacio destaque!",
+        shortText: "🔥 Nuevas figuras y decoración 3D",
+        ctaLabel: "Explorar 3D",
+        to: "/Impresiones3D",
         external: false,
     },
 ];

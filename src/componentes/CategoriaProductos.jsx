@@ -2,10 +2,10 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import styles from './CategoriaProductos.module.css';
 import { CategorySidebar } from './CategorySidebar';
-import { getCategoryProducts, isPackProduct, PACK_UNIT_PRICE } from '../data/products';
+import { getCategoryProducts, isPackProduct, PACK_UNIT_PRICE, formatPrice } from '../data/products';
 import { useSEO } from '../hooks/useSEO';
 
-function ProductCard({ product }) {
+export function ProductCard({ product }) {
     const isPack = isPackProduct(product);
     const [currentIdx, setCurrentIdx] = useState(0);
     const images = product.images && product.images.length > 0 ? product.images : [product.image];
@@ -98,7 +98,7 @@ function ProductCard({ product }) {
                     <div className={styles.priceRow}>
                         <span className={styles.productPrice}>
                             {product.price != null
-                                ? `${product.pricePrefix ? `${product.pricePrefix} ` : ''}$${product.price.toLocaleString()}`
+                                ? `${product.pricePrefix ? `${product.pricePrefix} ` : ''}$${formatPrice(product.price)}`
                                 : 'A cotizar 💬'}
                         </span>
                         <span className={styles.verDetalleBtn}>
@@ -111,7 +111,7 @@ function ProductCard({ product }) {
                             <span className={styles.packUnitNotice}>
                                 <span className={styles.packUnitBracket}>[</span>
                                 <span className={styles.packUnitText}>
-                                    O Unidad a <strong className={styles.packUnitPrice}>${PACK_UNIT_PRICE.toLocaleString()}</strong>
+                                    O Unidad a <strong className={styles.packUnitPrice}>${formatPrice(PACK_UNIT_PRICE)}</strong>
                                 </span>
                                 <span className={styles.packUnitBracket}>]</span>
                             </span>
@@ -123,7 +123,7 @@ function ProductCard({ product }) {
                             <span className={styles.packUnitNotice}>
                                 <span className={styles.packUnitBracket}>[</span>
                                 <span className={styles.packUnitText}>
-                                    O Set Completo x3 a <strong className={styles.packUnitPrice}>${product.priceMap['Set Completo x3'].toLocaleString()}</strong>
+                                    O Set Completo x3 a <strong className={styles.packUnitPrice}>${formatPrice(product.priceMap['Set Completo x3'])}</strong>
                                 </span>
                                 <span className={styles.packUnitBracket}>]</span>
                             </span>
@@ -161,10 +161,10 @@ function ProductCard({ product }) {
 
 const SUBCATEGORIES_CONFIG = {
     'rompecabezas': [
-        { id: 'rompecabezas-personalizados', label: '✨ ¡Personalízalo Tú!' },
         { id: 'rompecabezas-magneticos', label: '🧲 Rompecabezas Magnéticos' },
         { id: 'rompecabezas-carton', label: '🧩 Rompecabezas de Cartón' },
-        { id: 'rompecabezas-mdf', label: '🪵 Rompecabezas de MDF' }
+        { id: 'rompecabezas-mdf', label: '🪵 Rompecabezas de MDF' },
+        { id: 'rompecabezas-personalizados', label: '✨ Personalizados' }
     ],
     'rompecabezas-magneticos': [
         { id: 'rompecabezas-one-piece', label: '🏴‍☠️ One Piece' },
@@ -174,23 +174,6 @@ const SUBCATEGORIES_CONFIG = {
         { id: 'rompecabezas-pokemon', label: '⚡ Pokémon' },
         { id: 'rompecabezas-sailor-moon', label: '🌙 Sailor Moon' },
         { id: 'rompecabezas-yugi-oh', label: '🃏 Yu-Gi-Oh!' }
-    ],
-    'figuras-3d': [
-        { id: 'figuras-3d-silvestre-piolin', label: '🐱 Silvestre & Piolín' },
-        { id: 'figuras-3d-coyote-batman', label: '🦇 Coyote Batman' },
-        { id: 'figuras-3d-pantera-rosa', label: '🌸 Pantera Rosa' },
-        { id: 'figuras-3d-conde-patula', label: '🦆 Conde Pátula' },
-        { id: 'figuras-3d-et-extraterrestre', label: '👽 E.T. El Extraterrestre' },
-        { id: 'figuras-3d-estrella-fidget', label: '⭐ Estrella Fidget' },
-        { id: 'figuras-3d-coyote-correcaminos', label: '💣 Coyote & Correcaminos' },
-        { id: 'figuras-3d-anime-coleccion', label: '⚓ One Piece & Pokémon' },
-        { id: 'figuras-3d-mario-bros', label: '🍄 Bomb Mario Bros' },
-        { id: 'figuras-3d-bowser', label: '🐢 Bowser 3D' },
-        { id: 'figuras-3d-gengar', label: '😈 Gengar 3D' },
-        { id: 'figuras-3d-pokebola', label: '🔴 Pokebola Gengar' },
-        { id: 'figuras-3d-mewtwo', label: '🛡️ Mewtwo Armadura' },
-        { id: 'figuras-3d-mapache', label: '🦝 Mapache Fidget' },
-        { id: 'figuras-3d-t-rex', label: '🦖 Portacelulares T-Rex' },
     ],
     'soportes': [
         { id: 'soporte-porta-control-gta-vi', label: '🎮 Porta Control GTA VI' },
@@ -230,38 +213,41 @@ const SUBCATEGORIES_CONFIG = {
     ],
     'llaveros': [
         { id: 'llaveros-impresion-3d', label: '👾 Llaveros Impresión 3D' },
+        { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados Personalizados' },
         { id: 'llaveros-acrilicos-personalizados', label: '✨ Llaveros Acrílicos Personalizados' },
-        { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados Personalizados' }
+        { id: 'llaveros-mdf', label: '🪵 Llaveros de MDF' }
     ],
     'llaveros-sublimacion': [
+        { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados' },
         { id: 'llaveros-acrilicos-personalizados', label: '✨ Llaveros Acrílicos' },
-        { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados' }
+        { id: 'llaveros-mdf', label: '🪵 Llaveros de MDF' }
     ],
     'impresiones-3d': [
         { id: 'figuras-3d', label: '🤖 Figuras 3D' },
         { id: 'llaveros-impresion-3d', label: '👾 Llaveros 3D' },
-        { id: 'soportes', label: '📱 Soportes 3D' },
-        { id: 'accesorios-3d', label: '🧲 Accesorios 3D' }
+        { id: 'soportes', label: '📱 Soportes de Controles y Celulares' },
+        { id: 'accesorios-3d', label: '🏠 Hogar y Decoración 3D' },
+        { id: 'especial-navidad', label: '🎄 Especial Navidad' }
     ],
     'sublimacion': [
         { id: 'mugs-personalizados', label: '☕ Mugs Personalizados' },
-        { id: 'mug-color-interno-corazon', label: '💖 Mug Color Interno Corazón' },
         { id: 'vasos-personalizados', label: '🥤 Vasos Personalizados' },
+        { id: 'termos-personalizados', label: '🧊 Termos Personalizados' },
         { id: 'rompecabezas', label: '🧩 Rompecabezas' },
         { id: 'llaveros-sublimacion', label: '🔑 Llaveros Sublimados' },
         { id: 'variedades', label: '🎁 Detalles y Variedades' }
     ],
     'personalizamos': [
         { id: 'mugs-personalizados', label: '☕ Mugs Personalizados' },
-        { id: 'mug-color-interno-corazon', label: '💖 Mug Color Interno Corazón' },
         { id: 'vasos-personalizados', label: '🥤 Vasos Personalizados' },
+        { id: 'termos-personalizados', label: '🧊 Termos Personalizados' },
         { id: 'llaveros', label: '🔑 Llaveros (Todos)' },
         { id: 'llaveros-impresion-3d', label: '👾 Llaveros Impresión 3D' },
         { id: 'llaveros-acrilicos-personalizados', label: '✨ Llaveros Acrílicos Personalizados' },
         { id: 'llaveros-metalizados-personalizados', label: '🗝️ Llaveros Metalizados Personalizados' },
         { id: 'rompecabezas', label: '🧩 Rompecabezas' },
         { id: 'figuras-3d', label: '👾 Figuras 3D' },
-        { id: 'soportes', label: '📱 Soportes' },
+        { id: 'soportes', label: '📱 Soportes de Controles y Celulares' },
         { id: 'variedades', label: '🎁 Variedades' }
     ]
 };
@@ -270,237 +256,177 @@ const CATEGORY_HERO_CONFIG = {
     // Especial de Navidad
     'especial-navidad': {
         icon: '🎄',
-        badgePrimary: '🎄 Colección Exclusiva de Navidad',
-        badgePulse: '❄️ Temporada 2026',
-        title: 'Especial de Navidad: Adornos y Regalos Únicos con Alma',
-        callout: {
-            badge: '🎅 100% Personalizado Para Tu Hogar',
-            title: '¡Aparta tus adornos 3D y regalos personalizados para esta Navidad!',
-            text: 'Personaliza los nombres de tu familia, mascotas y seres queridos. Diseños exclusivos impresos en 3D en Bogotá con empaque navideño listo para regalar.'
-        },
-        description: 'Descubre nuestra colección especial de Navidad: esferas 3D con nombres flotantes, el moderno pesebre LOVE con la Sagrada Familia, colgantes para huellas de mascotas, galletas de jengibre de Mickey, esferas del Grinch y packs familiares con precio especial.',
+        badge: '🎄 Temporada 2026 · 100% Personalizado',
+        description: 'Esferas 3D con nombres, pesebre LOVE, huellas de mascotas y adornos navideños hechos a tu medida.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar y apartar detalles del Especial de Navidad 🎄✨ ¿Me podrían dar información de disponibilidad y tiempos de entrega?',
-        btnText: 'Aparta tus Detalles Navideños por WhatsApp 📱',
-        perks: ['🎁 Empaque especial navideño listo para obsequiar', '🚚 Envíos seguros a domicilio en Bogotá y alrededores', '⭐ Personalización con nombres y fechas']
+        btnText: 'Apartar por WhatsApp',
+        perks: ['✨ Nombres personalizados', '🚚 Envíos en Bogotá']
     },
     'navidad': {
         icon: '🎄',
-        badgePrimary: '🎄 Colección Exclusiva de Navidad',
-        badgePulse: '❄️ Temporada 2026',
-        title: 'Especial de Navidad: Adornos y Regalos Únicos con Alma',
-        callout: {
-            badge: '🎅 100% Personalizado Para Tu Hogar',
-            title: '¡Aparta tus adornos 3D y regalos personalizados para esta Navidad!',
-            text: 'Personaliza los nombres de tu familia, mascotas y seres queridos. Diseños exclusivos impresos en 3D en Bogotá con empaque navideño listo para regalar.'
-        },
-        description: 'Descubre nuestra colección especial de Navidad: esferas 3D con nombres flotantes, el moderno pesebre LOVE con la Sagrada Familia, colgantes para huellas de mascotas, galletas de jengibre de Mickey, esferas del Grinch y packs familiares con precio especial.',
+        badge: '🎄 Temporada 2026 · 100% Personalizado',
+        description: 'Esferas 3D con nombres, pesebre LOVE, huellas de mascotas y adornos navideños hechos a tu medida.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar y apartar detalles del Especial de Navidad 🎄✨ ¿Me podrían dar información de disponibilidad y tiempos de entrega?',
-        btnText: 'Aparta tus Detalles Navideños por WhatsApp 📱',
-        perks: ['🎁 Empaque especial navideño listo para obsequiar', '🚚 Envíos seguros a domicilio en Bogotá y alrededores', '⭐ Personalización con nombres y fechas']
+        btnText: 'Apartar por WhatsApp',
+        perks: ['✨ Nombres personalizados', '🚚 Envíos en Bogotá']
     },
     // Los más pedidos
     'los-mas-pedidos': {
         icon: '⭐',
-        badgePrimary: '⭐ Favoritos de la Comunidad',
-        badgePulse: '🔥 Más Vendidos',
-        title: 'Los Productos Más Pedidos en BreakLab 3D',
-        description: 'La selección de impresiones 3D y productos personalizados más solicitados en Bogotá: packs de mugs coleccionables, figuras 3D, rompecabezas magnéticos y kits temáticos.',
+        badge: '⭐ Más Vendidos',
+        description: 'Los favoritos de BreakLab 3D: packs de mugs, figuras 3D, rompecabezas magnéticos y kits temáticos.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar uno de sus productos más pedidos. ¿Me podrían dar información?',
-        btnText: 'Pregunta y Cotiza por WhatsApp',
-        perks: ['⭐ Calificación 5 estrellas', '⚡ Entrega coordinada en Bogotá', '💝 Diseños exclusivos con alma']
+        btnText: 'Cotizar por WhatsApp',
+        perks: ['⭐ Favoritos', '🚚 Envíos en Bogotá']
     },
     // Rompecabezas
     'rompecabezas': {
         icon: '🧩',
-        badgePrimary: '🧩 100% Personalizado',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: '¡Personalízalo Tú! Tu Foto, Recuerdo o Frase Hecho Rompecabezas',
-        description: 'Creamos tu rompecabezas a tu gusto: Magnético de 126 piezas (ideal para nevera), Madera MDF rígida sin marco o Cartón satinado (corazón de 75 piezas y circular de 41 piezas). Envíanos tu frase, foto o diseño favorito y te enviamos muestra digital previa.',
+        badge: '🧩 100% Personalizado',
+        description: 'Tu foto o diseño en rompecabezas magnético, madera MDF o cartón satinado, con muestra digital previa.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por un Rompecabezas Personalizado (Personalízalo Tú). ¿Qué opciones y precios tienen?',
-        btnText: 'Pregunta y Cotiza por el Tuyo',
-        perks: ['⚡ Atención inmediata por WhatsApp', '🎨 Previsualización digital antes de fabricar']
+        btnText: 'Cotizar el tuyo',
+        perks: ['🎨 Muestra previa digital', '⚡ Atención inmediata']
     },
-
     // Packs / Combos
     'combos': {
         icon: '☕',
-        badgePrimary: '☕ Packs Coleccionables Fan',
-        badgePulse: '📦 Set Completo o Por Unidad',
-        title: 'Packs Coleccionables de Mugs',
-        callout: {
-            badge: '✨ 100% Personalizado',
-            title: '¡También podemos hacer packs totalmente personalizados a tu gusto!',
-            text: 'Con fotos familiares, frases, series, recuerdos... ¡Cotiza aquí el tuyo!'
-        },
-        description: 'Colecciones completas de tus animes, películas y series favoritas: One Piece, Dragon Ball, Batman, Friends, Los Simpson, Looney Tunes y Caballeros del Zodiaco. Llévalos en pack completo con precio especial o elige mugs individuales a solo $15.900.',
+        badge: '☕ Pack Completo o Por Unidad',
+        description: 'Packs temáticos o 100% personalizados con tus fotos y series. Llévalos en set o por unidad a $15.900.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por los Packs de Mugs Coleccionables (Pack completo o por unidad). ¿Me podrían dar información?',
-        btnText: 'Pregunta y Cotiza tu Pack Favorito',
-        perks: ['⚡ Atención inmediata por WhatsApp', '📦 Pack completo o por unidad a $15.900']
+        btnText: 'Cotizar tu Pack',
+        perks: ['📦 Unidad desde $15.900', '✨ 100% personalizable']
     },
     'packs': {
         icon: '☕',
-        badgePrimary: '☕ Packs Coleccionables Fan',
-        badgePulse: '📦 Set Completo o Por Unidad',
-        title: 'Packs Coleccionables de Mugs',
-        callout: {
-            badge: '✨ 100% Personalizado',
-            title: '¡También podemos hacer packs totalmente personalizados a tu gusto!',
-            text: 'Con fotos familiares, frases, series, recuerdos... ¡Cotiza aquí el tuyo!'
-        },
-        description: 'Colecciones completas de tus animes, películas y series favoritas: One Piece, Dragon Ball, Batman, Friends, Los Simpson, Looney Tunes y Caballeros del Zodiaco. Llévalos en pack completo con precio especial o elige mugs individuales a solo $15.900.',
+        badge: '☕ Pack Completo o Por Unidad',
+        description: 'Packs temáticos o 100% personalizados con tus fotos y series. Llévalos en set o por unidad a $15.900.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por los Packs de Mugs Coleccionables (Pack completo o por unidad). ¿Me podrían dar información?',
-        btnText: 'Pregunta y Cotiza tu Pack Favorito',
-        perks: ['⚡ Atención inmediata por WhatsApp', '📦 Pack completo o por unidad a $15.900']
+        btnText: 'Cotizar tu Pack',
+        perks: ['📦 Unidad desde $15.900', '✨ 100% personalizable']
     },
-
     // Mugs Personalizados
     'mugs-personalizados': {
         icon: '☕',
-        badgePrimary: '☕ Cerámica Premium de 11 oz',
-        badgePulse: '🎨 100% Personalizable',
-        title: '¡Personalízalo Tú! Mugs Clásicos, Mágicos, Neón y Fondo Color',
-        description: 'Diseñamos tu mug soñado con fotografías, dedicatorias, nombres, caricaturas o tu código interactivo de Spotify. Elige entre acabados blanco clásico, fondo color, neón fluorescente, asa y borde dorado o el sorprendente mug mágico térmico.',
+        badge: '☕ Cerámica 11 oz · Sublimación HD',
+        description: 'Mugs clásicos, mágicos, neón, fondo color o borde dorado personalizados con tus fotos, frases o Spotify.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Mugs Personalizados con mi foto/diseño. ¿Me podrían dar detalles y precios?',
-        btnText: 'Pregunta y Cotiza tu Mug Personalizado',
-        perks: ['⚡ Atención inmediata por WhatsApp', '☕ Cerámica de alta definición y durabilidad']
+        btnText: 'Cotizar tu Mug',
+        perks: ['🎨 Diseño a medida', '⚡ Atención inmediata']
     },
-
     // Mug Color Interno Corazón
     'mug-color-interno-corazon': {
         icon: '💖',
-        badgePrimary: '💖 Asa de Corazón e Interior Rojo',
-        badgePulse: '🎁 Edición Especial Amor',
-        title: 'Mug Especial con Asa de Corazón e Interior Rojo',
-        description: 'El detalle más romántico de BreakLab para aniversarios, parejas y personas especiales: asa ergonómica en forma de corazón con interior en color rojo pasión. Personalízalo con tus mejores fotos, frases y canción escaneable de Spotify.',
+        badge: '💖 Edición Especial Parejas',
+        description: 'Asa en forma de corazón e interior rojo pasión, personalizado con tus fotos, frases o canción Spotify.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por el Mug con Asa de Corazón e interior rojo. ¿Qué diseños tienen disponibles?',
-        btnText: 'Pregunta y Cotiza tu Mug Corazón',
-        perks: ['⚡ Atención inmediata por WhatsApp', '💌 Ideal para parejas y aniversarios', '🎨 Muestra previa digital incluida']
+        btnText: 'Cotizar Mug Corazón',
+        perks: ['💌 Ideal para parejas', '🎨 Muestra digital previa']
     },
-
     // Vasos Personalizados
     'vasos-personalizados': {
         icon: '🥤',
-        badgePrimary: '🥤 Vidrio Satinado, Opalizado y Termos',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: '¡Personalízalo Tú! Vasos Frost, Jarras Mason Jar y Termos',
-        description: 'Vasos de vidrio esmerilado con tapa bambú, jarras tipo Mason Jar degradé, vasos opalizados y botellas o termos en acero inoxidable y aluminio personalizados a tu medida.',
-        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Vasos / Termos Personalizados con mi diseño. ¿Me podrían asesorar?',
-        btnText: 'Pregunta y Cotiza tu Vaso o Termo',
-        perks: ['⚡ Atención inmediata por WhatsApp', '🧊 Vidrio esmerilado y acero inoxidable de alta resistencia', '🎨 Diseño 100% a tu medida']
+        badge: '🥤 Vidrio Frost y Mason Jar',
+        description: 'Vasos esmerilados con tapa bambú, jarras degradé y opalizados personalizados a tu gusto.',
+        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Vasos Personalizados con mi diseño. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Vaso',
+        perks: ['🎨 100% a tu medida', '🧊 Alta resistencia']
     },
-
+    // Termos Personalizados
+    'termos-personalizados': {
+        icon: '🧊',
+        badge: '🧊 Termos en Acero Inoxidable',
+        description: 'Termos doble capa en acero inoxidable con tapa de animalitos o estilo deportivo, personalizados con tu nombre o diseño.',
+        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Termos Personalizados en acero inoxidable. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Termo',
+        perks: ['❄️ Frío y caliente', '🎨 Estampado full color']
+    },
     // Llaveros (General)
     'llaveros': {
         icon: '🔑',
-        badgePrimary: '🔑 Impresión 3D, Acrílicos y Metalizados',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: 'Llaveros Personalizados: Impresión 3D, Acrílicos y Metalizados',
-        description: 'Explora nuestras tres líneas de llaveros: Llaveros Impresión 3D (GTA VI, Hello Kitty, Aguacate Clicker, Mapache), Llaveros Acrílicos Personalizados (redondo, rectangular y corazón) y Llaveros Metalizados Personalizados con sublimación brillante o destapador.',
-        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Llaveros Personalizados (Impresión 3D, Acrílicos o Metalizados). ¿Qué opciones y precios tienen?',
-        btnText: 'Pregunta y Cotiza tus Llaveros',
-        perks: ['⚡ Atención inmediata por WhatsApp', '🗝️ Herraje metálico reforzado listo para usar', '✨ Descuentos especiales por cantidades']
+        badge: '🔑 Sublimados, Acrílicos y Metalizados',
+        description: 'Llaveros personalizados con tus fotos, personajes o marca en acrílico cristalino, metal brillante o destapador.',
+        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Llaveros Personalizados. ¿Qué opciones y precios tienen?',
+        btnText: 'Cotizar Llaveros',
+        perks: ['🗝️ Herraje reforzado', '✨ Precio por cantidad']
     },
-
     // Llaveros Impresión 3D
     'llaveros-3d': {
         icon: '👾',
-        badgePrimary: '👾 Llaveros Impresión 3D',
-        badgePulse: '⏳ Fabricación con Tiempo Previsto',
+        badge: '👾 Impresión 3D Multicolor',
         is3D: true,
-        title: 'Llaveros Impresión 3D: Colecciones Gamer, Articulados y Clickers',
-        description: 'Llaveros impresos en 3D multicolor y articulados (GTA VI Vice City, Hello Kitty 3D, Mapache Fidget, Pareja Aguacate Clicker) en PLA ecológico de alta definición.',
-        notice3D: 'Las piezas en impresión 3D se realizan con tiempo previsto, ya que requieren un proceso previo de modelado, fabricación y construcción artesanal para garantizar el más alto detalle y calidad.',
+        notice3D: 'Fabricación 3D bajo pedido con tiempo previsto.',
+        description: 'Llaveros gamer, articulados y clickers impresos en 3D en PLA de alta definición.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Llaveros Impresión 3D. Entiendo que se realizan con tiempo previsto de fabricación y construcción. ¿Cuáles son los tiempos de entrega?',
-        btnText: 'Pregunta y Cotiza tu Llavero 3D',
-        perks: ['⏳ Fabricación bajo pedido con tiempo previsto', '👾 Modelos exclusivos GTA VI, Hello Kitty y fidget', '🌱 Material ecológico de alta resolución']
+        btnText: 'Cotizar Llavero 3D',
+        perks: ['👾 Modelos exclusivos', '💎 Alta definición']
     },
-
     // Llaveros Acrílicos Personalizados
     'llaveros-acrilicos-personalizados': {
         icon: '✨',
-        badgePrimary: '✨ Llaveros Acrílicos Personalizados',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: 'Llaveros Acrílicos Personalizados en Alta Definición',
-        description: 'Llaveros en acrílico ultra cristalino y resistente en formato redondo, rectangular, cuadrado o corazón, personalizados con tus fotos, personajes o marca.',
+        badge: '✨ Acrílico Cristalino HD',
+        description: 'Llaveros en acrílico resistente (redondo, rectangular o corazón) personalizados con tu foto o marca.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar Llaveros Acrílicos Personalizados con mi diseño/foto. ¿Qué precios manejan?',
-        btnText: 'Pregunta y Cotiza Acrílicos',
-        perks: ['⚡ Atención inmediata por WhatsApp', '💎 Acrílico cristalino de alta resistencia', '✨ Ventas al detal y por cantidades']
+        btnText: 'Cotizar Acrílicos',
+        perks: ['💎 Alta resistencia', '✨ Detal y por mayor']
     },
-
     // Llaveros Metalizados Personalizados
     'llaveros-metalizados-personalizados': {
         icon: '🗝️',
-        badgePrimary: '🗝️ Llaveros Metalizados Personalizados',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: 'Llaveros Metalizados Personalizados: Circulares, Rectangulares y Destapadores',
-        description: 'Llaveros metálicos sublimados de alto brillo y durabilidad en formatos circulares, rectangulares y con destapador integrado, ideales para regalos y merchandising.',
+        badge: '🗝️ Metal Sublimado de Alto Brillo',
+        description: 'Llaveros metálicos circulares, rectangulares y destapadores personalizados para regalo o marca.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar Llaveros Metalizados Personalizados (circular, rectangular o destapador). ¿Me brindan información?',
-        btnText: 'Pregunta y Cotiza Metalizados',
-        perks: ['⚡ Atención inmediata por WhatsApp', '🗝️ Cuerpo metálico reforzado de alto brillo', '🎁 Ideales para regalo o marca']
+        btnText: 'Cotizar Metalizados',
+        perks: ['🗝️ Cuerpo metálico', '🎁 Ideales para regalo']
     },
-
     // Figuras 3D
     'figuras-3d': {
         icon: '🧱',
-        badgePrimary: '🧱 Esculturas e Impresiones 3D Coleccionables',
-        badgePulse: '⏳ Fabricación con Tiempo Previsto',
+        badge: '🧱 Figuras 3D Coleccionables',
         is3D: true,
-        title: 'Figuras 3D Coleccionables, Anime, Retro y Personalizadas',
-        description: 'Piezas de colección: Pantera Rosa, Conde Pátula, Mewtwo Armadura, Bowser, Gengar, Pokebolas, Coyote y Correcaminos ACME o el personaje que siempre soñaste tener en tu setup.',
-        notice3D: 'Las impresiones 3D se realizan con tiempo previsto, ya que requieren un proceso previo de modelado, fabricación y construcción para garantizar calidad.',
+        notice3D: 'Fabricación 3D bajo pedido con tiempo previsto.',
+        description: 'Personajes de anime, retro y videojuegos impresos en 3D o creados a pedido para tu colección.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por una Figura en Impresión 3D. Entiendo que se realizan con tiempo previsto de fabricación y proceso de construcción. ¿Qué tiempos y modelos manejan?',
-        btnText: 'Pregunta y Cotiza tu Figura 3D',
-        perks: ['⏳ Fabricación bajo pedido con tiempo previsto', '💎 Acabado y detalle de alta definición']
+        btnText: 'Cotizar Figura 3D',
+        perks: ['💎 Detalle de colección', '🎨 También a pedido']
     },
-
     // Soportes 3D
     'soportes': {
         icon: '📱',
-        badgePrimary: '📱 Soportes Desk & Gaming en Impresión 3D',
-        badgePulse: '⏳ Fabricación con Tiempo Previsto',
+        badge: '📱 Soportes de Controles y Celulares',
         is3D: true,
-        title: 'Soportes Portacelulares y Bases de Escritorio 3D',
-        description: 'Soportes ergonómicos para celular de T-Rex esqueleto, figuras geek y bases funcionales para tu setup o escritorio con estabilidad para cualquier modelo de smartphone.',
-        notice3D: 'Estas piezas se realizan con tiempo previsto ya que requieren fabricación y proceso de construcción para garantizar resistencia estructural y precisión en cada soporte.',
+        notice3D: 'Fabricación 3D bajo pedido con tiempo previsto.',
+        description: 'Portacelulares y porta controles 3D estables y resistentes para tu escritorio o setup gamer.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar un Soporte Portacelular en Impresión 3D. Entiendo que se realiza con tiempo previsto de fabricación. ¿Qué modelos tienen?',
-        btnText: 'Pregunta y Cotiza tu Soporte 3D',
-        perks: ['⏳ Fabricación con tiempo previsto', '🦖 Estabilidad garantizada para todo tipo de celular', '💪 Filamento PLA reforzado']
+        btnText: 'Cotizar Soporte 3D',
+        perks: ['🎮 Compatible con tu setup', '💪 PLA reforzado']
     },
-
     // Variedades
     'variedades': {
         icon: '🎁',
-        badgePrimary: '🎁 Portarretratos, Lámparas, Cojines y Accesorios',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: '¡Personalízalo Tú! Portarretratos, Lámparas LED, Cojines y Más',
-        description: 'Sorprende con portarretratos y retablos en madera o MDF, cúpulas y lámparas LED espejo infinito, cojines mágicos de lentejuelas reversibles, mouse pads ergonómicos, placas para mascotas y relojes cubo LED.',
+        badge: '🎁 Detalles y Regalos Personalizados',
+        description: 'Portarretratos, lámparas LED, cojines mágicos, mouse pads, placas para mascotas y relojes personalizados.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por productos de la sección Variedades (portarretratos, lámparas LED, cojín mágico, mousepads, etc.). ¿Me podrían dar información?',
-        btnText: 'Pregunta y Cotiza en Variedades',
-        perks: ['⚡ Atención inmediata por WhatsApp', '🎨 100% personalizado con tus imágenes o nombres', '🚚 Envíos rápidos en Bogotá']
+        btnText: 'Cotizar por WhatsApp',
+        perks: ['🎨 100% personalizado', '🚚 Envíos en Bogotá']
     },
-
     // Boxs y Kits Personalizados
     'boxs': {
         icon: '🎁',
-        badgePrimary: '🎁 Cajas de Regalo y Kits Personalizados',
-        badgePulse: '✨ Pregunta y Cotiza',
-        title: 'Boxs Personalizadas y Kits Temáticos',
-        description: 'Regalos inolvidables en caja decorada: opciones con tazas personalizadas, puzzles interactivos Spotify, detalles impresos en 3D, flores tejidas y accesorios para cumpleaños, aniversarios o fechas especiales.',
+        badge: '🎁 Kits y Cajas Personalizadas',
+        description: 'Kits temáticos con tazas, puzzles Spotify y detalles 3D listos para sorprender en cualquier ocasión.',
         waMessage: 'Hola BreakLab 3D! 👋 Quiero preguntar y cotizar por un Box o Kit Personalizado para una fecha especial. ¿Me podrían brindar opciones y disponibilidad?',
-        btnText: 'Pregunta y Cotiza tu Box Personalizada',
-        perks: ['⚡ Entregas puntuales en Bogotá', '💌 Tarjeta dedicatoria incluida', '🎨 Impresión 3D y empaque personalizado']
+        btnText: 'Cotizar tu Kit',
+        perks: ['💌 Tarjeta incluida', '🚚 Entregas en Bogotá']
     },
-
     // Personalizamos General
     'personalizamos': {
         icon: '✨',
-        badgePrimary: '✨ Taller de Personalización BreakLab',
-        badgePulse: '💬 Cuéntanos tu Idea',
-        title: '¡Personalízalo Tú! Si lo Puedes Imaginar, lo Podemos Crear',
-        description: 'Mugs, rompecabezas, llaveros, figuras 3D, vasos y regalos a medida. Dinos qué deseas regalar y te asesoramos por WhatsApp con cotización y previsualización previa.',
+        badge: '✨ 100% a tu Medida',
+        description: 'Mugs, rompecabezas, llaveros, figuras 3D y regalos personalizados con muestra digital antes de fabricar.',
         waMessage: 'Hola BreakLab! 👋 Tengo una idea de regalo personalizado que quiero cotizar con ustedes. ¿Me podrían asesorar?',
-        btnText: 'Pregunta y Cotiza tu Idea Personalizada',
-        perks: ['⚡ Asesoría directa por WhatsApp', '🎨 Previsualización digital antes de fabricar', '❤️ Hecho a mano con acabados impecables']
+        btnText: 'Cotizar tu Idea',
+        perks: ['🎨 Muestra digital previa', '⚡ Atención por WhatsApp']
     }
 };
 
@@ -526,6 +452,12 @@ const getCategoryHeroBanner = (catId) => {
     }
     if (catId === 'llaveros-metalizados-personalizados' || catId === 'llaveros-metalicos') {
         return CATEGORY_HERO_CONFIG['llaveros-metalizados-personalizados'];
+    }
+    if (catId === 'llaveros-mdf' || catId === 'llaveros-mdf-personalizados') {
+        return CATEGORY_HERO_CONFIG['llaveros'];
+    }
+    if (['pad-mouses', 'portarretratos', 'lamparas', 'relojes', 'cojines', 'mascotas', 'placas-mascotas'].includes(catId)) {
+        return CATEGORY_HERO_CONFIG['variedades'];
     }
     if (catId === 'llaveros-sublimacion') {
         return CATEGORY_HERO_CONFIG['llaveros'];
@@ -554,6 +486,9 @@ const getCategoryHeroBanner = (catId) => {
     if (catId.includes('vaso')) {
         return CATEGORY_HERO_CONFIG['vasos-personalizados'];
     }
+    if (catId.includes('termo')) {
+        return CATEGORY_HERO_CONFIG['termos-personalizados'];
+    }
     if (catId === 'soportes') {
         return CATEGORY_HERO_CONFIG['soportes'];
     }
@@ -579,31 +514,41 @@ export function CategoriaProductos() {
         if (str === 'boxs' || str === 'box') return 'Boxs y Kits Personalizados';
         if (str === 'impresiones-3d') return '🖨️ Impresiones 3D';
         if (str === 'sublimacion') return '🎨 Sublimación y Personalizados';
-        if (str === 'accesorios-3d') return '🧲 Accesorios y Decoración 3D';
+        if (str === 'accesorios-3d') return '🏠 Hogar y Decoración 3D';
         if (str === 'llaveros-sublimacion') return '🔑 Llaveros Sublimados y Personalizados';
         if (str === 'personalizamos') return 'Personalizamos Tus Ideas';
         if (str === 'mugs-personalizados') return 'Mugs Personalizados';
         if (str === 'mug-color-interno-corazon') return 'Mug Color Interno Corazón';
         if (str === 'vasos-personalizados') return 'Vasos Personalizados';
+        if (str === 'termos-personalizados') return 'Termos Personalizados';
         if (str === 'llaveros') return 'Llaveros';
         if (str === 'llaveros-impresion-3d' || str === 'llaveros-3d') return 'Llaveros Impresión 3D';
         if (str === 'llaveros-acrilicos-personalizados' || str === 'llaveros-acrilicos') return 'Llaveros Acrílicos Personalizados';
         if (str === 'llaveros-metalizados-personalizados' || str === 'llaveros-metalicos') return 'Llaveros Metalizados Personalizados';
+        if (str === 'llaveros-mdf' || str === 'llaveros-mdf-personalizados') return 'Llaveros de MDF Personalizados';
         if (str === 'rompecabezas') return 'Rompecabezas Personalizados';
-        if (str === 'rompecabezas-personalizados') return 'Rompecabezas ¡Personalízalo Tú!';
+        if (str === 'rompecabezas-personalizados') return 'Rompecabezas Personalizados';
         if (str === 'rompecabezas-magneticos') return 'Rompecabezas Magnéticos';
         if (str === 'rompecabezas-carton') return 'Rompecabezas de Cartón';
         if (str === 'rompecabezas-mdf') return 'Rompecabezas de MDF';
         if (str === 'figuras-3d') return 'Figuras 3D Coleccionables';
-        if (str === 'variedades') return 'Variedades';
-        if (str === 'soportes') return 'Soportes Portacelulares 3D';
+        if (str === 'variedades') return 'Detalles y Variedades';
+        if (str === 'pad-mouses') return 'Pad Mouses Personalizados';
+        if (str === 'portarretratos') return 'Portarretratos Personalizados';
+        if (str === 'lamparas') return 'Lámparas LED Personalizadas';
+        if (str === 'relojes') return 'Relojes Personalizados';
+        if (str === 'cojines') return 'Cojines Personalizados';
+        if (str === 'mascotas' || str === 'placas-mascotas') return 'Mascotas';
+        if (str === 'soportes') return 'Soportes de Controles y Celulares';
         if (str === 'kit-pareja-dragon') return 'Kit Pareja Cómo Entrenar a Tu Dragón';
         if (str === 'box-tematicas') return 'Boxs Temáticos Anime y Series';
         if (str === 'figuras-3d-pantera-rosa') return 'Figura 3D Pantera Rosa';
-        if (str === 'figuras-3d-conde-patula') return 'Figura 3D Conde Pátula';
+        if (str === 'figuras-3d-conde-patula-clasico') return 'Figura 3D Conde Pátula';
         if (str === 'figuras-3d-et-extraterrestre') return 'Figura 3D E.T. El Extraterrestre';
         if (str === 'figuras-3d-estrella-fidget') return 'Estrella Articulada Fidget 3D';
         if (str === 'figuras-3d-silvestre-piolin') return 'Figuras 3D Silvestre y Piolín';
+        if (str === 'figuras-3d-oliver-atom') return 'Figura 3D Oliver Atom (Supercampeones)';
+        if (str === 'figuras-3d-pato-lucas-batman') return 'Figura 3D Pato Lucas Batman';
         if (str === 'figuras-3d-coyote-batman') return 'Figura 3D Wile E. Coyote Batman';
         if (str === 'soporte-porta-control-gta-vi') return 'Soporte Porta Control Gaming GTA VI 3D';
         if (str === 'figuras-3d-t-rex') return 'Soporte Celular T-Rex 3D';
@@ -710,35 +655,25 @@ export function CategoriaProductos() {
 
             {heroBanner && (
                 <div className={`${styles.customPuzzleHeroBanner} ${heroBanner.is3D ? styles.banner3DTheme : ''}`}>
-                    <span className={styles.heroBannerWatermark} aria-hidden="true">{heroBanner.icon}</span>
                     <div className={styles.heroBannerContent}>
-                        <div className={styles.heroBannerBadgeRow}>
-                            <span className={styles.heroBannerBadge}>{heroBanner.badgePrimary}</span>
-                            <span className={styles.heroBannerPulse}>{heroBanner.badgePulse}</span>
+                        <div className={styles.heroBannerMain}>
+                            <div className={styles.heroBannerBadgeRow}>
+                                <span className={styles.heroBannerBadge}>{heroBanner.badge}</span>
+                                {heroBanner.is3D && heroBanner.notice3D && (
+                                    <span className={styles.heroBannerNotice3D}>⏳ {heroBanner.notice3D}</span>
+                                )}
+                            </div>
+                            <p className={styles.heroBannerDesc}>
+                                {heroBanner.description}
+                            </p>
+                            {heroBanner.perks && heroBanner.perks.length > 0 && (
+                                <div className={styles.heroBannerPerks}>
+                                    {heroBanner.perks.map((perk, pIdx) => (
+                                        <span key={pIdx}>{perk}</span>
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                        <h2 className={styles.heroBannerTitle}>
-                            {heroBanner.title}
-                        </h2>
-                        {heroBanner.is3D && heroBanner.notice3D && (
-                            <div className={styles.heroBannerNotice3D}>
-                                <span className={styles.notice3DIcon}>⏳</span>
-                                <div className={styles.notice3DText}>
-                                    <strong>Tiempo Previsto de Fabricación y Construcción:</strong> {heroBanner.notice3D}
-                                </div>
-                            </div>
-                        )}
-                        {heroBanner.callout && (
-                            <div className={styles.heroBannerCalloutBox}>
-                                <div className={styles.calloutHeader}>
-                                    <span className={styles.calloutBadge}>{heroBanner.callout.badge}</span>
-                                </div>
-                                <p className={styles.calloutTitle}>{heroBanner.callout.title}</p>
-                                <p className={styles.calloutText}>{heroBanner.callout.text}</p>
-                            </div>
-                        )}
-                        <p className={styles.heroBannerDesc}>
-                            {heroBanner.description}
-                        </p>
                         <div className={styles.heroBannerActions}>
                             <a
                                 href={`https://wa.me/573208738961?text=${encodeURIComponent(heroBanner.waMessage)}`}
@@ -749,11 +684,6 @@ export function CategoriaProductos() {
                                 <span className={styles.waBtnIcon}>💬</span>
                                 {heroBanner.btnText}
                             </a>
-                            <div className={styles.heroBannerPerks}>
-                                {heroBanner.perks.map((perk, pIdx) => (
-                                    <span key={pIdx}>{perk}</span>
-                                ))}
-                            </div>
                         </div>
                     </div>
                 </div>

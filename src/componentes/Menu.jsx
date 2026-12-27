@@ -21,7 +21,7 @@ import imgComboLooneyTunes from "../assets/banner-combos-mugs-coleccionables-bre
 import imgComboLosSimpson from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.jpeg";
 import imgComboOnePiece from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.jpeg";
 import { useCart } from "./context/CartContext";
-import { PRODUCTS_DB, imgDragonSet, imgBoxTematica } from "../data/products";
+import { PRODUCTS_DB, imgDragonSet, imgBoxTematica, formatPrice } from "../data/products";
 
 export const Menu = () => {
     const location = useLocation();
@@ -169,23 +169,26 @@ export const Menu = () => {
 
     const impresiones3dCategories = [
         'impresiones-3d', 'figuras-3d', 'soportes', 'accesorios-3d',
+        'especial-navidad', 'navidad',
         'llaveros-3d', 'llaveros-impresion-3d',
-        'figuras-3d-mario-bros', 'figuras-3d-bowser', 'figuras-3d-gengar', 'figuras-3d-pokebola',
-        'figuras-3d-mewtwo', 'figuras-3d-mapache', 'figuras-3d-t-rex', 'figuras-3d-personalizadas',
-        'figuras-3d-silvestre-piolin', 'figuras-3d-coyote-batman', 'figuras-3d-coyote-correcaminos',
+        'figuras-3d-bowser', 'figuras-3d-gengar', 'figuras-3d-pokebola',
+        'figuras-3d-mewtwo', 'figuras-3d-t-rex',
+        'figuras-3d-silvestre-piolin', 'figuras-3d-oliver-atom', 'figuras-3d-pato-lucas-batman', 'figuras-3d-coyote-batman', 'figuras-3d-coyote-correcaminos',
         'figuras-3d-anime-coleccion', 'figuras-3d-et-extraterrestre', 'figuras-3d-pantera-rosa',
-        'figuras-3d-conde-patula', 'figuras-3d-estrella-fidget',
+        'figuras-3d-conde-patula-clasico', 'figuras-3d-estrella-fidget',
         'soporte-porta-control-gta-vi'
     ];
 
     const sublimacionCategories = [
         'sublimacion', 'personalizamos',
-        'mugs-personalizados', 'mug-color-interno-corazon', 'vasos-personalizados',
+        'mugs-personalizados', 'mug-color-interno-corazon', 'vasos-personalizados', 'termos-personalizados',
         'llaveros', 'llaveros-sublimacion',
         'llaveros-acrilicos', 'llaveros-acrilicos-personalizados',
         'llaveros-metalicos', 'llaveros-metalizados-personalizados',
+        'llaveros-mdf', 'llaveros-mdf-personalizados',
         'rompecabezas', 'rompecabezas-personalizados', 'rompecabezas-magneticos',
-        'rompecabezas-carton', 'rompecabezas-mdf', 'variedades'
+        'rompecabezas-carton', 'rompecabezas-mdf', 'variedades',
+        'pad-mouses', 'portarretratos', 'lamparas', 'relojes', 'cojines', 'mascotas', 'placas-mascotas'
     ];
 
     const isCombosActive = isActive("/Combos") || isActive("/Packs") || isActive("/packs") || isActive("/combos") ||
@@ -193,14 +196,12 @@ export const Menu = () => {
         (activeCategory && (activeCategory === "combos" || activeCategory === "packs" || activeCategory === "boxs" || activeCategory === "box" || combosCategories.includes(activeCategory)));
 
     const isImpresiones3dActive = isActive("/Impresiones3D") || isActive("/impresiones-3d") || isActive("/impresiones3d") ||
-        (activeCategory && (impresiones3dCategories.includes(activeCategory) || activeCategory.startsWith("figuras-3d")));
+        isActive("/categoria/especial-navidad") || isActive("/Navidad") || isActive("/navidad") ||
+        (activeCategory && (impresiones3dCategories.includes(activeCategory) || activeCategory.startsWith("figuras-3d") || activeCategory.includes("navidad")));
 
     const isSublimacionActive = isActive("/Sublimacion") || isActive("/sublimacion") || isActive("/Personalizamos") ||
+        isActive("/Rompecabezas") || isActive("/rompecabezas") || isActive("/Variedades") || isActive("/variedades") ||
         (activeCategory && (sublimacionCategories.includes(activeCategory) || activeCategory.startsWith("rompecabezas")));
-
-    const isNavidadActive = isActive("/categoria/especial-navidad") ||
-        isActive("/Navidad") || isActive("/navidad") ||
-        (activeCategory && (activeCategory === "especial-navidad" || activeCategory === "navidad"));
 
     return (
         <header className={styles.header}>
@@ -264,7 +265,7 @@ export const Menu = () => {
                                                     <span className={styles.searchResultName}>{product.name}</span>
                                                     <span className={styles.searchResultSubtitle}>{product.subtitle}</span>
                                                     <span className={styles.searchResultPrice}>
-                                                        {product.price != null ? `$${product.price.toLocaleString("es-CO")}` : 'A cotizar'}
+                                                        {product.price != null ? `$${formatPrice(product.price)}` : 'A cotizar'}
                                                     </span>
                                                 </div>
                                             </Link>
@@ -295,10 +296,6 @@ export const Menu = () => {
                         <span className={styles.navEmoji}><img src={home} alt="Inicio" /></span> Inicio
                     </Link>
 
-                    <Link to="/categoria/especial-navidad" className={`${styles.navLink} ${styles.navLinkHoliday} ${isNavidadActive ? styles.active : ""}`}>
-                        <span className={styles.navEmoji} style={{ fontSize: '1.35rem', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>🎄</span> Especial Navidad <span className={styles.badgeNavidad}>Nuevo</span>
-                    </Link>
-
                     <div className={styles.dropdownContainer}>
                         <Link to="/Combos" className={`${styles.navLink} ${isCombosActive ? styles.active : ""}`}>
                             <span className={styles.navEmoji} style={{ fontSize: '1.4rem', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>☕</span> Packs <span className={styles.arrowIcon}>▼</span>
@@ -306,7 +303,7 @@ export const Menu = () => {
                         <div className={`${styles.dropdownMenu} ${styles.megaMenuCombos}`}>
                             <div className={styles.megaContainer}>
                                 <div className={styles.megaGridCombos}>
-                                    <Link to="/categoria/kit-pareja-dragon" className={styles.megaItem}>
+                                    <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgDragonSet} alt="Kit Pareja Dragón" className={styles.megaThumb} />
                                         </span>
@@ -315,7 +312,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Chimuelo y Furia Luminosa con puzzle musical Spotify.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/box-tematicas" className={styles.megaItem}>
+                                    <Link to="/producto/box-tematica-one-piece" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgBoxTematica} alt="Boxs Temáticas" className={styles.megaThumb} />
                                         </span>
@@ -324,7 +321,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Anime, series y superhéroes personalizados al 100%.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-avengers" className={styles.megaItem}>
+                                    <Link to="/producto/combo-avengers-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboAvengers} alt="Pack Avengers" className={styles.megaThumb} />
                                         </span>
@@ -333,7 +330,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Poder y sabor para fanáticos de Marvel.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-batman" className={styles.megaItem}>
+                                    <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboBatman} alt="Pack Batman" className={styles.megaThumb} />
                                         </span>
@@ -342,7 +339,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Un estilo oscuro directo de Gótica.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-bob-esponja" className={styles.megaItem}>
+                                    <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboBobEsponja} alt="Pack Bob Esponja" className={styles.megaThumb} />
                                         </span>
@@ -351,7 +348,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Diversión marina sublimada en cerámica de alta calidad.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-caballeros-del-zodiaco" className={styles.megaItem}>
+                                    <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboCaballeros} alt="Pack Caballeros" className={styles.megaThumb} />
                                         </span>
@@ -360,7 +357,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Lleva tu nostalgia al nivel del cosmos.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-friends" className={styles.megaItem}>
+                                    <Link to="/producto/combo-friends-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboFriends} alt="Pack Friends" className={styles.megaThumb} />
                                         </span>
@@ -369,16 +366,16 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>Ideal para compartir con tus mejores amigos.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-looney-tunes" className={styles.megaItem}>
+                                    <Link to="/producto/combo-looney-tunes-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboLooneyTunes} alt="Pack Looney Tunes" className={styles.megaThumb} />
                                         </span>
                                         <div className={styles.megaInfo}>
-                                            <span className={styles.megaTitle}>Pack Looney Tunes</span>
+                                            <span className={styles.megaTitle}>Mugs Looney Tunes</span>
                                             <span className={styles.megaDesc}>Sabor clásico y divertido con Bugs Bunny.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-los-simpson" className={styles.megaItem}>
+                                    <Link to="/producto/combo-los-simpson-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboLosSimpson} alt="Pack Los Simpson" className={styles.megaThumb} />
                                         </span>
@@ -387,7 +384,7 @@ export const Menu = () => {
                                             <span className={styles.megaDesc}>¡D'oh! El pack para fans de Springfield.</span>
                                         </div>
                                     </Link>
-                                    <Link to="/categoria/combo-mugs-one-piece" className={styles.megaItem}>
+                                    <Link to="/producto/combo-mugs-one-piece-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
                                             <img src={imgComboOnePiece} alt="Pack One Piece" className={styles.megaThumb} />
                                         </span>
@@ -419,8 +416,9 @@ export const Menu = () => {
                                     <span className={styles.megaColumnHeader}>🖨️ Catálogo 3D</span>
                                     <Link to="/categoria/figuras-3d" className={styles.megaSubItem}>🤖 Figuras 3D Coleccionables</Link>
                                     <Link to="/categoria/llaveros-impresion-3d" className={styles.megaSubItem}>👾 Llaveros Impresión 3D</Link>
-                                    <Link to="/categoria/soportes" className={styles.megaSubItem}>📱 Soportes 3D (Celular & Control)</Link>
-                                    <Link to="/categoria/accesorios-3d" className={styles.megaSubItem}>🧲 Accesorios y Decoración 3D</Link>
+                                    <Link to="/categoria/soportes" className={styles.megaSubItem}>📱 Soportes de Controles y Celulares</Link>
+                                    <Link to="/categoria/accesorios-3d" className={styles.megaSubItem}>🏠 Hogar y Decoración 3D</Link>
+                                    <Link to="/categoria/especial-navidad" className={styles.megaSubItem}>🎄 Especial Navidad <span className={styles.badgeNavidad}>Nuevo</span></Link>
                                 </div>
                                 <div className={styles.megaFeaturedPersonalizamos}>
                                     <div className={styles.featuredContent}>
@@ -444,14 +442,13 @@ export const Menu = () => {
                                     <div className={styles.megaColumn}>
                                         <span className={styles.megaColumnHeader}>☕ Mugs, Vasos y Puzzles</span>
                                         <Link to="/categoria/mugs-personalizados" className={styles.megaSubItem}>Mugs Personalizados</Link>
-                                        <Link to="/categoria/mug-color-interno-corazon" className={styles.megaSubItem}>Mug Color Interno Corazón</Link>
                                         <Link to="/categoria/vasos-personalizados" className={styles.megaSubItem}>Vasos Personalizados</Link>
+                                        <Link to="/categoria/termos-personalizados" className={styles.megaSubItem}>Termos Personalizados</Link>
                                         <Link to="/categoria/rompecabezas" className={styles.megaSubItem}>Rompecabezas</Link>
                                     </div>
                                     <div className={styles.megaColumn}>
                                         <span className={styles.megaColumnHeader}>🔑 Llaveros y Detalles</span>
                                         <Link to="/categoria/llaveros-sublimacion" className={styles.megaSubItem}>Llaveros Sublimados</Link>
-                                        <Link to="/categoria/llaveros-acrilicos-personalizados" className={styles.megaSubItem}>Llaveros Acrílicos Personalizados</Link>
                                         <Link to="/categoria/variedades" className={styles.megaSubItem}>Detalles y Variedades</Link>
                                     </div>
                                 </div>
@@ -487,10 +484,6 @@ export const Menu = () => {
                             🏠 Inicio
                         </Link>
 
-                        <Link to="/categoria/especial-navidad" className={`${styles.drawerLink} ${styles.drawerLinkHoliday} ${isNavidadActive ? styles.drawerLinkActive : ""}`} onClick={() => setIsMenuOpen(false)}>
-                            🎄 Especial Navidad <span className={styles.badgeNavidad}>Nuevo</span>
-                        </Link>
-
                         <div className={styles.drawerSection}>
                             <div className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('combos')}>
                                 <span className={styles.drawerSectionTitle}>☕ Packs</span>
@@ -498,34 +491,34 @@ export const Menu = () => {
                             </div>
                             <div className={`${styles.drawerSubLinks} ${drawerSections.combos ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Combos" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todos los Packs →</Link>
-                                <Link to="/categoria/kit-pareja-dragon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgDragonSet} alt="" className={styles.drawerThumb} /> Kit Pareja Dragón
                                 </Link>
-                                <Link to="/categoria/box-tematicas" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/box-tematica-one-piece" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgBoxTematica} alt="" className={styles.drawerThumb} /> Boxs Temáticas
                                 </Link>
-                                <Link to="/categoria/combo-avengers" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-avengers-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboAvengers} alt="" className={styles.drawerThumb} /> Pack Avengers
                                 </Link>
-                                <Link to="/categoria/combo-batman" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboBatman} alt="" className={styles.drawerThumb} /> Pack Batman
                                 </Link>
-                                <Link to="/categoria/combo-bob-esponja" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboBobEsponja} alt="" className={styles.drawerThumb} /> Pack Bob Esponja
                                 </Link>
-                                <Link to="/categoria/combo-caballeros-del-zodiaco" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboCaballeros} alt="" className={styles.drawerThumb} /> Pack Caballeros
                                 </Link>
-                                <Link to="/categoria/combo-friends" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-friends-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboFriends} alt="" className={styles.drawerThumb} /> Pack Friends
                                 </Link>
-                                <Link to="/categoria/combo-looney-tunes" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLooneyTunes} alt="" className={styles.drawerThumb} /> Pack Looney Tunes
+                                <Link to="/producto/combo-looney-tunes-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                    <img src={imgComboLooneyTunes} alt="" className={styles.drawerThumb} /> Mugs Looney Tunes
                                 </Link>
-                                <Link to="/categoria/combo-los-simpson" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-los-simpson-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboLosSimpson} alt="" className={styles.drawerThumb} /> Pack Los Simpson
                                 </Link>
-                                <Link to="/categoria/combo-mugs-one-piece" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
+                                <Link to="/producto/combo-mugs-one-piece-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
                                     <img src={imgComboOnePiece} alt="" className={styles.drawerThumb} /> Pack One Piece
                                 </Link>
                             </div>
@@ -540,8 +533,9 @@ export const Menu = () => {
                                 <Link to="/Impresiones3D" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todo Impresión 3D →</Link>
                                 <Link to="/categoria/figuras-3d" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🤖 Figuras 3D</Link>
                                 <Link to="/categoria/llaveros-impresion-3d" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>👾 Llaveros Impresión 3D</Link>
-                                <Link to="/categoria/soportes" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>📱 Soportes 3D</Link>
-                                <Link to="/categoria/accesorios-3d" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🧲 Accesorios y Decoración 3D</Link>
+                                <Link to="/categoria/soportes" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>📱 Soportes de Controles y Celulares</Link>
+                                <Link to="/categoria/accesorios-3d" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🏠 Hogar y Decoración 3D</Link>
+                                <Link to="/categoria/especial-navidad" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🎄 Especial Navidad <span className={styles.badgeNavidad}>Nuevo</span></Link>
                             </div>
                         </div>
 
@@ -553,11 +547,10 @@ export const Menu = () => {
                             <div className={`${styles.drawerSubLinks} ${drawerSections.sublimacion ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Sublimacion" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todo Sublimación →</Link>
                                 <Link to="/categoria/mugs-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>☕ Mugs Personalizados</Link>
-                                <Link to="/categoria/mug-color-interno-corazon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>💖 Mug Color Interno Corazón</Link>
                                 <Link to="/categoria/vasos-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🥤 Vasos Personalizados</Link>
+                                <Link to="/categoria/termos-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🧊 Termos Personalizados</Link>
                                 <Link to="/categoria/rompecabezas" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🧩 Rompecabezas</Link>
                                 <Link to="/categoria/llaveros-sublimacion" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🔑 Llaveros Sublimados</Link>
-                                <Link to="/categoria/llaveros-acrilicos-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>✨ Llaveros Acrílicos</Link>
                                 <Link to="/categoria/variedades" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🎁 Detalles y Variedades</Link>
                             </div>
                         </div>

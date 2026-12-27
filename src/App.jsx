@@ -7,7 +7,6 @@ import { CartProvider } from './componentes/context/CartContext'
 import { ErrorBoundary } from './componentes/ErrorBoundary'
 import { MagicParticles } from './componentes/MagicParticles'
 import { ExtruderCursor } from './componentes/ExtruderCursor'
-import styles from './App.module.css'
 
 function App() {
 

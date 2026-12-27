@@ -364,8 +364,10 @@
         left: 0;
         width: 82%;
         max-width: 300px;
-        height: 100vh;
-        max-height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         background: #ffffff;
         z-index: 10000;
         box-shadow: 6px 0 30px rgba(90, 60, 40, 0.18);

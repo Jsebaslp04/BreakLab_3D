@@ -3,6 +3,9 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { Inicio } from "../Inicio";
 import { Impresiones3D } from "../Impresiones3D";
 import { Sublimacion } from "../Sublimacion";
+import { Rompecabezas } from "../Rompecabezas";
+import { LlaverosSublimados } from "../LlaverosSublimados";
+import { Variedades } from "../Variedades";
 import { Combos } from "../Combos";
 import { Contacto } from "../Contacto";
 import { Informacion } from "../Informacion";
@@ -26,6 +29,13 @@ export const AppRouter = () => {
             <Route path="/impresiones3d" element={<Impresiones3D />} />
             <Route path="/Sublimacion" element={<Sublimacion />} />
             <Route path="/sublimacion" element={<Sublimacion />} />
+            <Route path="/Rompecabezas" element={<Rompecabezas />} />
+            <Route path="/rompecabezas" element={<Rompecabezas />} />
+            <Route path="/categoria/rompecabezas" element={<Rompecabezas />} />
+            <Route path="/categoria/llaveros-sublimacion" element={<LlaverosSublimados />} />
+            <Route path="/categoria/variedades" element={<Variedades />} />
+            <Route path="/Variedades" element={<Variedades />} />
+            <Route path="/variedades" element={<Variedades />} />
             <Route path="/Personalizamos" element={<Navigate to="/Sublimacion" replace />} />
             <Route path="/personalizamos" element={<Navigate to="/Sublimacion" replace />} />
             <Route path="/Envios" element={<Inicio />} />

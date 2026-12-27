@@ -17,16 +17,28 @@ import imgComboLosSimpson from '../assets/banner-combos-mugs-coleccionables-brea
 import imgComboOnePiece from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.jpeg';
 
 import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
-import imgMugCorazon from '../assets/Products/Mugs/taza-blanca-ceramica-asa-corazon-regalo.png';
 import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
+import imgCatTermos from '../assets/Products/Termos_caramañolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramañola.jpeg';
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
 import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
 import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
+import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.jpeg';
+import imgLlaverosMdf from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.jpeg';
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
+import imgRompecabezasMagneticos from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.png';
+import imgRompecabezasCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-circular-rick-y-morty-carton-studio.jpeg';
+import imgRompecabezasMdf from '../assets/Products/Rompecabezas/Rompecabezas MDF/rompecabezas-madera-mdf-personalizado-studio.jpeg';
+import imgRompecabezasPersonalizados from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_forma_corazon.jpeg';
 import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
 import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
-import imgAccesorios3D from '../assets/Products/Variedades/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
+import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
 import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
+import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.png';
+import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
+import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
+import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
+import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojín_lentejuelas_magico_personalizado_con_foto.jpeg';
+import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
 
 import imgNavidadBolasNombres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/bolas_navidad_nombres_flotantes_personalizados_impresion_3d_regalo_breaklab.jpeg';
 import imgNavidadPesebreLove from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.jpeg';
@@ -63,16 +75,16 @@ export const SECTION_CONFIG = {
         allLabel: 'Todos los Packs & Kits',
         allLink: '/Combos',
         items: [
-            { id: "kit-pareja-dragon", label: "Kit Pareja Dragón", image: imgDragonSet },
-            { id: "box-tematicas", label: "Boxs Temáticas", image: imgBoxTematica },
-            { id: "combo-avengers", label: "Pack Avengers", image: imgComboAvengers },
-            { id: "combo-batman", label: "Pack Batman", image: imgComboBatman },
-            { id: "combo-bob-esponja", label: "Pack Bob Esponja", image: imgComboBobEsponja },
-            { id: "combo-caballeros-del-zodiaco", label: "Pack Caballeros", image: imgComboCaballeros },
-            { id: "combo-friends", label: "Pack Friends", image: imgComboFriends },
-            { id: "combo-looney-tunes", label: "Pack Looney Tunes", image: imgComboLooneyTunes },
-            { id: "combo-los-simpson", label: "Pack Los Simpson", image: imgComboLosSimpson },
-            { id: "combo-mugs-one-piece", label: "Pack One Piece", image: imgComboOnePiece }
+            { id: "kit-pareja-dragon", productId: "kit-regalo-como-entrenar-a-tu-dragon", label: "Kit Pareja Dragón", image: imgDragonSet },
+            { id: "box-tematicas", productId: "box-tematica-one-piece", label: "Boxs Temáticas", image: imgBoxTematica },
+            { id: "combo-avengers", productId: "combo-avengers-completo", label: "Pack Avengers", image: imgComboAvengers },
+            { id: "combo-batman", productId: "combo-batman-the-batman-rojo-grupo", label: "Pack Batman", image: imgComboBatman },
+            { id: "combo-bob-esponja", productId: "combo-bob-esponja-bob-esponja-patricio-pirata-grupo", label: "Pack Bob Esponja", image: imgComboBobEsponja },
+            { id: "combo-caballeros-del-zodiaco", productId: "combo-caballeros-del-zodiaco-completo", label: "Pack Caballeros", image: imgComboCaballeros },
+            { id: "combo-friends", productId: "combo-friends-completo", label: "Pack Friends", image: imgComboFriends },
+            { id: "combo-looney-tunes", productId: "combo-looney-tunes-completo", label: "Mugs Looney Tunes", image: imgComboLooneyTunes },
+            { id: "combo-los-simpson", productId: "combo-los-simpson-completo", label: "Pack Los Simpson", image: imgComboLosSimpson },
+            { id: "combo-mugs-one-piece", productId: "combo-mugs-one-piece-completo", label: "Pack One Piece", image: imgComboOnePiece }
         ]
     },
     impresiones3d: {
@@ -84,8 +96,9 @@ export const SECTION_CONFIG = {
         items: [
             { id: "figuras-3d", label: "Figuras 3D", image: imgCatFiguras3D },
             { id: "llaveros-impresion-3d", label: "Llaveros Impresión 3D", image: imgLlaveros3D },
-            { id: "soportes", label: "Soportes 3D", image: imgSoportes },
-            { id: "accesorios-3d", label: "Accesorios y Decoración 3D", image: imgAccesorios3D }
+            { id: "soportes", label: "Soportes de Controles y Celulares", image: imgSoportes },
+            { id: "accesorios-3d", label: "Hogar y Decoración 3D", image: imgAccesorios3D },
+            { id: "especial-navidad", label: "Especial Navidad", image: imgNavidadPesebreLove }
         ]
     },
     sublimacion: {
@@ -96,12 +109,51 @@ export const SECTION_CONFIG = {
         allLink: '/Sublimacion',
         items: [
             { id: "mugs-personalizados", label: "Mugs Personalizados", image: imgCatMugs },
-            { id: "mug-color-interno-corazon", label: "Mug Color Interno", image: imgMugCorazon },
             { id: "vasos-personalizados", label: "Vasos Personalizados", image: imgCatVasos },
+            { id: "termos-personalizados", label: "Termos Personalizados", image: imgCatTermos },
             { id: "rompecabezas", label: "Rompecabezas", image: imgCatRompecabezas },
             { id: "llaveros-sublimacion", label: "Llaveros Sublimados", image: imgCatLlaveros },
-            { id: "llaveros-acrilicos-personalizados", label: "Llaveros Acrílicos", image: imgLlaverosAcrilicos },
             { id: "variedades", label: "Detalles y Variedades", image: imgCatVariedades }
+        ]
+    },
+    rompecabezas: {
+        key: 'rompecabezas',
+        title: 'ROMPECABEZAS',
+        icon: '🧩',
+        allLabel: 'Todos los Rompecabezas',
+        allLink: '/categoria/rompecabezas',
+        items: [
+            { id: "rompecabezas-magneticos", label: "Rompecabezas Magnéticos", image: imgRompecabezasMagneticos },
+            { id: "rompecabezas-carton", label: "Rompecabezas de Cartón", image: imgRompecabezasCarton },
+            { id: "rompecabezas-mdf", label: "Rompecabezas de MDF", image: imgRompecabezasMdf },
+            { id: "rompecabezas-personalizados", label: "Personalizados", image: imgRompecabezasPersonalizados }
+        ]
+    },
+    llaverosSublimacion: {
+        key: 'llaverosSublimacion',
+        title: 'LLAVEROS SUBLIMADOS',
+        icon: '🔑',
+        allLabel: 'Todos los Llaveros Sublimados',
+        allLink: '/categoria/llaveros-sublimacion',
+        items: [
+            { id: "llaveros-metalizados-personalizados", label: "Llaveros Metalizados", image: imgLlaverosMetalizados },
+            { id: "llaveros-acrilicos-personalizados", label: "Llaveros Acrílicos", image: imgLlaverosAcrilicos },
+            { id: "llaveros-mdf", label: "Llaveros de MDF", image: imgLlaverosMdf }
+        ]
+    },
+    variedades: {
+        key: 'variedades',
+        title: 'DETALLES Y VARIEDADES',
+        icon: '🎁',
+        allLabel: 'Todas las Variedades',
+        allLink: '/categoria/variedades',
+        items: [
+            { id: "pad-mouses", label: "Pad Mouses", image: imgPadMouses },
+            { id: "portarretratos", label: "Portarretratos", image: imgPortarretratos },
+            { id: "lamparas", label: "Lámparas LED", image: imgLamparas },
+            { id: "relojes", label: "Relojes Personalizados", image: imgRelojes },
+            { id: "cojines", label: "Cojines Personalizados", image: imgCojines },
+            { id: "mascotas", label: "Mascotas", image: imgPlacasMascotas }
         ]
     }
 };
@@ -113,14 +165,14 @@ export const getActiveSectionKey = (activeCategoryId, explicitSection) => {
     if (!activeCategoryId) return 'impresiones3d';
 
     const normalized = String(activeCategoryId).toLowerCase();
-    // Comprobación de Especial Navidad
+    // Comprobación de Especial Navidad (dentro de Impresiones 3D)
     if (
         normalized === 'navidad' ||
         normalized === 'especial-navidad' ||
         normalized.includes('navidad') ||
         normalized.includes('christmas')
     ) {
-        return 'navidad';
+        return 'impresiones3d';
     }
 
     // Comprobación de Combos / Packs & Kits
@@ -149,13 +201,44 @@ export const getActiveSectionKey = (activeCategoryId, explicitSection) => {
         return 'impresiones3d';
     }
 
+    // Comprobación de Rompecabezas
+    if (normalized.startsWith('rompecabezas')) {
+        return 'rompecabezas';
+    }
+
+    // Comprobación de Llaveros Sublimados (Metalizados, Acrílicos y MDF)
+    if (
+        normalized === 'llaveros-sublimacion' ||
+        normalized === 'llaveros-metalizados-personalizados' ||
+        normalized === 'llaveros-metalicos' ||
+        normalized === 'llaveros-acrilicos-personalizados' ||
+        normalized === 'llaveros-acrilicos' ||
+        normalized === 'llaveros-mdf' ||
+        normalized === 'llaveros-mdf-personalizados'
+    ) {
+        return 'llaverosSublimacion';
+    }
+
+    // Comprobación de Detalles y Variedades
+    if (
+        normalized === 'variedades' ||
+        normalized === 'pad-mouses' ||
+        normalized === 'portarretratos' ||
+        normalized === 'lamparas' ||
+        normalized === 'relojes' ||
+        normalized === 'cojines' ||
+        normalized === 'mascotas' ||
+        normalized === 'placas-mascotas'
+    ) {
+        return 'variedades';
+    }
+
     // Comprobación de Sublimación
     if (
         normalized === 'sublimacion' ||
         normalized === 'personalizamos' ||
         normalized === 'personalizados' ||
         normalized === 'llaveros' ||
-        normalized.startsWith('rompecabezas') ||
         SECTION_CONFIG.sublimacion.items.some(it => it.id === normalized || normalized.startsWith(it.id))
     ) {
         return 'sublimacion';
@@ -175,11 +258,26 @@ export const isCategoryActive = (currentId, itemId) => {
     if (!currentId) return false;
     if (currentId === itemId) return true;
     if (itemId === 'rompecabezas' && currentId.startsWith('rompecabezas')) return true;
-    if (itemId === 'figuras-3d' && (currentId.startsWith('figuras-3d') || (currentId.includes('3d') && !currentId.includes('llavero')))) return true;
+    if (itemId === 'rompecabezas-magneticos' && (
+        currentId === 'rompecabezas-magneticos' ||
+        currentId === 'rompecabezas-one-piece' ||
+        currentId === 'rompecabezas-dragon-ball-z' ||
+        currentId === 'rompecabezas-mario-bros' ||
+        currentId === 'rompecabezas-caballeros-del-zodiaco' ||
+        currentId === 'rompecabezas-pokemon' ||
+        currentId === 'rompecabezas-sailor-moon' ||
+        currentId === 'rompecabezas-yugi-oh'
+    )) return true;
+    if (itemId === 'rompecabezas-carton' && currentId === 'rompecabezas-carton') return true;
+    if (itemId === 'rompecabezas-personalizados' && currentId === 'rompecabezas-personalizados') return true;
+    if (itemId === 'figuras-3d' && (currentId.startsWith('figuras-3d') || (currentId.includes('3d') && !currentId.includes('llavero') && !currentId.includes('navidad') && currentId !== 'accesorios-3d' && currentId !== 'impresiones-3d'))) return true;
+    if (itemId === 'especial-navidad' && (currentId === 'especial-navidad' || currentId === 'navidad' || currentId.includes('navidad') || currentId.includes('christmas'))) return true;
     if (itemId === 'llaveros-impresion-3d' && (currentId === 'llaveros-impresion-3d' || currentId === 'llaveros-3d')) return true;
     if (itemId === 'llaveros-acrilicos-personalizados' && (currentId === 'llaveros-acrilicos-personalizados' || currentId === 'llaveros-acrilicos')) return true;
     if (itemId === 'llaveros-sublimacion' && (currentId === 'llaveros-sublimacion' || currentId === 'llaveros-metalizados-personalizados' || currentId === 'llaveros-metalicos' || currentId === 'llaveros')) return true;
     if (itemId === 'llaveros-metalizados-personalizados' && (currentId === 'llaveros-metalizados-personalizados' || currentId === 'llaveros-metalicos')) return true;
+    if (itemId === 'llaveros-mdf' && (currentId === 'llaveros-mdf' || currentId === 'llaveros-mdf-personalizados')) return true;
+    if (itemId === 'mascotas' && (currentId === 'mascotas' || currentId === 'placas-mascotas')) return true;
     if (itemId === 'llaveros' && currentId === 'llaveros') return true;
     return false;
 };
@@ -187,17 +285,29 @@ export const isCategoryActive = (currentId, itemId) => {
 // Accesos alternativos entre departamentos principales
 const OTHER_SECTIONS_INFO = {
     combos: [
-        { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
         { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
         { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' }
     ],
     impresiones3d: [
-        { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
         { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
         { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
     ],
     sublimacion: [
-        { key: 'navidad', label: 'Especial Navidad', icon: '🎄', link: '/categoria/especial-navidad' },
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
+    ],
+    rompecabezas: [
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
+    ],
+    llaverosSublimacion: [
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
+        { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
+        { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
+    ],
+    variedades: [
+        { key: 'sublimacion', label: 'Sublimación', icon: '🎨', link: '/Sublimacion' },
         { key: 'impresiones3d', label: 'Impresiones 3D', icon: '🖨️', link: '/Impresiones3D' },
         { key: 'combos', label: 'Packs & Kits', icon: '☕', link: '/Combos' }
     ],
@@ -258,7 +368,7 @@ export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose 
                             return (
                                 <li key={item.id} className={styles.categoryItem}>
                                     <Link
-                                        to={`/categoria/${item.id}`}
+                                        to={item.productId ? `/producto/${item.productId}` : `/categoria/${item.id}`}
                                         className={`${styles.categoryLink} ${active ? styles.categoryLinkActive : ''}`}
                                         onClick={onClose}
                                     >
@@ -273,7 +383,7 @@ export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose 
                                             </span>
                                             <span className={styles.categoryName}>{item.label}</span>
                                         </div>
-                                        <span className={styles.categoryCount}>{count}</span>
+                                        <span className={styles.categoryCount}>{item.productId ? '→' : count}</span>
                                     </Link>
                                 </li>
                             );

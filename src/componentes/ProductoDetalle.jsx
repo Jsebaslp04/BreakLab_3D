@@ -1,21 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { useCart } from './context/CartContext';
-import { getProductById, PRODUCTS_DB, getIncludedItems, getProductOptions, isPackProduct, PACK_UNIT_PRICE } from '../data/products';
+import { getProductById, PRODUCTS_DB, getIncludedItems, getProductOptions, isPackProduct, PACK_UNIT_PRICE, formatPrice, getRandomCatalogSuggestions } from '../data/products';
 import styles from './ProductoDetalle.module.css';
 import { useSEO } from '../hooks/useSEO';
 
 export function ProductoDetalle() {
     const { id } = useParams();
+    const product = getProductById(id || 'figuras-3d-t-rex-product');
+    if (!product) {
+        return <Navigate to={id && id.toLowerCase().includes('3d') ? '/categoria/figuras-3d' : '/'} replace />;
+    }
+    return <ProductoDetalleContent id={id} product={product} />;
+}
+
+function ProductoDetalleContent({ id, product }) {
     const navigate = useNavigate();
     const [showModal, setShowModal] = useState(false);
     const [selectedSug, setSelectedSug] = useState({});
+    const [suggestedItems, setSuggestedItems] = useState([]);
     const [activeImageIdx, setActiveImageIdx] = useState(0);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [lightboxImageIdx, setLightboxImageIdx] = useState(0);
-    const { addToCart } = useCart();
+    const { addToCart, cartItems } = useCart();
 
-    const product = getProductById(id || 'figuras-3d-t-rex-product') || getProductById('figuras-3d-t-rex-product');
     const productImages = Array.isArray(product.images) && product.images.length > 0 ? product.images : [product.image].filter(Boolean);
     const safeImageIdx = activeImageIdx < productImages.length ? activeImageIdx : 0;
     const safeLightboxIdx = lightboxImageIdx < productImages.length ? lightboxImageIdx : 0;
@@ -32,7 +40,7 @@ export function ProductoDetalle() {
     const isPack = isPackProduct(product);
     const isUnitOption = isPack && selectedOptions.presentacion === 'Por Unidad';
     const is3dProduct = 
-        (product.id && (product.id.includes('3d') || product.id.startsWith('figura-') || product.id.includes('coyote') || product.id.includes('correcaminos') || product.id.includes('lagartija') || product.id.includes('t-rex') || product.id.includes('mapache') || product.id.includes('estrella') || product.id.includes('bowser') || product.id.includes('gengar') || product.id.includes('mewtwo') || product.id.includes('pokebola'))) ||
+        (product.id && product.id !== 'box-soporte-fotografico-geometrico' && (product.id.includes('3d') || product.id.startsWith('figura-') || product.id.includes('soporte') || product.id.includes('aguacate') || product.id.includes('coyote') || product.id.includes('correcaminos') || product.id.includes('lagartija') || product.id.includes('t-rex') || product.id.includes('mapache') || product.id.includes('estrella') || product.id.includes('bowser') || product.id.includes('gengar') || product.id.includes('mewtwo') || product.id.includes('pokebola'))) ||
         (product.name && (product.name.toLowerCase().includes('3d') || product.name.toLowerCase().includes('impresión 3d') || product.name.toLowerCase().includes('impreso 3d')));
     let currentPrice = isUnitOption ? PACK_UNIT_PRICE : product.price;
     if (product.priceMap) {
@@ -94,38 +102,55 @@ export function ProductoDetalle() {
         setSelectedOptions(initial);
     }, [id]);
 
+    const getReturnCategoryPath = () => {
+        let catId = 'mugs-personalizados';
+        for (const cat in PRODUCTS_DB) {
+            if (PRODUCTS_DB[cat].some(p => p.id === product.id)) {
+                catId = cat;
+                break;
+            }
+        }
+        if (catId.startsWith('combo-') || catId === 'kit-pareja-dragon' || catId === 'box-tematicas') {
+            return '/Combos';
+        }
+        if (catId.startsWith('figuras-3d')) {
+            return '/categoria/figuras-3d';
+        }
+        if (catId.includes('rompecabezas')) {
+            return '/categoria/rompecabezas';
+        }
+        if (catId === 'llaveros-3d') {
+            return '/categoria/llaveros-impresion-3d';
+        }
+        if (catId === 'llaveros-acrilicos') {
+            return '/categoria/llaveros-acrilicos-personalizados';
+        }
+        if (catId === 'llaveros-metalicos') {
+            return '/categoria/llaveros-sublimacion';
+        }
+        if (catId.includes('llavero')) {
+            return '/categoria/llaveros';
+        }
+        if (catId === 'variedades' && is3dProduct) {
+            return '/categoria/accesorios-3d';
+        }
+        return `/categoria/${catId}`;
+    };
+
     const handleClose = () => {
         if (window.history.state && window.history.state.idx > 0) {
             navigate(-1);
         } else {
-            let categoryId = 'mugs-personalizados';
-            for (const cat in PRODUCTS_DB) {
-                if (PRODUCTS_DB[cat].some(p => p.id === product.id)) {
-                    categoryId = cat;
-                    break;
-                }
-            }
-            if (categoryId.includes('rompecabezas')) {
-                categoryId = 'rompecabezas';
-            }
-            if (categoryId === 'llaveros-3d') {
-                categoryId = 'llaveros-impresion-3d';
-            } else if (categoryId === 'llaveros-acrilicos') {
-                categoryId = 'llaveros-acrilicos-personalizados';
-            } else if (categoryId === 'llaveros-metalicos') {
-                categoryId = 'llaveros-sublimacion';
-            } else if (categoryId.includes('llavero')) {
-                categoryId = 'llaveros';
-            }
-            navigate(`/categoria/${categoryId}`);
+            navigate(getReturnCategoryPath());
         }
     };
 
-    const suggestedItems = [
-        { id: 'mug', name: 'Mug Personalizado', icon: '☕', price: 15000 },
-        { id: 'llavero', name: 'Llavero Especial', icon: '🔑', price: 8000 },
-        { id: 'chocolates', name: 'Caja Chocolates', icon: '🍫', price: 12000 }
-    ];
+    const refreshSuggestions = (extraExcluded = []) => {
+        const inCartIds = (cartItems || []).map(item => item.productId).filter(Boolean);
+        const excludeList = [product.id, ...inCartIds, ...extraExcluded];
+        setSuggestedItems(getRandomCatalogSuggestions(excludeList, 3));
+        setSelectedSug({});
+    };
 
     const toggleSuggestion = (id) => {
         setSelectedSug(prev => ({ ...prev, [id]: !prev[id] }));
@@ -137,12 +162,9 @@ export function ProductoDetalle() {
             [optionName]: choice
         }));
 
-        const imgMap = product.imageMap || (optionName === 'color' ? product.colorImageMap : null);
-        if (imgMap) {
-            const imgIdx = imgMap[choice];
-            if (imgIdx !== undefined) {
-                setActiveImageIdx(imgIdx);
-            }
+        const imgIdx = product.imageMap?.[choice] ?? product.colorImageMap?.[choice];
+        if (imgIdx !== undefined && productImages[imgIdx]) {
+            setActiveImageIdx(imgIdx);
         }
     };
 
@@ -173,24 +195,38 @@ export function ProductoDetalle() {
             selectedOptions: { ...selectedOptions }
         }]);
 
+        refreshSuggestions();
         setShowModal(true);
     };
 
-    const handleAddSuggestionsAndGoToCart = () => {
+    const buildSelectedSuggestionsPayload = () => {
         const sugToAdd = [];
         suggestedItems.forEach(sug => {
             if (selectedSug[sug.id]) {
+                const defaultOpts = {};
+                const sugOpts = getProductOptions(sug.product);
+                sugOpts.forEach(o => {
+                    if (o.default) defaultOpts[o.name] = o.default;
+                });
+                const optValues = Object.values(defaultOpts).filter(Boolean);
+                const optString = optValues.join(', ');
+                const optId = optValues.join('-');
                 sugToAdd.push({
-                    id: `${sug.id}-${Date.now()}`,
-                    productId: null,
-                    name: sug.name,
-                    icon: sug.icon,
+                    id: optId ? `${sug.id}-${optId}` : sug.id,
+                    productId: sug.id,
+                    name: optString ? `${sug.name} (${optString})` : sug.name,
+                    image: sug.image,
                     price: sug.price,
-                    quantity: 1
+                    quantity: 1,
+                    selectedOptions: defaultOpts
                 });
             }
         });
+        return sugToAdd;
+    };
 
+    const handleAddSuggestionsAndGoToCart = () => {
+        const sugToAdd = buildSelectedSuggestionsPayload();
         if (sugToAdd.length > 0) {
             addToCart(sugToAdd);
         }
@@ -199,15 +235,31 @@ export function ProductoDetalle() {
         navigate('/carrito');
     };
 
+    const handleAddSuggestionsAndKeepShopping = () => {
+        const sugToAdd = buildSelectedSuggestionsPayload();
+        if (sugToAdd.length > 0) {
+            addToCart(sugToAdd);
+        }
+        setShowModal(false);
+        setSelectedSug({});
+        navigate(getReturnCategoryPath());
+    };
+
     const handleGoToCart = () => {
         setShowModal(false);
         setSelectedSug({});
         navigate('/carrito');
     };
 
-    const handleContinueShopping = () => {
+    const handleCloseModal = () => {
         setShowModal(false);
         setSelectedSug({});
+    };
+
+    const handleAddMore = () => {
+        setShowModal(false);
+        setSelectedSug({});
+        navigate(getReturnCategoryPath());
     };
 
     const hasSelection = Object.values(selectedSug).some(Boolean);
@@ -241,6 +293,14 @@ export function ProductoDetalle() {
         if (str === 'llaveros') return 'Llaveros';
         if (str === 'llaveros-acrilicos') return 'Llaveros en Acrílico';
         if (str === 'llaveros-metalicos') return 'Llaveros Metálicos';
+        if (str === 'soportes') return 'Soportes de Controles y Celulares';
+        if (str === 'variedades' && is3dProduct) return 'Hogar y Decoración 3D';
+        if (str === 'variedades' && (product.id === 'box-portarretrato-luz-led' || product.id === 'box-soporte-fotografico-geometrico')) return 'Portarretratos Personalizados';
+        if (str === 'variedades' && (product.id === 'box-cupula-rosa-galactica' || product.id === 'box-lampara-espejo-corazon')) return 'Lámparas LED Personalizadas';
+        if (str === 'variedades' && (product.id === 'mouse-pad-wow' || product.id === 'mouse-pad-gel-crash' || product.id === 'box-mouse-pad-ergonomico')) return 'Pad Mouses Personalizados';
+        if (str === 'variedades' && (product.id === 'reloj-despertador-cubo' || product.id === 'box-reloj-digital-led-cubo' || product.id === 'reloj-pared-redondo-vidrio')) return 'Relojes Personalizados';
+        if (str === 'variedades' && product.id === 'box-cojin-lentejuelas-magico') return 'Cojines Personalizados';
+        if (str === 'variedades' && product.id === 'placa-identificacion-perros') return 'Mascotas';
         if (str.startsWith('combo-')) {
             return 'Pack ' + str.replace('combo-', '').split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
         }
@@ -302,6 +362,24 @@ export function ProductoDetalle() {
                             setLightboxImageIdx(safeImageIdx);
                             setIsLightboxOpen(true);
                         }}>
+                            {(() => {
+                                const colorOpt = options.find(o => o.name === 'color' && o.choices?.length > 1);
+                                const activeColor = colorOpt ? selectedOptions.color : null;
+                                const activeSwatch = activeColor ? colorOpt?.colorSwatches?.[activeColor] : null;
+                                if (!activeColor) return null;
+                                return (
+                                    <span className={styles.selectedColorOverlayBadge}>
+                                        {activeSwatch && (
+                                            <span
+                                                className={styles.selectedColorDot}
+                                                style={{ backgroundColor: activeSwatch }}
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                        {activeColor}
+                                    </span>
+                                );
+                            })()}
                             {typeof productImages[safeImageIdx] === 'string' && productImages[safeImageIdx].endsWith('.mp4') ? (
                                 <video
                                     src={productImages[safeImageIdx]}
@@ -357,7 +435,7 @@ export function ProductoDetalle() {
 
                         <div className={styles.priceContainer}>
                             <div className={styles.priceTag}>
-                                {currentPrice != null ? `$${currentPrice.toLocaleString()}` : 'A cotizar según diseño 💬'}
+                                {currentPrice != null ? `$${formatPrice(currentPrice)}` : 'A cotizar según diseño 💬'}
                             </div>
                             {isPack && (
                                 <button
@@ -370,8 +448,8 @@ export function ProductoDetalle() {
                                     <span className={styles.unitPriceOptionIcon}>{isUnitOption ? '📦' : '🏷️'}</span>
                                     <span className={styles.unitPriceOptionText}>
                                         {isUnitOption
-                                            ? `O Pack Completo a $${(product.price ?? 0).toLocaleString('es-CO')}`
-                                            : `O Unidad a $${PACK_UNIT_PRICE.toLocaleString('es-CO')}`}
+                                            ? `O Pack Completo a $${formatPrice(product.price ?? 0)}`
+                                            : `O Unidad a $${formatPrice(PACK_UNIT_PRICE)}`}
                                     </span>
                                     <span className={styles.unitPriceOptionBracket}>]</span>
                                     <span className={styles.unitPriceOptionPill}>
@@ -400,8 +478,8 @@ export function ProductoDetalle() {
                                                 ? `O 1 unidad por $34.900`
                                                 : `¡Las 3 piezas por solo $89.900!`)
                                             : (selectedOptions.personaje === 'Set Completo x3'
-                                                ? `O Por Unidad a $${(product.price ?? 0).toLocaleString('es-CO')}`
-                                                : `O Set Completo x3 a $${(product.priceMap['Set Completo x3'] ?? 0).toLocaleString('es-CO')}`)}
+                                                ? `O Por Unidad a $${formatPrice(product.price ?? 0)}`
+                                                : `O Set Completo x3 a $${formatPrice(product.priceMap['Set Completo x3'] ?? 0)}`)}
                                     </span>
                                     <span className={styles.unitPriceOptionBracket}>]</span>
                                     <span className={styles.unitPriceOptionPill}>
@@ -411,7 +489,7 @@ export function ProductoDetalle() {
                             )}
                         </div>
 
-                        {product.name.toLowerCase().match(/mug|taza|vaso|pack|combo|pocillo/) && (
+                        {!is3dProduct && !(product.name || '').toLowerCase().includes('portavasos') && (product.name || '').toLowerCase().match(/\b(mug|mugs|taza|tazas|vaso|vasos|pocillo|pocillos|pack|combo)\b/) && (
                             <div className={styles.careNoticeBox}>
                                 <span className={styles.careNoticeIcon}>🧼</span>
                                 <div className={styles.careNoticeText}>
@@ -429,19 +507,36 @@ export function ProductoDetalle() {
                                         let choiceLabel = choice;
                                         if (opt.name === 'presentacion') {
                                             if (choice === 'Pack Completo' && product.price != null) {
-                                                choiceLabel = `📦 Pack Completo ($${product.price.toLocaleString('es-CO')})`;
+                                                choiceLabel = `📦 Pack Completo ($${formatPrice(product.price)})`;
                                             } else if (choice === 'Por Unidad') {
-                                                choiceLabel = `☕ Por Unidad ($${PACK_UNIT_PRICE.toLocaleString('es-CO')})`;
+                                                choiceLabel = `☕ Por Unidad ($${formatPrice(PACK_UNIT_PRICE)})`;
                                             }
                                         } else if (product.priceMap && product.priceMap[choice] != null) {
-                                            choiceLabel = `${choice} ($${product.priceMap[choice].toLocaleString('es-CO')})`;
+                                            choiceLabel = `${choice} ($${formatPrice(product.priceMap[choice])})`;
                                         }
+                                        const swatchHex = opt.colorSwatches?.[choice];
                                         return (
                                             <button
                                                 key={choice}
                                                 className={`${styles.optionPill} ${isSelected ? styles.activePill : ''}`}
                                                 onClick={() => handleSelectOption(opt.name, choice)}
                                             >
+                                                {swatchHex && (
+                                                    <span
+                                                        style={{
+                                                            display: 'inline-block',
+                                                            width: '14px',
+                                                            height: '14px',
+                                                            borderRadius: '50%',
+                                                            backgroundColor: swatchHex,
+                                                            border: '1px solid rgba(0,0,0,0.2)',
+                                                            marginRight: '7px',
+                                                            verticalAlign: 'middle',
+                                                            flexShrink: 0
+                                                        }}
+                                                        aria-hidden="true"
+                                                    />
+                                                )}
                                                 {choiceLabel}
                                             </button>
                                         );
@@ -500,7 +595,7 @@ export function ProductoDetalle() {
                                 href={`https://wa.me/573208738961?text=${encodeURIComponent(
                                     currentPrice == null || Object.values(selectedOptions).some(val => typeof val === 'string' && val.toLowerCase().includes('cotiza por whatsapp'))
                                         ? `Hola BreakLab! 👋 Me interesa cotizar "${product.name}" personalizado. ¿Me podrían dar información y precio?`
-                                        : `Hola BreakLab! 👋 Me interesa "${product.name}" ($${currentPrice.toLocaleString()}). ¿Tienen disponibilidad y tiempos de entrega?`
+                                        : `Hola BreakLab! 👋 Me interesa "${product.name}" ($${formatPrice(currentPrice)}). ¿Tienen disponibilidad y tiempos de entrega?`
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -514,13 +609,22 @@ export function ProductoDetalle() {
                 </div>
 
                 {showModal && (
-                    <div className={styles.modalOverlay} onClick={handleContinueShopping}>
+                    <div className={styles.modalOverlay} onClick={handleCloseModal}>
                         <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-                            <button className={styles.modalCloseBtn} onClick={handleContinueShopping} aria-label="Cerrar modal">
+                            <button type="button" className={styles.modalCloseBtn} onClick={handleCloseModal} aria-label="Cerrar modal">
                                 &times;
                             </button>
                             <h2>✨ ¡Producto añadido al carrito! 🎉</h2>
-                            <p>¿Deseas complementar tu detalle con alguna sugerencia especial antes de finalizar?</p>
+                            <p>¿Deseas añadir algo más? Te sugerimos otros productos de nuestro catálogo:</p>
+                            <div className={styles.suggestedHeaderRow}>
+                                <button
+                                    type="button"
+                                    className={styles.refreshSugBtn}
+                                    onClick={() => refreshSuggestions(suggestedItems.map(s => s.id))}
+                                >
+                                    🔄 Ver otras sugerencias
+                                </button>
+                            </div>
                             <div className={styles.suggestedItems}>
                                 {suggestedItems.map(sug => (
                                     <div
@@ -537,10 +641,15 @@ export function ProductoDetalle() {
                                             }
                                         }}
                                     >
-                                        <span className={styles.sugIcon}>{sug.icon}</span>
+                                        <img
+                                            src={sug.image}
+                                            alt={sug.name}
+                                            className={styles.sugThumb}
+                                            loading="lazy"
+                                        />
                                         <div className={styles.sugInfo}>
                                             <strong className={styles.sugName}>{sug.name}</strong>
-                                            <span className={styles.sugPrice}>+${sug.price.toLocaleString('es-CO')}</span>
+                                            <span className={styles.sugPrice}>+${formatPrice(sug.price)}</span>
                                         </div>
                                         {selectedSug[sug.id] && <div className={styles.checkIcon}>✓</div>}
                                     </div>
@@ -550,25 +659,34 @@ export function ProductoDetalle() {
                                 {hasSelection ? (
                                     <>
                                         <button
+                                            type="button"
                                             className={styles.btnPrimary}
                                             onClick={handleAddSuggestionsAndGoToCart}
                                         >
                                             ✓ Agregar seleccionados e ir al Carrito
                                         </button>
-                                        <button className={styles.btnSecondary} onClick={handleGoToCart}>
+                                        <button
+                                            type="button"
+                                            className={styles.btnContinue}
+                                            onClick={handleAddSuggestionsAndKeepShopping}
+                                        >
+                                            ➕ Añadir y seguir explorando
+                                        </button>
+                                        <button type="button" className={styles.btnSecondary} onClick={handleGoToCart}>
                                             🛒 Ir al Carrito sin extras
                                         </button>
                                     </>
                                 ) : (
                                     <>
-                                        <button className={styles.btnPrimary} onClick={handleGoToCart}>
+                                        <button type="button" className={styles.btnPrimary} onClick={handleGoToCart}>
                                             🛒 Ir al Carrito
                                         </button>
                                         <button
+                                            type="button"
                                             className={styles.btnContinue}
-                                            onClick={handleContinueShopping}
+                                            onClick={handleAddMore}
                                         >
-                                            Seguir explorando
+                                            ➕ Añadir algo más
                                         </button>
                                     </>
                                 )}

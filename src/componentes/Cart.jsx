@@ -3,12 +3,12 @@ import { useCart } from './context/CartContext';
 import { Link } from 'react-router-dom';
 import styles from './Cart.module.css';
 import { useSEO } from '../hooks/useSEO';
-import { getProductById, getProductOptions } from '../data/products';
+import { getProductById, getProductOptions, formatPrice } from '../data/products';
 
 export const Cart = () => {
-    const { cartItems, updateQuantity, removeFromCart, updateCartItemOptions } = useCart();
+    const { cartItems, updateQuantity, removeFromCart, updateCartItemOptions, clearCart } = useCart();
 
-    const phoneNumber = "573208738961"; // Real WhatsApp number configured in other parts
+    const phoneNumber = "573208738961";
 
     useSEO({
         title: "Carrito de Compras | BreakLab 3D",
@@ -20,14 +20,16 @@ export const Cart = () => {
         window.scrollTo(0, 0);
     }, []);
 
+    const totalItems = cartItems.reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
     const total = cartItems.reduce((acc, item) => acc + ((Number(item.price) || 0) * (Number(item.quantity) || 1)), 0);
 
     const handleCheckout = () => {
+        if (cartItems.length === 0) return;
         let text = "¡Hola BreakLab! 👋 Quiero finalizar mi compra:%0A%0A";
         cartItems.forEach(item => {
             const itemPrice = Number(item.price) || 0;
             const itemQty = Number(item.quantity) || 1;
-            text += `• ${itemQty}x ${encodeURIComponent(item.name || 'Producto')} ($${(itemPrice * itemQty).toLocaleString('es-CO')})%0A`;
+            text += `• ${itemQty}x ${encodeURIComponent(item.name || 'Producto')} ($${formatPrice(itemPrice * itemQty)})%0A`;
             if (item.selectedOptions?.para && item.selectedOptions.para !== 'No especificado') {
                 text += `  Para: ${encodeURIComponent(item.selectedOptions.para)}%0A`;
             }
@@ -35,9 +37,9 @@ export const Cart = () => {
                 text += `  Dedicatoria: "${encodeURIComponent(item.selectedOptions.dedicatoria)}"%0A`;
             }
         });
-        text += `%0A*Total Estimado: $${total.toLocaleString('es-CO')} COP*`;
-        
-        window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+        text += `%0A*Total Estimado: $${formatPrice(total)} COP*`;
+
+        window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank', 'noopener,noreferrer');
     };
 
     return (
@@ -45,131 +47,194 @@ export const Cart = () => {
             <div className={styles.cartCard}>
                 <div className={styles.header}>
                     <div className={styles.headerTitle}>
-                        <span className={styles.cartIcon}>🛒</span>
+                        <span className={styles.cartIcon} aria-hidden="true">🛒</span>
                         <h1>Tu Carrito de Compras</h1>
                     </div>
+                    {cartItems.length > 0 && (
+                        <span className={styles.headerCount}>
+                            {totalItems} {totalItems === 1 ? 'producto' : 'productos'}
+                        </span>
+                    )}
                 </div>
 
                 <div className={styles.content}>
                     {cartItems.length === 0 ? (
                         <div className={styles.emptyState}>
                             <div className={styles.iconWrapper}>
-                                <span className={styles.giftIcon}>🎁</span>
+                                <span className={styles.giftIcon} aria-hidden="true">🎁</span>
                             </div>
                             <h3>Tu carrito está vacío</h3>
-                            <p>¡Agrega productos para empezar a comprar!</p>
-                            <Link to="/Sublimacion" className={styles.continueBtn}>
-                                Explorar Catálogo
-                            </Link>
+                            <p>¡Agrega impresiones 3D, mugs, vasos o packs para empezar tu pedido!</p>
+                            <div className={styles.emptyActions}>
+                                <Link to="/Impresiones3D" className={styles.continueBtn}>
+                                    Explorar Impresiones 3D
+                                </Link>
+                                <Link to="/Sublimacion" className={styles.continueBtnSecondary}>
+                                    Ver Sublimación
+                                </Link>
+                            </div>
                         </div>
                     ) : (
                         <>
                             <div className={styles.cartList}>
-                                {cartItems.map((item) => (
-                                    <div key={item.id} className={styles.cartItem}>
-                                        <div className={styles.itemContainer}>
-                                            {item.image ? (
-                                                typeof item.image === 'string' && item.image.endsWith('.mp4') ? (
-                                                    <video 
-                                                        src={item.image} 
-                                                        className={styles.itemImage} 
-                                                        autoPlay 
-                                                        muted 
-                                                        loop 
-                                                        playsInline 
-                                                    />
-                                                ) : (
-                                                    <img 
-                                                        src={item.image} 
-                                                        alt={item.name} 
-                                                        className={styles.itemImage} 
-                                                    />
-                                                )
-                                            ) : item.icon ? (
-                                                <div
-                                                    className={styles.itemImage}
-                                                    style={{
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        justifyContent: 'center',
-                                                        fontSize: '2.2rem',
-                                                        background: 'var(--bg-cream)'
-                                                    }}
-                                                    aria-hidden="true"
-                                                >
-                                                    {item.icon}
-                                                </div>
-                                            ) : null}
-                                            <div className={styles.itemInfo}>
-                                                <h4>{item.name}</h4>
-                                                <p className={styles.itemPrice}>${(Number(item.price) || 0).toLocaleString('es-CO')}</p>
-                                                {item.selectedOptions?.para && item.selectedOptions.para !== 'No especificado' && (
-                                                    <p style={{ margin: '0.2rem 0', fontSize: '0.85rem', color: 'var(--text-medium)' }}>
-                                                        <strong>Para:</strong> {item.selectedOptions.para}
-                                                    </p>
-                                                )}
-                                                {item.selectedOptions?.dedicatoria && item.selectedOptions.dedicatoria !== 'Sin dedicatoria' && (
-                                                    <p style={{ margin: '0.2rem 0', fontSize: '0.85rem', color: 'var(--text-medium)', fontStyle: 'italic' }}>
-                                                        <strong>Dedicatoria:</strong> &ldquo;{item.selectedOptions.dedicatoria}&rdquo;
-                                                    </p>
-                                                )}
-                                                
-                                                {/* Selector de color dinámico en el carrito */}
-                                                {(() => {
-                                                    if (!item.productId) return null;
-                                                    const product = getProductById(item.productId);
-                                                    const options = product ? getProductOptions(product) : [];
-                                                    const colorOpt = options.find(o => o.name === 'color');
-                                                    if (!colorOpt) return null;
-                                                    return (
-                                                        <div className={styles.cartColorSelector}>
-                                                            <label htmlFor={`color-select-${item.id}`}>Color: </label>
-                                                            <select
-                                                                id={`color-select-${item.id}`}
-                                                                value={item.selectedOptions?.color || colorOpt.default}
-                                                                onChange={(e) => {
-                                                                    const newColor = e.target.value;
-                                                                    const newOptions = { ...item.selectedOptions, color: newColor };
-                                                                    updateCartItemOptions(item.id, newOptions);
-                                                                }}
-                                                                className={styles.colorSelectDropdown}
-                                                            >
-                                                                {colorOpt.choices.map(choice => (
-                                                                    <option key={choice} value={choice}>
-                                                                        {choice}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
+                                {cartItems.map((item) => {
+                                    const itemPrice = Number(item.price) || 0;
+                                    const itemQty = Number(item.quantity) || 1;
+                                    const itemSubtotal = itemPrice * itemQty;
+                                    const product = item.productId ? getProductById(item.productId) : null;
+                                    const editableOptions = product
+                                        ? getProductOptions(product).filter(o => Array.isArray(o.choices) && o.choices.length > 1)
+                                        : [];
+
+                                    return (
+                                        <div key={item.id} className={styles.cartItem}>
+                                            <div className={styles.itemContainer}>
+                                                {item.image ? (
+                                                    typeof item.image === 'string' && item.image.endsWith('.mp4') ? (
+                                                        <video
+                                                            src={item.image}
+                                                            className={styles.itemImage}
+                                                            autoPlay
+                                                            muted
+                                                            loop
+                                                            playsInline
+                                                        />
+                                                    ) : (
+                                                        <img
+                                                            src={item.image}
+                                                            alt={item.name}
+                                                            className={styles.itemImage}
+                                                            loading="lazy"
+                                                        />
+                                                    )
+                                                ) : item.icon ? (
+                                                    <div
+                                                        className={styles.itemImage}
+                                                        style={{
+                                                            display: 'flex',
+                                                            alignItems: 'center',
+                                                            justifyContent: 'center',
+                                                            fontSize: '2.2rem',
+                                                            background: 'var(--bg-cream)'
+                                                        }}
+                                                        aria-hidden="true"
+                                                    >
+                                                        {item.icon}
+                                                    </div>
+                                                ) : null}
+                                                <div className={styles.itemInfo}>
+                                                    <h4>{item.name}</h4>
+                                                    <div className={styles.itemPriceRow}>
+                                                        <p className={styles.itemPrice}>${formatPrice(itemPrice)}</p>
+                                                        {itemQty > 1 && (
+                                                            <span className={styles.itemSubtotal}>
+                                                                Subtotal: <strong>${formatPrice(itemSubtotal)}</strong>
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    {item.selectedOptions?.para && item.selectedOptions.para !== 'No especificado' && (
+                                                        <p className={styles.itemMetaText}>
+                                                            <strong>Para:</strong> {item.selectedOptions.para}
+                                                        </p>
+                                                    )}
+                                                    {item.selectedOptions?.dedicatoria && item.selectedOptions.dedicatoria !== 'Sin dedicatoria' && (
+                                                        <p className={`${styles.itemMetaText} ${styles.itemMetaItalic}`}>
+                                                            <strong>Dedicatoria:</strong> &ldquo;{item.selectedOptions.dedicatoria}&rdquo;
+                                                        </p>
+                                                    )}
+
+                                                    {editableOptions.length > 0 && (
+                                                        <div className={styles.cartOptionsGroup}>
+                                                            {editableOptions.map(opt => (
+                                                                <div key={opt.name} className={styles.cartColorSelector}>
+                                                                    <label htmlFor={`opt-${opt.name}-${item.id}`}>
+                                                                        {opt.label.replace(/:$/, '')}:
+                                                                    </label>
+                                                                    <select
+                                                                        id={`opt-${opt.name}-${item.id}`}
+                                                                        value={item.selectedOptions?.[opt.name] || opt.default}
+                                                                        onChange={(e) => {
+                                                                            const newOptions = {
+                                                                                ...(item.selectedOptions || {}),
+                                                                                [opt.name]: e.target.value
+                                                                            };
+                                                                            updateCartItemOptions(item.id, newOptions);
+                                                                        }}
+                                                                        className={styles.colorSelectDropdown}
+                                                                    >
+                                                                        {opt.choices.map(choice => (
+                                                                            <option key={choice} value={choice}>
+                                                                                {choice}
+                                                                            </option>
+                                                                        ))}
+                                                                    </select>
+                                                                </div>
+                                                            ))}
                                                         </div>
-                                                    );
-                                                })()}
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <div className={styles.itemActions}>
+                                                <div className={styles.quantityControls}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => updateQuantity(item.id, -1)}
+                                                        aria-label={`Disminuir cantidad de ${item.name}`}
+                                                    >
+                                                        −
+                                                    </button>
+                                                    <span aria-live="polite">{itemQty}</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => updateQuantity(item.id, 1)}
+                                                        aria-label={`Aumentar cantidad de ${item.name}`}
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    className={styles.removeBtn}
+                                                    onClick={() => removeFromCart(item.id)}
+                                                    aria-label={`Eliminar ${item.name} del carrito`}
+                                                >
+                                                    🗑️ Eliminar
+                                                </button>
                                             </div>
                                         </div>
-                                        <div className={styles.itemActions}>
-                                            <div className={styles.quantityControls}>
-                                                <button onClick={() => updateQuantity(item.id, -1)}>-</button>
-                                                <span>{item.quantity}</span>
-                                                <button onClick={() => updateQuantity(item.id, 1)}>+</button>
-                                            </div>
-                                            <button className={styles.removeBtn} onClick={() => removeFromCart(item.id)}>🗑️ Eliminar</button>
-                                        </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
 
                             <div className={styles.addMoreSection}>
-                                <Link to="/Sublimacion" className={styles.addMoreLink}>
-                                    + Deseo añadir más productos
+                                <Link to="/Impresiones3D" className={styles.addMoreLink}>
+                                    + Añadir Impresiones 3D
                                 </Link>
+                                <Link to="/Sublimacion" className={styles.addMoreLink}>
+                                    + Añadir Sublimación
+                                </Link>
+                                <button
+                                    type="button"
+                                    className={styles.clearCartBtn}
+                                    onClick={clearCart}
+                                >
+                                    Vaciar carrito
+                                </button>
                             </div>
 
                             <div className={styles.footer}>
-                                <div className={styles.totalRow}>
-                                    <span>Total Estimado:</span>
-                                    <strong>${total.toLocaleString('es-CO')}</strong>
+                                <div className={styles.shippingRow}>
+                                    <span className={styles.shippingLabel}>🚚 Domicilio:</span>
+                                    <span className={styles.shippingValue}>
+                                        Costos se calculan al final, depende de tu ubicación
+                                    </span>
                                 </div>
-                                <button className={styles.whatsappBtn} onClick={handleCheckout}>
-                                    <span className={styles.waIcon}>💬</span>
+                                <div className={styles.totalRow}>
+                                    <span>Total Estimado ({totalItems} {totalItems === 1 ? 'ítem' : 'ítems'}):</span>
+                                    <strong>${formatPrice(total)}</strong>
+                                </div>
+                                <button type="button" className={styles.whatsappBtn} onClick={handleCheckout}>
+                                    <span className={styles.waIcon} aria-hidden="true">💬</span>
                                     Finalizar compra por WhatsApp
                                 </button>
                             </div>

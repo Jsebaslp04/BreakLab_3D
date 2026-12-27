@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Inicio.module.css'
 import { useSEO } from '../hooks/useSEO'
-import { getProductById, PRODUCTS_DB, breakLabLogo } from '../data/products'
+import { getProductById, PRODUCTS_DB, breakLabLogo, formatPrice } from '../data/products'
 import { HeroPrinterAnimation } from './HeroPrinterAnimation'
 import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-personalizada-breaklab.jpeg'
 import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.png'
@@ -528,7 +528,7 @@ export function Inicio() {
                 if (filtered.length === 0) filtered = candidates;
 
                 const randomId = filtered[Math.floor(Math.random() * filtered.length)];
-                const product = getProductById(randomId);
+                const product = getProductById(randomId) || getProductById('kit-regalo-como-entrenar-a-tu-dragon');
 
                 setFinderResult(product);
                 setIsSearching(false);
@@ -700,7 +700,7 @@ export function Inicio() {
                                     <p className={styles.result_subtitle_text}>{finderResult.subtitle}</p>
                                     <p className={styles.result_description}>{finderResult.description}</p>
                                     <div className={styles.result_price}>
-                                        {finderResult.price != null ? `$${finderResult.price.toLocaleString("es-CO")}` : 'A cotizar 💬'}
+                                        {finderResult.price != null ? `$${formatPrice(finderResult.price)}` : 'A cotizar 💬'}
                                     </div>
 
                                     <div className={styles.result_actions}>
@@ -823,7 +823,7 @@ export function Inicio() {
                                                         <p className={styles.rec_product_subtitle}>{product.subtitle}</p>
                                                         <div className={styles.rec_card_footer}>
                                                             <span className={styles.rec_product_price}>
-                                                                {product.price != null ? `$${product.price.toLocaleString("es-CO")}` : 'A cotizar 💬'}
+                                                                {product.price != null ? `$${formatPrice(product.price)}` : 'A cotizar 💬'}
                                                             </span>
                                                             <span className={styles.rec_ver_detalle}>
                                                                 Ver Regalo 💝

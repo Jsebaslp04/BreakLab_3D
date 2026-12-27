@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './Contacto.module.css';
 import { useSEO } from '../hooks/useSEO';
 
@@ -28,6 +28,10 @@ export const Contacto = () => {
         description: "Contáctanos para cotizar impresiones 3D y productos personalizados en Bogotá. Estaremos encantados de ayudarte a crear piezas únicas.",
         keywords: "contacto breaklab 3d, cotizar impresiones 3d, productos personalizados bogota, detalles personalizados telefono"
     });
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     
     const handleChange = (e) => {
@@ -160,7 +164,7 @@ export const Contacto = () => {
             `*Mensaje:* ${formData.mensaje}\n\n` +
             `⚖️ *Autorización Habeas Data (Colombia):* Acepto el tratamiento de mis datos personales de acuerdo con la Ley 1581 de 2012 y la Política de Privacidad de BreakLab.`;
 
-        window.open(`https://wa.me/573208738961?text=${encodeURIComponent(text)}`, '_blank');
+        window.open(`https://wa.me/573208738961?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     };
 
     
@@ -184,8 +188,8 @@ export const Contacto = () => {
                                     className={`${styles.info_card} ${styles.info_card_link}`}
                                     title="Abrir ubicación en Google Maps"
                                 >
-                                    <span className={styles.card_icon} style={{ backgroundColor: '#fff0f3' }}>
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#d65b79" xmlns="http://www.w3.org/2000/svg">
+                                    <span className={styles.card_icon} style={{ backgroundColor: '#f4ebe6' }}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#6b1d2f" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                                         </svg>
                                     </span>

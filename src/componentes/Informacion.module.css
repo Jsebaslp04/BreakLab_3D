@@ -117,13 +117,17 @@
 }
 
 .payments_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 2rem;
     margin-bottom: 3rem;
 }
 
 .payment_card {
+    flex: 0 1 calc(50% - 1rem);
+    min-width: 260px;
+    max-width: 380px;
     background: #ffffff;
     border-radius: 18px;
     padding: 2rem 1.5rem;
@@ -282,7 +286,12 @@
 
 @media (max-width: 768px) {
     .payments_grid {
-        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .payment_card {
+        flex: 1 1 100%;
+        max-width: 100%;
     }
 }
 

@@ -1,13 +1,36 @@
-import React, { createContext, useState, useContext } from 'react';
-import { getProductById } from '../../data/products';
+import React, { createContext, useState, useContext, useEffect } from 'react';
+import { getProductById, isPackProduct, PACK_UNIT_PRICE } from '../../data/products';
+
+const CART_STORAGE_KEY = 'breaklab_cart_v1';
+
+const loadInitialCart = () => {
+    if (typeof window === 'undefined') return [];
+    try {
+        const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && typeof item === 'object' && item.id && item.name);
+    } catch {
+        return [];
+    }
+};
 
 const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
-    const [cartItems, setCartItems] = useState([]);
+    const [cartItems, setCartItems] = useState(loadInitialCart);
     const [isCartOpen, setIsCartOpen] = useState(false);
+
+    useEffect(() => {
+        try {
+            window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+        } catch {
+            // Ignorar errores de almacenamiento (modo privado o cuota excedida)
+        }
+    }, [cartItems]);
 
     const addToCart = (products) => {
         // products can be a single product or an array of products
@@ -79,8 +102,10 @@ export const CartProvider = ({ children }) => {
                 }
             }
 
-            let newPrice = item.price;
-            if (product.priceMap) {
+            let newPrice = product.price ?? item.price;
+            if (isPackProduct(product) && newOptions?.presentacion === 'Por Unidad') {
+                newPrice = PACK_UNIT_PRICE;
+            } else if (product.priceMap) {
                 for (const key of optValues) {
                     if (product.priceMap[key] != null) {
                         newPrice = product.priceMap[key];

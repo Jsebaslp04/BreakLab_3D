@@ -7,7 +7,8 @@ import { useSEO } from '../hooks/useSEO';
 import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
 import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
 import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
-import imgAccesorios3D from '../assets/Products/Variedades/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
+import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
+import imgEspecialNavidad from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.jpeg';
 
 export const Impresiones3D = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -25,8 +26,9 @@ export const Impresiones3D = () => {
     const categories = [
         { id: 'figuras-3d', name: 'Figuras 3D', image: imgCatFiguras3D, theme: styles.themeMasculine },
         { id: 'llaveros-impresion-3d', name: 'Llaveros Impresión 3D', image: imgLlaveros3D, theme: styles.themePlayful },
-        { id: 'soportes', name: 'Soportes 3D', image: imgSoportes, theme: styles.themeMasculine },
-        { id: 'accesorios-3d', name: 'Accesorios y Decoración 3D', image: imgAccesorios3D, theme: styles.themeFestive }
+        { id: 'soportes', name: 'Soportes de Controles y Celulares', image: imgSoportes, theme: styles.themeMasculine },
+        { id: 'accesorios-3d', name: 'Hogar y Decoración 3D', image: imgAccesorios3D, theme: styles.themeFestive },
+        { id: 'especial-navidad', name: 'Especial Navidad', image: imgEspecialNavidad, theme: styles.themeRomantic }
     ];
 
     return (

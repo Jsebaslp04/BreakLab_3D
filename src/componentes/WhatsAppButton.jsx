@@ -10,6 +10,11 @@ export function WhatsAppButton() {
         // Resetear y ocultar el globo en cada cambio de página
         setShowTooltip(false);
 
+        // No mostrar globo flotante en el carrito ni en móviles angostos para no tapar precios o botones
+        if (location.pathname === '/carrito' || (typeof window !== 'undefined' && window.innerWidth <= 540)) {
+            return;
+        }
+
         // Mostrar el globo después de 3 segundos
         const timer = setTimeout(() => {
             setShowTooltip(true);
