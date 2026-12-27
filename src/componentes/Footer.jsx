@@ -13,7 +13,10 @@ export function Footer() {
                 <div className={styles.col}>
                     <div className={styles.logo_container}>
                         <img src={logoImg} alt="BreakLab Logo" className={styles.logo_img} />
-                        <span className={styles.logo_text}>BreakLab 3D</span>
+                        <div className={styles.logo_text_wrap}>
+                            <span className={styles.logo_text}>BreakLab 3D</span>
+                            <span className={styles.logo_subtitle}>Impresiones y Personalizados</span>
+                        </div>
                     </div>
                     <p className={styles.desc}>Impresiones 3D y productos personalizados desde 2020</p>
                     <a href="https://www.google.com/maps/search/?api=1&query=Calle+86a+%23111+a+49%2C+Bogot%C3%A1%2C+Colombia" target="_blank" rel="noopener noreferrer" className={styles.info_item} style={{ textDecoration: 'none', color: 'inherit' }} title="Ver en Google Maps">

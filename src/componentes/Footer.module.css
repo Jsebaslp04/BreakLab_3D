@@ -9,10 +9,12 @@
 
 .footer_content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 3rem;
-    max-width: 1200px;
+    grid-template-columns: minmax(340px, 1.55fr) repeat(3, minmax(160px, 1fr));
+    column-gap: 4rem;
+    row-gap: 2.5rem;
+    max-width: 1240px;
     margin: 0 auto;
+    align-items: start;
 }
 
 .col h3 {
@@ -41,11 +43,30 @@
     flex-shrink: 0;
 }
 
+.logo_text_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
 .logo_text {
     font-family: 'Playfair Display', serif;
     font-size: 2rem;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.logo_subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
     font-weight: 700;
     color: var(--secondary);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .col p {
@@ -186,6 +207,14 @@
     opacity: 0.9;
 }
 
+@media (max-width: 1024px) {
+    .footer_content {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 2.5rem;
+        row-gap: 2.5rem;
+    }
+}
+
 @media (max-width: 768px) {
     .footer {
         padding: 3rem 1.25rem 4.75rem 1.25rem;
@@ -256,5 +285,19 @@
 
     .social_badge {
         flex: 1 1 100%;
+    }
+
+    .logo_img {
+        width: 82px;
+        height: 82px;
+    }
+
+    .logo_text {
+        font-size: 1.65rem;
+    }
+
+    .logo_subtitle {
+        font-size: 0.8rem;
+        white-space: normal;
     }
 }
