@@ -383,6 +383,10 @@ import img3dOliverAtomPerfil from '../assets/Products/Impresiones_3d/figura-oliv
 import img3dOliverAtomEspalda from '../assets/Products/Impresiones_3d/figura-oliver-atom-supercampeones-captain-tsubasa-impresion-3d-breaklab-colombia/figura-oliver-atom-supercampeones-captain-tsubasa-impresion-3d-espalda-numero-10-breaklab-colombia.jpeg';
 import video3dOliverAtom from '../assets/Products/Impresiones_3d/figura-oliver-atom-supercampeones-captain-tsubasa-impresion-3d-breaklab-colombia/video-figura-oliver-atom-supercampeones-captain-ts.mp4';
 
+import img3dBugsBunnySupermanFrente from '../assets/Products/Impresiones_3d/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-breaklab-colombia/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-frente-breaklab-colombia.jpeg';
+import img3dBugsBunnySupermanEspalda from '../assets/Products/Impresiones_3d/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-breaklab-colombia/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-espalda-capa-breaklab-colombia.jpeg';
+import video3dBugsBunnySuperman from '../assets/Products/Impresiones_3d/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-breaklab-colombia/video-figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d.mp4';
+
 // Hogar BreakLab 3D imports (Lámpara y Portavasos Articulados)
 import imgLamparaFrutaDiablo17cm from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/lampara-fruta-diablo-gomu-gomu-one-piece-17cm-impresion-3d-breaklab-colombia.jpeg';
 import imgLamparaFrutaDiabloMorada from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/fruta-del-diablo-one-piece-impresion-3d-morada-breaklab-colombia-lampara.jpeg';
@@ -2231,6 +2235,28 @@ export const PRODUCTS_DB = {
             ]
         }
     ],
+    'figuras-3d-bugs-bunny-superman': [
+        {
+            id: 'figura-3d-bugs-bunny-superman',
+            name: 'Bugs Bunny Superman',
+            subtitle: 'Figura coleccionable de 38 cm en PLA con traje y capa de Superman 🦸‍♂️🐰',
+            description: 'Espectacular figura coleccionable de Bugs Bunny personificando a Superman con su icónico traje azul, emblema "S" en el pecho y capa roja, fabricada en impresión 3D de alta definición en material PLA con una imponente altura de 38 cm. Ideal para fans de Looney Tunes y DC Comics.',
+            price: 105800,
+            isNew: true,
+            highlightBadge: '38 cm · PLA 🦸‍♂️',
+            image: img3dBugsBunnySupermanFrente,
+            images: [
+                img3dBugsBunnySupermanFrente,
+                img3dBugsBunnySupermanEspalda,
+                video3dBugsBunnySuperman
+            ],
+            included: [
+                'Figura coleccionable de Bugs Bunny Superman impresa en 3D.',
+                'Altura aproximada: 38 cm.',
+                'Material: PLA de alta resistencia y acabado detallado.'
+            ]
+        }
+    ],
     'figuras-3d-oliver-atom': [
         {
             id: 'figura-3d-oliver-atom',
@@ -3350,6 +3376,7 @@ export const getCategoryProducts = (categoryId) => {
     if (categoryId === 'figuras-3d') {
         const seen = new Set();
         return [
+            ...getCategoryProducts('figuras-3d-bugs-bunny-superman'),
             ...getCategoryProducts('figuras-3d-oliver-atom'),
             ...getCategoryProducts('figuras-3d-pato-lucas-batman'),
             ...getCategoryProducts('figuras-3d-pikachu-rayos'),

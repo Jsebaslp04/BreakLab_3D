@@ -633,6 +633,7 @@ export function CategoriaProductos() {
         if (str === 'figuras-3d-et-extraterrestre') return 'Figura 3D E.T. El Extraterrestre';
         if (str === 'figuras-3d-estrella-fidget') return 'Estrella Articulada Fidget 3D';
         if (str === 'figuras-3d-silvestre-piolin') return 'Figuras 3D Silvestre y Piolín';
+        if (str === 'figuras-3d-bugs-bunny-superman') return 'Figura 3D Bugs Bunny Superman';
         if (str === 'figuras-3d-oliver-atom') return 'Figura 3D Oliver Atom (Supercampeones)';
         if (str === 'figuras-3d-pato-lucas-batman') return 'Figura 3D Pato Lucas Batman';
         if (str === 'figuras-3d-coyote-batman') return 'Figura 3D Wile E. Coyote Batman';
