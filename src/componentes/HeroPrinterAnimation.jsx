@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./HeroPrinterAnimation.module.css";
 
-const CYCLE_DURATION = 11.5; // segundos por personaje
+const CYCLE_DURATION = 5.6; // segundos por personaje
 
 const CHARACTERS = [
     {
@@ -1202,7 +1202,7 @@ export function HeroPrinterAnimation() {
         let lastPhaseTag = "";
 
         const render = (now) => {
-            let elapsed = prefersReduced ? 8.2 : (now - cycleStartRef.current) / 1000;
+            let elapsed = prefersReduced ? 3.6 : (now - cycleStartRef.current) / 1000;
 
             // Avanzar automáticamente al siguiente personaje al terminar el ciclo
             if (!prefersReduced && elapsed >= CYCLE_DURATION) {
@@ -1233,22 +1233,22 @@ export function HeroPrinterAnimation() {
             let plateGlow = 0.5;
             let phaseKey = "print";
 
-            if (elapsed < 5.6) {
+            if (elapsed < 2.2) {
                 phaseKey = "print";
-                printProgress = easeInOutCubic(elapsed / 5.45);
+                printProgress = easeInOutCubic(elapsed / 2.12);
                 layerLineAlpha = 1;
                 retractProgress = 0;
                 plateGlow = 1;
-            } else if (elapsed < 6.6) {
+            } else if (elapsed < 2.7) {
                 phaseKey = "retract";
-                const t = (elapsed - 5.6) / 1.0;
+                const t = (elapsed - 2.2) / 0.5;
                 printProgress = 1;
                 layerLineAlpha = 1 - easeOutCubic(t) * 0.5;
                 retractProgress = t;
                 plateGlow = 0.85;
-            } else if (elapsed < 10.6) {
+            } else if (elapsed < 5.0) {
                 phaseKey = "celebrate";
-                const t = (elapsed - 6.6) / 4.0;
+                const t = (elapsed - 2.7) / 2.3;
                 printProgress = 1;
                 layerLineAlpha = Math.max(0, 0.5 - t * 2);
                 retractProgress = 1;
@@ -1267,7 +1267,7 @@ export function HeroPrinterAnimation() {
                 }
             } else {
                 phaseKey = "reset";
-                const t = (elapsed - 10.6) / (CYCLE_DURATION - 10.6);
+                const t = (elapsed - 5.0) / (CYCLE_DURATION - 5.0);
                 overallAlpha = 1 - easeInOutCubic(t);
                 celebrate = true;
                 plateGlow = 0.6;
@@ -1313,7 +1313,7 @@ export function HeroPrinterAnimation() {
 
             // 4. Partículas temáticas durante la celebración (anillos de Sonic, destellos de Goku/Pikachu/Gengar)
             if (celebrate && overallAlpha > 0.1) {
-                const ct = clamp((elapsed - 6.6) / 3.8, 0, 1);
+                const ct = clamp((elapsed - 2.7) / 2.2, 0, 1);
                 for (let i = 0; i < particleSeeds.length; i++) {
                     const p = particleSeeds[i];
                     const pt = clamp((ct - p.delay) * p.speed, 0, 1);
@@ -1336,8 +1336,8 @@ export function HeroPrinterAnimation() {
             if (retractProgress < 1) {
                 const activeY = charBaseY - printProgress * 162 * s;
                 const orbitR = (printProgress > 0.85 ? 18 : 38) * s;
-                const nozzleX = cx + Math.cos(elapsed * 8.2) * orbitR;
-                const nozzleY = activeY + Math.sin(elapsed * 8.2) * (orbitR * 0.25);
+                const nozzleX = cx + Math.cos(elapsed * 13.5) * orbitR;
+                const nozzleY = activeY + Math.sin(elapsed * 13.5) * (orbitR * 0.25);
                 drawExtruderGantry(ctx, nozzleX, nozzleY, s, elapsed, retractProgress, charObj.filaments);
             }
 
