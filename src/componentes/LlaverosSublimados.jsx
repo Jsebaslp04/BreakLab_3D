@@ -71,7 +71,7 @@ export const LlaverosSublimados = () => {
                     <div className={styles.header}>
                         <h1 className={styles.title}>Llaveros Sublimados y Personalizados</h1>
                         <p className={styles.subtitle}>
-                            Elige el material ideal para tu llavero personalizado: metalizados brillantes, acrílicos transparentes doble faz o madera MDF con colores vivos.
+                            Elige el modelo de llavero y el estilo para personalizarlo: metalizados brillantes, acrílicos transparentes doble faz o madera MDF con colores vivos.
                         </p>
                     </div>
 

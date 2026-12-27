@@ -907,6 +907,47 @@
     font-weight: 700;
 }
 
+.heroBannerLead {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: linear-gradient(90deg, rgba(107, 29, 47, 0.11) 0%, rgba(180, 83, 9, 0.08) 100%);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    padding: 0.45rem 0.95rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0.2rem 0 0.1rem;
+    box-shadow: 0 3px 10px rgba(107, 29, 47, 0.08);
+}
+
+.heroBannerLeadIcon {
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.heroBannerLeadArrow {
+    font-size: 1.05rem;
+    line-height: 1;
+    flex-shrink: 0;
+    animation: heroLeadBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes heroLeadBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(3px);
+    }
+}
+
 .heroBannerDesc {
     font-size: 0.92rem;
     color: var(--text-dark);
@@ -1027,6 +1068,13 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0.8rem;
+    }
+
+    .heroBannerLead {
+        font-size: 0.96rem;
+        padding: 0.4rem 0.75rem;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .heroBannerDesc {

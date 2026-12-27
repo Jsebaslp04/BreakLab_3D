@@ -62,7 +62,7 @@ export const Sublimacion = () => {
                     <div className={styles.header}>
                         <h1 className={styles.title}>Sublimación y Personalizados</h1>
                         <p className={styles.subtitle}>
-                            Estampamos tus fotos, personajes y frases en alta definición sobre mugs, vasos, rompecabezas, llaveros y regalos hechos a tu medida.
+                            Elige el producto y el estilo para personalizarlo: estampamos tus fotos, personajes y frases en alta definición sobre mugs, vasos, termos, rompecabezas, llaveros y regalos hechos a tu medida.
                         </p>
                     </div>
 

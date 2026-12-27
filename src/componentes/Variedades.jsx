@@ -92,7 +92,7 @@ export const Variedades = () => {
                     <div className={styles.header}>
                         <h1 className={styles.title}>Detalles y Variedades</h1>
                         <p className={styles.subtitle}>
-                            Elige la categoría ideal para sorprender: pad mouses personalizados, portarretratos, lámparas LED, relojes, cojines mágicos y placas para mascotas.
+                            Elige el producto y el estilo para personalizarlo: pad mouses, portarretratos, lámparas LED, relojes, cojines mágicos y placas para mascotas.
                         </p>
                     </div>
 

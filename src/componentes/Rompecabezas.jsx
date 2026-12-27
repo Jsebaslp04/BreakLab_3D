@@ -78,7 +78,7 @@ export const Rompecabezas = () => {
                     <div className={styles.header}>
                         <h1 className={styles.title}>Rompecabezas Personalizados</h1>
                         <p className={styles.subtitle}>
-                            Elige el tipo de rompecabezas ideal para regalar o coleccionar: magnéticos para nevera, cartón con brillo fotográfico o madera MDF resistente.
+                            Elige el modelo de rompecabezas y el estilo para personalizarlo: magnéticos para nevera, cartón con brillo fotográfico, madera MDF resistente o personalizados con tu foto.
                         </p>
                     </div>
 

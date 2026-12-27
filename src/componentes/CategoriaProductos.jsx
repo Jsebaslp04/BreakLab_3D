@@ -289,6 +289,7 @@ const CATEGORY_HERO_CONFIG = {
     'rompecabezas': {
         icon: '🧩',
         badge: '🧩 100% Personalizado',
+        lead: 'Elige el modelo de rompecabezas y el estilo para personalizarlo',
         description: 'Tu foto o diseño en rompecabezas magnético, madera MDF o cartón satinado, con muestra digital previa.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por un Rompecabezas Personalizado (Personalízalo Tú). ¿Qué opciones y precios tienen?',
         btnText: 'Cotizar el tuyo',
@@ -315,6 +316,7 @@ const CATEGORY_HERO_CONFIG = {
     'mugs-personalizados': {
         icon: '☕',
         badge: '☕ Cerámica 11 oz · Sublimación HD',
+        lead: 'Elige el modelo de mug y el estilo para personalizarlo',
         description: 'Mugs clásicos, mágicos, neón, fondo color o borde dorado personalizados con tus fotos, frases o Spotify.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Mugs Personalizados con mi foto/diseño. ¿Me podrían dar detalles y precios?',
         btnText: 'Cotizar tu Mug',
@@ -324,8 +326,9 @@ const CATEGORY_HERO_CONFIG = {
     'mug-color-interno-corazon': {
         icon: '💖',
         badge: '💖 Edición Especial Parejas',
-        description: 'Asa en forma de corazón e interior rojo pasión, personalizado con tus fotos, frases o canción Spotify.',
-        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por el Mug con Asa de Corazón e interior rojo. ¿Qué diseños tienen disponibles?',
+        lead: 'Elige el modelo de mug y el estilo para personalizarlo',
+        description: 'Asa en forma de corazón e interior de color, personalizado con tus fotos, frases o canción Spotify.',
+        waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por el Mug con Asa de Corazón. ¿Qué diseños tienen disponibles?',
         btnText: 'Cotizar Mug Corazón',
         perks: ['💌 Ideal para parejas', '🎨 Muestra digital previa']
     },
@@ -333,6 +336,7 @@ const CATEGORY_HERO_CONFIG = {
     'vasos-personalizados': {
         icon: '🥤',
         badge: '🥤 Vidrio Frost y Mason Jar',
+        lead: 'Elige el modelo de vaso y el estilo para personalizarlo',
         description: 'Vasos esmerilados con tapa bambú, jarras degradé y opalizados personalizados a tu gusto.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Vasos Personalizados con mi diseño. ¿Me podrían asesorar?',
         btnText: 'Cotizar Vaso',
@@ -342,6 +346,7 @@ const CATEGORY_HERO_CONFIG = {
     'termos-personalizados': {
         icon: '🧊',
         badge: '🧊 Termos en Acero Inoxidable',
+        lead: 'Elige el modelo de termo y el estilo para personalizarlo',
         description: 'Termos doble capa en acero inoxidable con tapa de animalitos o estilo deportivo, personalizados con tu nombre o diseño.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Termos Personalizados en acero inoxidable. ¿Me podrían asesorar?',
         btnText: 'Cotizar Termo',
@@ -350,8 +355,9 @@ const CATEGORY_HERO_CONFIG = {
     // Llaveros (General)
     'llaveros': {
         icon: '🔑',
-        badge: '🔑 Sublimados, Acrílicos y Metalizados',
-        description: 'Llaveros personalizados con tus fotos, personajes o marca en acrílico cristalino, metal brillante o destapador.',
+        badge: '🔑 Sublimados, Acrílicos, MDF y Metalizados',
+        lead: 'Elige el modelo de llavero y el estilo para personalizarlo',
+        description: 'Llaveros personalizados con tus fotos, personajes o marca en acrílico cristalino, metal brillante, MDF o destapador.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por Llaveros Personalizados. ¿Qué opciones y precios tienen?',
         btnText: 'Cotizar Llaveros',
         perks: ['🗝️ Herraje reforzado', '✨ Precio por cantidad']
@@ -371,6 +377,7 @@ const CATEGORY_HERO_CONFIG = {
     'llaveros-acrilicos-personalizados': {
         icon: '✨',
         badge: '✨ Acrílico Cristalino HD',
+        lead: 'Elige el modelo de llavero acrílico y el estilo para personalizarlo',
         description: 'Llaveros en acrílico resistente (redondo, rectangular o corazón) personalizados con tu foto o marca.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar Llaveros Acrílicos Personalizados con mi diseño/foto. ¿Qué precios manejan?',
         btnText: 'Cotizar Acrílicos',
@@ -380,10 +387,21 @@ const CATEGORY_HERO_CONFIG = {
     'llaveros-metalizados-personalizados': {
         icon: '🗝️',
         badge: '🗝️ Metal Sublimado de Alto Brillo',
+        lead: 'Elige el modelo de llavero metalizado y el estilo para personalizarlo',
         description: 'Llaveros metálicos circulares, rectangulares y destapadores personalizados para regalo o marca.',
         waMessage: 'Hola BreakLab! 👋 Quiero cotizar Llaveros Metalizados Personalizados (circular, rectangular o destapador). ¿Me brindan información?',
         btnText: 'Cotizar Metalizados',
         perks: ['🗝️ Cuerpo metálico', '🎁 Ideales para regalo']
+    },
+    // Llaveros de MDF
+    'llaveros-mdf': {
+        icon: '🪵',
+        badge: '🪵 Madera MDF · Sublimación HD',
+        lead: 'Elige el modelo de llavero en MDF y el estilo para personalizarlo',
+        description: 'Llaveros en madera MDF de alta resistencia en forma de corazón, cuadrado, redondo o rectangular con tus fotos o personajes.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar Llaveros de MDF Personalizados con mi foto o diseño. ¿Me brindan información?',
+        btnText: 'Cotizar Llaveros MDF',
+        perks: ['🪵 Acabado brillante', '✨ Detal y por mayor']
     },
     // Figuras 3D
     'figuras-3d': {
@@ -411,10 +429,71 @@ const CATEGORY_HERO_CONFIG = {
     'variedades': {
         icon: '🎁',
         badge: '🎁 Detalles y Regalos Personalizados',
-        description: 'Portarretratos, lámparas LED, cojines mágicos, mouse pads, placas para mascotas y relojes personalizados.',
+        lead: 'Elige el producto y el estilo para personalizarlo',
+        description: 'Portarretratos, lámparas LED, cojines mágicos, pad mouses, placas para mascotas y relojes personalizados.',
         waMessage: 'Hola BreakLab! 👋 Quiero preguntar y cotizar por productos de la sección Variedades (portarretratos, lámparas LED, cojín mágico, mousepads, etc.). ¿Me podrían dar información?',
         btnText: 'Cotizar por WhatsApp',
         perks: ['🎨 100% personalizado', '🚚 Envíos en Bogotá']
+    },
+    // Pad Mouses
+    'pad-mouses': {
+        icon: '🖱️',
+        badge: '🖱️ Pad Mouses · Sublimación HD',
+        lead: 'Elige el modelo de pad mouse y el estilo para personalizarlo',
+        description: 'Pad mouses gamer, ergonómicos y clásicos sublimados con tus juegos, anime, fotos o marca.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar un Pad Mouse Personalizado con mi diseño. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Pad Mouse',
+        perks: ['🎨 Diseño a medida', '⚡ Atención inmediata']
+    },
+    // Portarretratos
+    'portarretratos': {
+        icon: '🖼️',
+        badge: '🖼️ Portarretratos Personalizados',
+        lead: 'Elige el modelo de portarretratos y el estilo para personalizarlo',
+        description: 'Portarretratos iluminados LED y soportes en madera y acrílico personalizados con tus mejores recuerdos.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar un Portarretratos Personalizado con mi foto. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Portarretratos',
+        perks: ['🎨 Diseño a medida', '🚚 Envíos en Bogotá']
+    },
+    // Lámparas LED
+    'lamparas': {
+        icon: '💡',
+        badge: '💡 Lámparas LED Personalizadas',
+        lead: 'Elige el modelo de lámpara y el estilo para personalizarlo',
+        description: 'Lámparas espejo infinito LED y cúpulas con rosa eterna personalizadas para regalar y sorprender.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar una Lámpara LED Personalizada. ¿Qué opciones tienen disponibles?',
+        btnText: 'Cotizar Lámpara',
+        perks: ['✨ Luz LED decorativa', '🎨 100% personalizado']
+    },
+    // Relojes
+    'relojes': {
+        icon: '⏰',
+        badge: '⏰ Relojes Personalizados',
+        lead: 'Elige el modelo de reloj y el estilo para personalizarlo',
+        description: 'Relojes despertador cubo LED con láminas sublimables y relojes de pared en vidrio personalizados con tus fotos.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar un Reloj Personalizado con mis fotos o diseño. ¿Me podrían informar?',
+        btnText: 'Cotizar Reloj',
+        perks: ['🎨 Diseño a medida', '⚡ Atención inmediata']
+    },
+    // Cojines
+    'cojines': {
+        icon: '✨',
+        badge: '✨ Cojines Mágicos · Sublimación HD',
+        lead: 'Elige el modelo de cojín y el estilo para personalizarlo',
+        description: 'Cojines de lentejuelas reversibles personalizados que revelan tu foto o mensaje especial al frotarlos.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar un Cojín de Lentejuelas Personalizado con mi foto. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Cojín',
+        perks: ['✨ Efecto mágico', '🎨 Diseño a medida']
+    },
+    // Mascotas
+    'mascotas': {
+        icon: '🐾',
+        badge: '🐾 Placas para Mascotas',
+        lead: 'Elige el modelo de placa y el estilo para personalizarlo',
+        description: 'Placas de identificación en acero personalizadas con el nombre, foto y datos de contacto de tu peludito.',
+        waMessage: 'Hola BreakLab! 👋 Quiero cotizar una Placa Personalizada para mi mascota. ¿Me podrían asesorar?',
+        btnText: 'Cotizar Placa',
+        perks: ['🐾 Acero resistente', '🎨 100% personalizada']
     },
     // Boxs y Kits Personalizados
     'boxs': {
@@ -429,6 +508,7 @@ const CATEGORY_HERO_CONFIG = {
     'personalizamos': {
         icon: '✨',
         badge: '✨ 100% a tu Medida',
+        lead: 'Elige el producto y el estilo para personalizarlo',
         description: 'Mugs, rompecabezas, llaveros, figuras 3D y regalos personalizados con muestra digital antes de fabricar.',
         waMessage: 'Hola BreakLab! 👋 Tengo una idea de regalo personalizado que quiero cotizar con ustedes. ¿Me podrían asesorar?',
         btnText: 'Cotizar tu Idea',
@@ -460,10 +540,10 @@ const getCategoryHeroBanner = (catId) => {
         return CATEGORY_HERO_CONFIG['llaveros-metalizados-personalizados'];
     }
     if (catId === 'llaveros-mdf' || catId === 'llaveros-mdf-personalizados') {
-        return CATEGORY_HERO_CONFIG['llaveros'];
+        return CATEGORY_HERO_CONFIG['llaveros-mdf'];
     }
-    if (['pad-mouses', 'portarretratos', 'lamparas', 'relojes', 'cojines', 'mascotas', 'placas-mascotas'].includes(catId)) {
-        return CATEGORY_HERO_CONFIG['variedades'];
+    if (catId === 'placas-mascotas') {
+        return CATEGORY_HERO_CONFIG['mascotas'];
     }
     if (catId === 'llaveros-sublimacion') {
         return CATEGORY_HERO_CONFIG['llaveros'];
@@ -669,6 +749,13 @@ export function CategoriaProductos() {
                                     <span className={styles.heroBannerNotice3D}>⏳ {heroBanner.notice3D}</span>
                                 )}
                             </div>
+                            {heroBanner.lead && (
+                                <p className={styles.heroBannerLead}>
+                                    <span className={styles.heroBannerLeadIcon} aria-hidden="true">✨</span>
+                                    <span>{heroBanner.lead}</span>
+                                    <span className={styles.heroBannerLeadArrow} aria-hidden="true">👇</span>
+                                </p>
+                            )}
                             <p className={styles.heroBannerDesc}>
                                 {heroBanner.description}
                             </p>
