@@ -1,47 +1,47 @@
 import React, { useEffect, useRef } from 'react';
 
+const COLORS = ['#6f1a30', '#4e1020', '#5a3c28', '#8c5a3c', '#d8c2b2'];
+const MAX_PARTICLES = 28;
+const MOVE_SPAWN_INTERVAL_MS = 50;
+
 export function MagicParticles() {
     const canvasRef = useRef(null);
-    const mouseRef = useRef({ x: -1000, y: -1000, isMoving: false });
     const particlesRef = useRef([]);
 
     useEffect(() => {
+        if (typeof window === 'undefined') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
         const canvas = canvasRef.current;
         if (!canvas) return;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { alpha: true });
         if (!ctx) return;
 
-        let animationFrameId;
+        let rafId = null;
+        let lastSpawnTime = 0;
 
         const resizeCanvas = () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         };
 
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas, { passive: true });
         resizeCanvas();
 
         class Particle {
             constructor(x, y, isClick = false) {
                 this.x = x;
                 this.y = y;
-                this.size = Math.random() * 4 + 1;
-                this.baseSize = this.size;
-                
-                // Random velocity
+                this.size = Math.random() * 3.2 + 1.1;
                 const angle = Math.random() * Math.PI * 2;
-                const speed = isClick ? Math.random() * 4 + 1 : Math.random() * 1.5 + 0.3;
+                const speed = isClick ? Math.random() * 3.5 + 0.9 : Math.random() * 1.2 + 0.25;
                 this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed - (isClick ? 0.5 : 0.2); // slight upwards drift
-                
-                this.alpha = 1;
-                this.fadeSpeed = isClick ? Math.random() * 0.015 + 0.01 : Math.random() * 0.02 + 0.01;
-                
-                // Sparkle color palette: Deep Vinotinto, Espresso, Warm Bronze & Cream
-                const colors = ['#6f1a30', '#4e1020', '#5a3c28', '#8c5a3c', '#d8c2b2'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                
-                // Particle type: 0 = circle, 1 = star/sparkle, 2 = heart
+                this.vy = Math.sin(angle) * speed - (isClick ? 0.45 : 0.15);
+                this.alpha = 0.95;
+                this.fadeSpeed = isClick ? Math.random() * 0.022 + 0.018 : Math.random() * 0.03 + 0.02;
+                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
                 this.type = Math.floor(Math.random() * 3);
             }
 
@@ -49,115 +49,105 @@ export function MagicParticles() {
                 this.x += this.vx;
                 this.y += this.vy;
                 this.alpha -= this.fadeSpeed;
-                
-                // shrink slightly
-                if (this.size > 0.2) {
-                    this.size -= 0.05;
-                }
+                if (this.size > 0.2) this.size -= 0.05;
             }
 
             draw(c) {
-                c.save();
                 c.globalAlpha = Math.max(0, this.alpha);
                 c.fillStyle = this.color;
-                c.shadowBlur = 6;
-                c.shadowColor = this.color;
 
                 if (this.type === 0) {
-                    // Circle
                     c.beginPath();
                     c.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     c.fill();
                 } else if (this.type === 1) {
-                    // Sparkle Star shape
                     const cx = this.x;
                     const cy = this.y;
                     const spikes = 4;
-                    const outerRadius = this.size * 2;
-                    const innerRadius = this.size * 0.6;
-                    
+                    const outerRadius = this.size * 1.9;
+                    const innerRadius = this.size * 0.55;
                     let rot = (Math.PI / 2) * 3;
-                    let x = cx;
-                    let y = cy;
                     const step = Math.PI / spikes;
 
                     c.beginPath();
                     c.moveTo(cx, cy - outerRadius);
                     for (let i = 0; i < spikes; i++) {
-                        x = cx + Math.cos(rot) * outerRadius;
-                        y = cy + Math.sin(rot) * outerRadius;
-                        c.lineTo(x, y);
+                        c.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
                         rot += step;
-
-                        x = cx + Math.cos(rot) * innerRadius;
-                        y = cy + Math.sin(rot) * innerRadius;
-                        c.lineTo(x, y);
+                        c.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
                         rot += step;
                     }
-                    c.lineTo(cx, cy - outerRadius);
                     c.closePath();
                     c.fill();
                 } else {
-                    // Heart shape
-                    const size = this.size * 2.2;
+                    const s = this.size * 2;
                     c.beginPath();
-                    c.moveTo(this.x, this.y + size / 4);
-                    c.bezierCurveTo(this.x + size / 2, this.y - size / 2, this.x + size, this.y + size / 3, this.x, this.y + size);
-                    c.bezierCurveTo(this.x - size, this.y + size / 3, this.x - size / 2, this.y - size / 2, this.x, this.y + size / 4);
+                    c.moveTo(this.x, this.y + s / 4);
+                    c.bezierCurveTo(this.x + s / 2, this.y - s / 2, this.x + s, this.y + s / 3, this.x, this.y + s);
+                    c.bezierCurveTo(this.x - s, this.y + s / 3, this.x - s / 2, this.y - s / 2, this.x, this.y + s / 4);
                     c.closePath();
                     c.fill();
                 }
-                c.restore();
             }
         }
 
-        const handleMouseMove = (e) => {
-            mouseRef.current.x = e.clientX;
-            mouseRef.current.y = e.clientY;
-            mouseRef.current.isMoving = true;
-            
-            // Spawn 1-2 particles on movement
-            if (Math.random() < 0.6) {
-                particlesRef.current.push(new Particle(e.clientX, e.clientY));
+        const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const active = [];
+            for (let i = 0; i < particlesRef.current.length; i++) {
+                const p = particlesRef.current[i];
+                p.update();
+                if (p.alpha > 0.02 && p.size > 0.25) {
+                    p.draw(ctx);
+                    active.push(p);
+                }
+            }
+            ctx.globalAlpha = 1;
+            particlesRef.current = active;
+
+            if (active.length > 0) {
+                rafId = requestAnimationFrame(animate);
+            } else {
+                // Auto-pausa: 0% CPU cuando no hay partículas activas
+                rafId = null;
             }
         };
 
-        const handleMouseLeave = () => {
-            mouseRef.current.isMoving = false;
+        const ensureLoop = () => {
+            if (rafId === null) {
+                rafId = requestAnimationFrame(animate);
+            }
+        };
+
+        const handlePointerMove = (e) => {
+            const now = performance.now();
+            if (now - lastSpawnTime < MOVE_SPAWN_INTERVAL_MS) return;
+            lastSpawnTime = now;
+            if (particlesRef.current.length >= MAX_PARTICLES) return;
+            particlesRef.current.push(new Particle(e.clientX, e.clientY, false));
+            ensureLoop();
         };
 
         const handleClick = (e) => {
-            // Spawn a burst of 15 sparkles on click
-            for (let i = 0; i < 15; i++) {
+            const toAdd = Math.min(8, MAX_PARTICLES - particlesRef.current.length + 8);
+            for (let i = 0; i < toAdd; i++) {
                 particlesRef.current.push(new Particle(e.clientX, e.clientY, true));
             }
+            if (particlesRef.current.length > MAX_PARTICLES + 8) {
+                particlesRef.current.splice(0, particlesRef.current.length - (MAX_PARTICLES + 8));
+            }
+            ensureLoop();
         };
 
-        window.addEventListener('mousemove', handleMouseMove);
-        window.addEventListener('mouseleave', handleMouseLeave);
-        window.addEventListener('click', handleClick);
-
-        const animate = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            // Filter and draw active particles
-            particlesRef.current = particlesRef.current.filter(p => p.alpha > 0 && p.size > 0.2);
-            particlesRef.current.forEach(p => {
-                p.update();
-                p.draw(ctx);
-            });
-
-            animationFrameId = requestAnimationFrame(animate);
-        };
-
-        animate();
+        window.addEventListener('pointermove', handlePointerMove, { passive: true });
+        window.addEventListener('click', handleClick, { passive: true });
 
         return () => {
             window.removeEventListener('resize', resizeCanvas);
-            window.removeEventListener('mousemove', handleMouseMove);
-            window.removeEventListener('mouseleave', handleMouseLeave);
+            window.removeEventListener('pointermove', handlePointerMove);
             window.removeEventListener('click', handleClick);
-            cancelAnimationFrame(animationFrameId);
+            if (rafId !== null) cancelAnimationFrame(rafId);
         };
     }, []);
 

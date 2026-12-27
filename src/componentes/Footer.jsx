@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import styles from './Footer.module.css'
-import logoImg from '../assets/break_lab.jpeg'
+import logoImg from '../assets/break_lab.png'
 import whatsappIcon from '../assets/whatsapp.png'
 import facebookIcon from '../assets/facebook.png'
 import instagramIcon from '../assets/instagram.png'

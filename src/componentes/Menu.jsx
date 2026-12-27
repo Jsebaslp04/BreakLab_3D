@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Menu.module.css";
-import break_lab_logo from "../assets/break_lab.jpeg";
+import break_lab_logo from "../assets/break_lab.png";
 import search from "../assets/search.png";
 import facebook from "../assets/facebook.png";
 import instagram from "../assets/instagram.png";

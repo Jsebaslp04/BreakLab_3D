@@ -31,12 +31,13 @@
 }
 
 .logo_img {
-    width: 84px;
-    height: 84px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 2px solid var(--border-primary);
-    box-shadow: 0 6px 18px rgba(58, 37, 24, 0.16);
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
     flex-shrink: 0;
 }
 

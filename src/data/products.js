@@ -1,7 +1,7 @@
 // Swiper imports
 import imgFigura3d from '../assets/Swiper/impresion-3d-personajes-videojuegos.jpeg';
 import imgVasoMascotas from '../assets/Swiper/vaso-frost-personalizado-mascotas.jpeg';
-import breakLabLogo from '../assets/break_lab_logo.jpeg';
+import breakLabLogo from '../assets/break_lab.png';
 
 // Sublimación & Accesorios imports (antes en Crea_tu_box_articulos, ahora en Products/)
 import imgBoxMugPurpurinaDorada from '../assets/Products/Mugs/mug-escarchado/taza-ceramica-acabado-purpurina-dorada-glitter-escarchado.jpeg';
@@ -3639,4 +3639,72 @@ export const getRandomCatalogSuggestions = (excludeIds = [], count = 3) => {
     }
 
     return shuffled.slice(0, count);
+};
+
+export const getRelatedAndRandomProducts = (currentProductId, currentCategoryId = null, count = 4, extraExcludeIds = []) => {
+    const excluded = new Set([currentProductId, ...(Array.isArray(extraExcludeIds) ? extraExcludeIds : [])].filter(Boolean));
+    const seen = new Set();
+    const sameCategoryPool = [];
+    const otherPool = [];
+
+    const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
+    for (const [catKey, items] of Object.entries(PRODUCTS_DB)) {
+        if (!Array.isArray(items)) continue;
+        for (const p of items) {
+            if (!p || !p.id || seen.has(p.id)) continue;
+            seen.add(p.id);
+            if (p.id === currentProductId) continue;
+
+            const thumb = (typeof p.image === 'string' && !p.image.endsWith('.mp4'))
+                ? p.image
+                : (Array.isArray(p.images) ? p.images.find(img => typeof img === 'string' && !img.endsWith('.mp4')) : null);
+            if (!thumb) continue;
+
+            const entry = {
+                id: p.id,
+                name: p.name,
+                subtitle: p.subtitle || '',
+                price: p.price ?? null,
+                isNew: Boolean(p.isNew),
+                image: thumb,
+                category: catKey
+            };
+
+            if (currentCategoryId && catKey === currentCategoryId) {
+                sameCategoryPool.push(entry);
+            } else {
+                otherPool.push(entry);
+            }
+        }
+    }
+
+    const pickFrom = (sameList, otherList) => {
+        const shuffledSame = shuffle(sameList);
+        const shuffledOther = shuffle(otherList);
+        const sameTarget = Math.min(2, shuffledSame.length, count);
+        const picked = shuffledSame.slice(0, sameTarget);
+        const remaining = count - picked.length;
+        picked.push(...shuffledOther.slice(0, remaining));
+        if (picked.length < count) {
+            picked.push(...shuffledSame.slice(sameTarget, sameTarget + (count - picked.length)));
+        }
+        return shuffle(picked).slice(0, count);
+    };
+
+    const filteredSame = sameCategoryPool.filter(item => !excluded.has(item.id));
+    const filteredOther = otherPool.filter(item => !excluded.has(item.id));
+
+    if (filteredSame.length + filteredOther.length >= count) {
+        return pickFrom(filteredSame, filteredOther);
+    }
+
+    return pickFrom(sameCategoryPool, otherPool);
 };

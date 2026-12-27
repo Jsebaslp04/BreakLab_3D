@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Navigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate, Link } from 'react-router-dom';
 import { useCart } from './context/CartContext';
-import { getProductById, PRODUCTS_DB, getIncludedItems, getProductOptions, isPackProduct, PACK_UNIT_PRICE, formatPrice, getRandomCatalogSuggestions } from '../data/products';
+import { getProductById, PRODUCTS_DB, getIncludedItems, getProductOptions, isPackProduct, PACK_UNIT_PRICE, formatPrice, getRandomCatalogSuggestions, getRelatedAndRandomProducts } from '../data/products';
 import styles from './ProductoDetalle.module.css';
 import { useSEO } from '../hooks/useSEO';
 
@@ -19,6 +19,7 @@ function ProductoDetalleContent({ id, product }) {
     const [showModal, setShowModal] = useState(false);
     const [selectedSug, setSelectedSug] = useState({});
     const [suggestedItems, setSuggestedItems] = useState([]);
+    const [bottomSuggestions, setBottomSuggestions] = useState([]);
     const [activeImageIdx, setActiveImageIdx] = useState(0);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [lightboxImageIdx, setLightboxImageIdx] = useState(0);
@@ -100,7 +101,16 @@ function ProductoDetalleContent({ id, product }) {
             initial[opt.name] = opt.default;
         });
         setSelectedOptions(initial);
-    }, [id]);
+
+        let catForSuggestions = null;
+        for (const cat in PRODUCTS_DB) {
+            if (PRODUCTS_DB[cat].some(p => p.id === product.id)) {
+                catForSuggestions = cat;
+                break;
+            }
+        }
+        setBottomSuggestions(getRelatedAndRandomProducts(product.id, catForSuggestions, 4));
+    }, [id, product.id]);
 
     const getReturnCategoryPath = () => {
         let catId = 'mugs-personalizados';
@@ -309,6 +319,11 @@ function ProductoDetalleContent({ id, product }) {
     const categoryName = formatCategoryName(categoryId);
     const included = getIncludedItems(product);
 
+    const refreshBottomSuggestions = () => {
+        const currentIds = bottomSuggestions.map(item => item.id);
+        setBottomSuggestions(getRelatedAndRandomProducts(product.id, categoryId, 4, currentIds));
+    };
+
     return (
         <div className={`${styles.pageWrapper} ${getTheme(id)}`}>
             <div className={styles.detailContainer}>
@@ -370,7 +385,12 @@ function ProductoDetalleContent({ id, product }) {
                                 const activeColor = colorOpt ? selectedOptions.color : null;
                                 const activeSwatch = activeColor ? colorOpt?.colorSwatches?.[activeColor] : null;
                                 if (!activeColor) return null;
-                                return (
+                                const refreshBottomSuggestions = () => {
+        const currentIds = bottomSuggestions.map(item => item.id);
+        setBottomSuggestions(getRelatedAndRandomProducts(product.id, categoryId, 4, currentIds));
+    };
+
+    return (
                                     <span className={styles.selectedColorOverlayBadge}>
                                         {activeSwatch && (
                                             <span
@@ -520,7 +540,12 @@ function ProductoDetalleContent({ id, product }) {
                                             choiceLabel = `${choice} ($${formatPrice(product.priceMap[choice])})`;
                                         }
                                         const swatchHex = opt.colorSwatches?.[choice];
-                                        return (
+                                        const refreshBottomSuggestions = () => {
+        const currentIds = bottomSuggestions.map(item => item.id);
+        setBottomSuggestions(getRelatedAndRandomProducts(product.id, categoryId, 4, currentIds));
+    };
+
+    return (
                                             <button
                                                 key={choice}
                                                 className={`${styles.optionPill} ${isSelected ? styles.activePill : ''}`}
@@ -700,6 +725,57 @@ function ProductoDetalleContent({ id, product }) {
                     </div>
                 )}
             </div>
+
+            {bottomSuggestions.length > 0 && (
+                <section className={styles.relatedSection} aria-label="Otros productos sugeridos">
+                    <div className={styles.relatedHeader}>
+                        <div className={styles.relatedHeaderText}>
+                            <span className={styles.relatedEyebrow}>✨ EXPLORA MÁS EN BREAKLAB</span>
+                            <h2 className={styles.relatedTitle}>También te puede gustar</h2>
+                        </div>
+                        <button
+                            type="button"
+                            className={styles.relatedRefreshBtn}
+                            onClick={refreshBottomSuggestions}
+                        >
+                            🔄 Ver otras sugerencias
+                        </button>
+                    </div>
+
+                    <div className={styles.relatedGrid}>
+                        {bottomSuggestions.map(item => (
+                            <Link
+                                key={item.id}
+                                to={`/producto/${item.id}`}
+                                className={styles.relatedCard}
+                            >
+                                <div className={styles.relatedImageWrap}>
+                                    <img
+                                        src={item.image}
+                                        alt={item.name}
+                                        className={styles.relatedImage}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    {item.isNew && <span className={styles.relatedNewBadge}>NUEVO</span>}
+                                </div>
+                                <div className={styles.relatedCardBody}>
+                                    <h3 className={styles.relatedCardName}>{item.name}</h3>
+                                    {item.subtitle && (
+                                        <p className={styles.relatedCardSubtitle}>{item.subtitle}</p>
+                                    )}
+                                    <div className={styles.relatedCardFooter}>
+                                        <span className={styles.relatedCardPrice}>
+                                            {item.price != null ? `$${formatPrice(item.price)}` : 'A cotizar 💬'}
+                                        </span>
+                                        <span className={styles.relatedCardCta}>Ver detalles →</span>
+                                    </div>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {isLightboxOpen && (
                 <div className={styles.lightboxOverlay} onClick={() => setIsLightboxOpen(false)}>

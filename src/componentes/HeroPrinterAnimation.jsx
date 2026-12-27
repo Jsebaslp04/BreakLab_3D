@@ -1341,15 +1341,49 @@ export function HeroPrinterAnimation() {
                 drawExtruderGantry(ctx, nozzleX, nozzleY, s, elapsed, retractProgress, charObj.filaments);
             }
 
-            if (!prefersReduced) {
+            if (!prefersReduced && isVisible && !document.hidden) {
+                animId = requestAnimationFrame(render);
+            } else {
+                animId = null;
+            }
+        };
+
+        let isVisible = true;
+
+        const resumeLoop = () => {
+            if (!prefersReduced && isVisible && !document.hidden && !animId) {
                 animId = requestAnimationFrame(render);
             }
         };
+
+        const io = typeof IntersectionObserver !== 'undefined'
+            ? new IntersectionObserver((entries) => {
+                isVisible = entries[0]?.isIntersecting ?? true;
+                if (isVisible) resumeLoop();
+                else if (animId) {
+                    cancelAnimationFrame(animId);
+                    animId = null;
+                }
+            }, { threshold: 0.05 })
+            : null;
+        if (io) io.observe(wrap);
+
+        const onVisibilityChange = () => {
+            if (document.hidden && animId) {
+                cancelAnimationFrame(animId);
+                animId = null;
+            } else if (!document.hidden) {
+                resumeLoop();
+            }
+        };
+        document.addEventListener('visibilitychange', onVisibilityChange);
 
         animId = requestAnimationFrame(render);
 
         return () => {
             ro.disconnect();
+            if (io) io.disconnect();
+            document.removeEventListener('visibilitychange', onVisibilityChange);
             if (animId) cancelAnimationFrame(animId);
         };
     }, []);
