@@ -134,7 +134,7 @@ import videoPuzzleYugioh from '../assets/Products/Rompecabezas/Rompecabezas_magn
 import videoPuzzleOnePieceDuelo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/video-rompecabezas-magnetico-one-piece-luffy-zoro-bogota.mp4';
 
 // Variedades imports
-import imgMousePadWow from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.jpeg';
+import imgMousePadWow from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-dragon-ball-personalizado.jpeg';
 import imgMousePadGelCrash from '../assets/Products/Variedades/Pad_mouses/pad-mouse-ergonomico/mouse-pad-gel-crash-bandicoot-diseno-gaming.jpeg';
 import imgPlacaPerroPanelita from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
 import imgRelojDespertadorCubo from '../assets/Products/Variedades/relojes/reloj-despertador-cubo-personajes-cartoon-network-breaklab.jpeg';
@@ -2632,7 +2632,7 @@ Fabricados en cerámica premium de 11 oz con interior y asa de color según el c
     'combo-friends': [
         {
             id: 'combo-friends-completo',
-            name: 'Pack Mugs Friends',
+            name: 'Pack Mugs Friends x6',
             subtitle: 'Set completo de 6 tazas coleccionables ☕✨',
             description: 'Llévate el set completo de 6 tazas temáticas de la serie Friends (Chandler, Joey, Monica, Rachel, Ross y Phoebe) fabricadas en cerámica de alta calidad.',
             price: 79900,
@@ -2699,7 +2699,7 @@ Fabricados en cerámica premium de 11 oz con interior y asa de color según el c
     'combo-los-simpson': [
         {
             id: 'combo-los-simpson-completo',
-            name: 'Pack Los Simpson',
+            name: 'Pack Los Simpson x6',
             subtitle: 'Set completo de tazas coleccionables ☕🍩',
             description: 'Llévate la colección completa de tazas de Los Simpson (Homero, Marge, Lisa, Bart, Maggie y Ayudante de Santa) fabricadas en cerámica de alta calidad.',
             price: 79900,
@@ -2718,7 +2718,7 @@ Fabricados en cerámica premium de 11 oz con interior y asa de color según el c
     'combo-mugs-one-piece': [
         {
             id: 'combo-mugs-one-piece-completo',
-            name: 'Pack Mugs One Piece',
+            name: 'Pack Mugs One Piece x6',
             subtitle: 'Set completo de 6 tazas coleccionables ☕🏴‍☠️',
             description: 'Llévate la colección completa de 6 tazas temáticas de One Piece (Luffy, Nami, Zoro, Robin, Brook y Luffy Chibi) fabricadas en cerámica de alta calidad.',
             price: 79900,

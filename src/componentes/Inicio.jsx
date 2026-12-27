@@ -8,7 +8,7 @@ import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-person
 import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.jpeg'
 import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.jpeg'
 import img3 from '../assets/Swiper/vaso-frost-personalizado-mascotas.jpeg'
-import img3d from '../assets/figura-coleccionable-impresa-en-3d-anime-videojuegos.jpeg'
+import img3d from '../assets/productos_impresiones 3d.jpeg'
 import imgRegalos from '../assets/regalos-personalizados-hechos-a-mano-detalles-unicos.jpeg'
 
 // Step icon imports
