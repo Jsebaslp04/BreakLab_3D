@@ -5,9 +5,9 @@ import { useSEO } from '../hooks/useSEO'
 import { getProductById, PRODUCTS_DB, breakLabLogo, formatPrice } from '../data/products'
 import { HeroPrinterAnimation } from './HeroPrinterAnimation'
 import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-personalizada-breaklab.jpeg'
-import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.png'
-import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.png'
-import img3 from '../assets/Swiper/vaso-frost-personalizado-mascotas.png'
+import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.jpeg'
+import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.jpeg'
+import img3 from '../assets/Swiper/vaso-frost-personalizado-mascotas.jpeg'
 import img3d from '../assets/figura-coleccionable-impresa-en-3d-anime-videojuegos.jpeg'
 import imgRegalos from '../assets/regalos-personalizados-hechos-a-mano-detalles-unicos.jpeg'
 
@@ -578,17 +578,17 @@ export function Inicio() {
 
                         <div className={styles.specialties_grid}>
                             <div className={styles.specialty_card}>
-                                <img src={img3d} className={styles.specialty_img} alt="Coleccionables impresos en 3D" />
+                                <img src={img3d} className={styles.specialty_img} alt="Coleccionables impresos en 3D" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Coleccionables impresos en 3D</p>
                                 <p>Damos vida a tus personajes favoritos de videojuegos y anime.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={img3} className={styles.specialty_img} alt="Mugs y vasos personalizados" />
+                                <img src={img3} className={styles.specialty_img} alt="Mugs y vasos personalizados" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Mugs y vasos personalizados</p>
                                 <p>Diseños a tu medida con sublimación de alta definición, acabados mágicos, neón y detalles que hacen único cada producto.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos hechos a mano con alma" />
+                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos hechos a mano con alma" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Regalos hechos a mano con alma</p>
                                 <p>Desde piezas en 3D hasta detalles personalizados que cuentan tu historia.</p>
                             </div>
@@ -728,7 +728,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 1</div>
                             <div className={styles.step_icon}>
-                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Ocasión perfecta" />
+                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Ocasión perfecta" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Elige tu experiencia</p>
                             <p>Selecciona la ocasión perfecta o diseña desde cero una box o detalle, que  capture exactamente lo que quieres regalar.</p>
@@ -736,7 +736,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 2</div>
                             <div className={styles.step_icon}>
-                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Diseña desde cero" />
+                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Diseña desde cero" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Hazlo único</p>
                             <p>Añade detalles con alma: fotos, recuerdos, ideas llaveros o piezas impresas en 3D. ¡Tú diriges la personalización!</p>
@@ -744,7 +744,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 3</div>
                             <div className={styles.step_icon}>
-                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Confirmación y preparación" />
+                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Confirmación y preparación" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Confirma tu pedido</p>
                             <p>Revisa tu selección, completa tus datos de envío en nuestro checkout seguro y despreocúpate.</p>
@@ -752,7 +752,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 4</div>
                             <div className={styles.step_icon}>
-                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Envíos a domicilio" />
+                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Envíos a domicilio" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>¡Recibe y enamora!</p>
                             <p>Coordinamos la entrega en Bogotá y te mantenemos al tanto por WhatsApp hasta que tu sorpresa llegue a su destino.</p>

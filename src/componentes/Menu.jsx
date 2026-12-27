@@ -12,11 +12,11 @@ import carrito from "../assets/shopping_cart.png";
 import home from "../assets/home.png";
 import personalizacion from "../assets/personalizacion.png";
 import contacto from "../assets/contacto.png";
-import imgComboAvengers from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.png";
-import imgComboBatman from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.png";
+import imgComboAvengers from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.jpeg";
+import imgComboBatman from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.jpeg";
 import imgComboBobEsponja from "../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.jpeg";
-import imgComboCaballeros from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.png";
-import imgComboFriends from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.png";
+import imgComboCaballeros from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.jpeg";
+import imgComboFriends from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.jpeg";
 import imgComboLooneyTunes from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-looney-tunes-piolin-taz-coleccion-breaklab.jpeg";
 import imgComboLosSimpson from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.jpeg";
 import imgComboOnePiece from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.jpeg";
@@ -305,7 +305,7 @@ export const Menu = () => {
                                 <div className={styles.megaGridCombos}>
                                     <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgDragonSet} alt="Kit Pareja Dragón" className={styles.megaThumb} />
+                                            <img src={imgDragonSet} alt="Kit Pareja Dragón" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Kit Dragón <span className={styles.badgeNew}>Nuevo</span></span>
@@ -314,7 +314,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/box-tematica-one-piece" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgBoxTematica} alt="Boxs Temáticas" className={styles.megaThumb} />
+                                            <img src={imgBoxTematica} alt="Boxs Temáticas" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Boxs Temáticas</span>
@@ -323,7 +323,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-avengers-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboAvengers} alt="Pack Avengers" className={styles.megaThumb} />
+                                            <img src={imgComboAvengers} alt="Pack Avengers" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Avengers</span>
@@ -332,7 +332,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboBatman} alt="Pack Batman" className={styles.megaThumb} />
+                                            <img src={imgComboBatman} alt="Pack Batman" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Batman</span>
@@ -341,7 +341,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboBobEsponja} alt="Pack Bob Esponja" className={styles.megaThumb} />
+                                            <img src={imgComboBobEsponja} alt="Pack Bob Esponja" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Bob Esponja</span>
@@ -350,7 +350,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboCaballeros} alt="Pack Caballeros" className={styles.megaThumb} />
+                                            <img src={imgComboCaballeros} alt="Pack Caballeros" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Caballeros</span>
@@ -359,7 +359,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-friends-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboFriends} alt="Pack Friends" className={styles.megaThumb} />
+                                            <img src={imgComboFriends} alt="Pack Friends" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Friends</span>
@@ -368,7 +368,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-looney-tunes-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboLooneyTunes} alt="Pack Looney Tunes" className={styles.megaThumb} />
+                                            <img src={imgComboLooneyTunes} alt="Pack Looney Tunes" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Mugs Looney Tunes</span>
@@ -377,7 +377,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-los-simpson-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboLosSimpson} alt="Pack Los Simpson" className={styles.megaThumb} />
+                                            <img src={imgComboLosSimpson} alt="Pack Los Simpson" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Los Simpson</span>
@@ -386,7 +386,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-mugs-one-piece-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboOnePiece} alt="Pack One Piece" className={styles.megaThumb} />
+                                            <img src={imgComboOnePiece} alt="Pack One Piece" className={styles.megaThumb} loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack One Piece</span>
@@ -492,34 +492,34 @@ export const Menu = () => {
                             <div className={`${styles.drawerSubLinks} ${drawerSections.combos ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Combos" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todos los Packs →</Link>
                                 <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgDragonSet} alt="" className={styles.drawerThumb} /> Kit Pareja Dragón
+                                    <img src={imgDragonSet} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Kit Pareja Dragón
                                 </Link>
                                 <Link to="/producto/box-tematica-one-piece" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgBoxTematica} alt="" className={styles.drawerThumb} /> Boxs Temáticas
+                                    <img src={imgBoxTematica} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Boxs Temáticas
                                 </Link>
                                 <Link to="/producto/combo-avengers-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboAvengers} alt="" className={styles.drawerThumb} /> Pack Avengers
+                                    <img src={imgComboAvengers} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Avengers
                                 </Link>
                                 <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBatman} alt="" className={styles.drawerThumb} /> Pack Batman
+                                    <img src={imgComboBatman} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Batman
                                 </Link>
                                 <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBobEsponja} alt="" className={styles.drawerThumb} /> Pack Bob Esponja
+                                    <img src={imgComboBobEsponja} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Bob Esponja
                                 </Link>
                                 <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboCaballeros} alt="" className={styles.drawerThumb} /> Pack Caballeros
+                                    <img src={imgComboCaballeros} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Caballeros
                                 </Link>
                                 <Link to="/producto/combo-friends-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboFriends} alt="" className={styles.drawerThumb} /> Pack Friends
+                                    <img src={imgComboFriends} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Friends
                                 </Link>
                                 <Link to="/producto/combo-looney-tunes-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLooneyTunes} alt="" className={styles.drawerThumb} /> Mugs Looney Tunes
+                                    <img src={imgComboLooneyTunes} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Mugs Looney Tunes
                                 </Link>
                                 <Link to="/producto/combo-los-simpson-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLosSimpson} alt="" className={styles.drawerThumb} /> Pack Los Simpson
+                                    <img src={imgComboLosSimpson} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Los Simpson
                                 </Link>
                                 <Link to="/producto/combo-mugs-one-piece-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboOnePiece} alt="" className={styles.drawerThumb} /> Pack One Piece
+                                    <img src={imgComboOnePiece} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack One Piece
                                 </Link>
                             </div>
                         </div>

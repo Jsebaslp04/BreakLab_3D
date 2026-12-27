@@ -35,27 +35,33 @@ export function ProductCard({ product }) {
         <Link to={`/producto/${product.id}`} className={`${styles.productCard} ${product.isPersonalizable ? styles.cardPersonalizable : ''}`}>
             <div className={styles.cardImageWrapper}>
                 <div className={styles.sliderContainer}>
-                    {images.map((img, idx) => (
-                        typeof img === 'string' && img.endsWith('.mp4') ? (
-                            <video
-                                key={idx}
-                                src={img}
-                                className={`${styles.productImage} ${idx === currentIdx ? styles.imageActive : ''}`}
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                            />
-                        ) : (
+                    {(() => {
+                        const activeImg = images[currentIdx] || images[0];
+                        if (typeof activeImg === 'string' && activeImg.endsWith('.mp4')) {
+                            return (
+                                <video
+                                    key={currentIdx}
+                                    src={activeImg}
+                                    className={`${styles.productImage} ${styles.imageActive}`}
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                    preload="metadata"
+                                />
+                            );
+                        }
+                        return (
                             <img
-                                key={idx}
-                                src={img}
-                                alt={`Detalle de ${product.name} - Imagen ${idx + 1}`}
-                                className={`${styles.productImage} ${idx === currentIdx ? styles.imageActive : ''}`}
+                                key={currentIdx}
+                                src={activeImg}
+                                alt={`Detalle de ${product.name} - Imagen ${currentIdx + 1}`}
+                                className={`${styles.productImage} ${styles.imageActive}`}
                                 loading="lazy"
+                                decoding="async"
                             />
-                        )
-                    ))}
+                        );
+                    })()}
                 </div>
 
                 {hasMultipleImages && (

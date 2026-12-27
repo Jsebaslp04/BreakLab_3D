@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgRompecabezasMagneticos from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.png';
+import imgRompecabezasMagneticos from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.jpeg';
 import imgRompecabezasCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-circular-rick-y-morty-carton-studio.jpeg';
 import imgRompecabezasMdf from '../assets/Products/Rompecabezas/Rompecabezas MDF/rompecabezas-madera-mdf-personalizado-studio.jpeg';
 import imgRompecabezasPersonalizados from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_forma_corazon.jpeg';

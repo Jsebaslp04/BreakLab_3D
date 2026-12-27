@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.png';
+import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.jpeg';
 import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
 import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
 import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';

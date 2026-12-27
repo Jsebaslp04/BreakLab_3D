@@ -331,10 +331,11 @@ function ProductoDetalleContent({ id, product }) {
                                         {img.endsWith('.mp4') ? (
                                             <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                                                 <video
-                                                    src={img}
+                                                    src={`${img}#t=0.5`}
                                                     className={styles.thumbnailImg}
                                                     muted
                                                     playsInline
+                                                    preload="metadata"
                                                 />
                                                 <span style={{
                                                     position: 'absolute',
@@ -351,6 +352,8 @@ function ProductoDetalleContent({ id, product }) {
                                                 src={img}
                                                 alt={`Vista alternativa ${idx + 1}`}
                                                 className={styles.thumbnailImg}
+                                                loading="lazy"
+                                                decoding="async"
                                             />
                                         )}
                                     </button>
@@ -400,6 +403,8 @@ function ProductoDetalleContent({ id, product }) {
                                     alt={`Fotografía de ${product.name} - Detalle de regalo de BreakLab`}
                                     className={styles.detailImage}
                                     loading="eager"
+                                    decoding="async"
+                                    fetchPriority="high"
                                 />
                             )}
                             {product.isNew && <span className={styles.newBadge}>NUEVO</span>}

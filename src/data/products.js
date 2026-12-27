@@ -1,6 +1,6 @@
 // Swiper imports
-import imgFigura3d from '../assets/Swiper/impresion-3d-personajes-videojuegos.png';
-import imgVasoMascotas from '../assets/Swiper/vaso-frost-personalizado-mascotas.png';
+import imgFigura3d from '../assets/Swiper/impresion-3d-personajes-videojuegos.jpeg';
+import imgVasoMascotas from '../assets/Swiper/vaso-frost-personalizado-mascotas.jpeg';
 import breakLabLogo from '../assets/break_lab_logo.jpeg';
 
 // Sublimación & Accesorios imports (antes en Crea_tu_box_articulos, ahora en Products/)
@@ -46,34 +46,34 @@ import imgBoxPortarretratoLuz from '../assets/Products/Portaretratos/porrta_retr
 import imgBoxSoporteGeometrico from '../assets/Products/Portaretratos/soporte_fotografico_madera_formas_geometricas_acrilico.jpeg';
 import imgBoxCupulaRosa from '../assets/Products/Lamparas/cupula-cristal-rosa-galactica-marco-fotografico-rosa-eterna.jpeg';
 import imgBoxLamparaCorazon from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
-import imgBoxLamparaCuadrado from '../assets/Products/Lamparas/lampara-espejo-led-forma-cuadrado-base-madera.png';
-import imgBoxLamparaRombo from '../assets/Products/Lamparas/lampara-espejo-led-forma-rombo-base-madera.png';
+import imgBoxLamparaCuadrado from '../assets/Products/Lamparas/lampara-espejo-led-forma-cuadrado-base-madera.jpeg';
+import imgBoxLamparaRombo from '../assets/Products/Lamparas/lampara-espejo-led-forma-rombo-base-madera.jpeg';
 import imgBoxPuzzleCorazonSub from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_forma_corazon.jpeg';
 import imgBoxPuzzleRectSub from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_rectangular_blanco.jpeg';
 import imgBoxPuzzleMdfSub from '../assets/Products/Rompecabezas/Personalizados/rompecabezas-blanco-MDF.jpeg';
 
 // Kit Cómo Entrenar a Tu Dragón imports
 import imgDragonSet from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/set-regalo-pareja-toothless-light-fury-tazas-puzzle-corazon-spotify-chimuelo.jpeg';
-import imgDragonTazaNorma from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/taza-personalizada-nombre-norma-toothless-codigo-spotify-arcoiris.png';
+import imgDragonTazaNorma from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/taza-personalizada-nombre-norma-toothless-codigo-spotify-arcoiris.jpeg';
 import imgDragonTazasPareja from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/tazas-ceramica-toothless-furia-luminosa-como-entrenar-a-tu-dragon.jpeg';
 import imgDragonTazaJuan from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/tazas-personalizadas-nombre-juan-toothless-light-fury-codigo-spotify.jpeg';
 import videoDragonPuzzle from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/video-demostracion-puzzle-corazon-spotify-regalo-pareja-toothless-light-fury.mp4';
 
 // Boxs / Box temática imports
-import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.png';
+import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.jpeg';
 
 // Llaveros imports — Llaveros Acrílicos Personalizados
-import imgLlaveroMarioLuigi from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/llavero-cuadrado-acrilico-mario-luigi-bros.png';
+import imgLlaveroMarioLuigi from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/llavero-cuadrado-acrilico-mario-luigi-bros.jpeg';
 import imgLlaveroAcrilicoRedondo from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
 import imgLlaveroAcrilicoRectangular from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-rectangular-transparente-portafolio.jpeg';
 import imgLlaveroAcrilicoCorazon from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llaveros-acrilicos-forma-corazon-personalizados.jpeg';
 
 // Llaveros imports — Llaveros Metalizados Personalizados
-import imgLlaveroOnePieceBandera from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-destapador-personalizado/llavero-destapador-metalico-one-piece-bandera.png';
+import imgLlaveroOnePieceBandera from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-destapador-personalizado/llavero-destapador-metalico-one-piece-bandera.jpeg';
 import imgLlaveroDestapadorSublimacion from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-destapador-personalizado/llavero_abridor_metalico_personalizable_sublimacion.jpeg';
-import imgLlaveroPokemonPikachu from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero-rectangular-personalizado-pokemon-pikachu.png';
+import imgLlaveroPokemonPikachu from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero-rectangular-personalizado-pokemon-pikachu.jpeg';
 import imgLlaveroRectangularMetalico from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.jpeg';
-import imgLlaveroLuffyOnePiece from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-metalico-circular/llavero-redondo-personalizado-luffy-one-piece.png';
+import imgLlaveroLuffyOnePiece from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-metalico-circular/llavero-redondo-personalizado-luffy-one-piece.jpeg';
 import imgLlaveroRedondoMetalico from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-metalico-circular/llavero_redondo_metal_personalizado_merchandising.jpeg';
 
 // Llaveros imports — Llaveros Impresión 3D
@@ -89,55 +89,55 @@ import imgLlaveroGtaViSetMulticolor from '../assets/Products/Llaveros/Llaveros_i
 import videoLlaveroGtaVi from '../assets/Products/Llaveros/Llaveros_impresion_3d/recursos_coleccion_llaveros_gta_vi_impresion_3d_regalo_breaklab/video_coleccion_llaveros_gta_vi_impresion_3d_regal.mp4';
 
 // Mugs imports
-import imgMugNeonPack from '../assets/Products/Mugs/mug-neon/set-tazas-ceramica-colores-neon-coleccion.png';
-import imgMugBordeAsaNegra from '../assets/Products/Mugs/mug_fondo_color/taza-blanca-borde-asa-negra-personalizable.png';
+import imgMugNeonPack from '../assets/Products/Mugs/mug-neon/set-tazas-ceramica-colores-neon-coleccion.jpeg';
+import imgMugBordeAsaNegra from '../assets/Products/Mugs/mug_fondo_color/taza-blanca-borde-asa-negra-personalizable.jpeg';
 import imgMugBlancoPersonalizado from '../assets/Products/Mugs/mug_blanco_personalizado/mug_blanco_personalizado.jpeg';
-import imgMugBordeAsaDorada from '../assets/Products/Mugs/mug-borde-dorado/taza-ceramica-borde-asa-dorada-premium.png';
-import imgMugInteriorAmarillo from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-amarillo-sol.png';
-import imgMugInteriorAzul from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-azul-rey-lisa.png';
-import imgMugInteriorRojo from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-rojo-vibrante.png';
-import imgMugInteriorVerde from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-verde-lisa.png';
-import imgMugDbz from '../assets/Products/Mugs/mug_fondo_color/taza-coleccion-dragon-ball-z-goku-vegeta-azul.png';
-import imgMugMagicaGlitter from '../assets/Products/Mugs/Mug-magico-escarchado/taza-magica-glitter-galaxia-personalizada.png';
-import imgMugNeonCyberpunk from '../assets/Products/Mugs/mug-neon/taza-neon-verde-diseno-cyberpunk-sci-fi.png';
-import imgMugNeonAmarillo from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-amarillo-neon-brillante.png';
-import imgMugNeonRosado from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-rosado-neon-brillante.png';
-import imgMugNeonAnaranjado from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-anaranjado-neon-brillante.png';
-import imgMugPikachuCharizard from '../assets/Products/Mugs/mug_fondo_color/taza-oficial-pokemon-pikachu-charizard-amarilla.png';
-import imgMugDeathNote from '../assets/Products/Mugs/mug_fondo_color/taza-personalizada-death-note-anime-diseno-exclusivo.png';
-import imgMugHoraAventura from '../assets/Products/Mugs/mug_fondo_color/taza-personalizada-hora-de-aventura-fin-jake-verde.png';
-import imgMugDoradaRomantica from '../assets/Products/Mugs/mug-borde-dorado/taza-romantica-personalizada-dorada-aniversario.png';
-import imgMugLuffyRojo from '../assets/Products/Mugs/mug_fondo_color/taza-sublimada-one-piece-luffy-diseno-rojo.png';
-import imgMugColoresVariados from '../assets/Products/Mugs/mug_fondo_color/tazas-ceramica-colores-variados-personalizables.png';
-import imgMugParejas1 from '../assets/Products/Mugs/pack-mug-pareja/tazas-personalizadas-pareja.png';
-import imgMugParejas2 from '../assets/Products/Mugs/pack-mug-pareja/tazas-personalizadas-pareja-ilustracion-romantica.png';
+import imgMugBordeAsaDorada from '../assets/Products/Mugs/mug-borde-dorado/taza-ceramica-borde-asa-dorada-premium.jpeg';
+import imgMugInteriorAmarillo from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-amarillo-sol.jpeg';
+import imgMugInteriorAzul from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-azul-rey-lisa.jpeg';
+import imgMugInteriorRojo from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-rojo-vibrante.jpeg';
+import imgMugInteriorVerde from '../assets/Products/Mugs/mug_fondo_color/taza-ceramica-interior-asa-verde-lisa.jpeg';
+import imgMugDbz from '../assets/Products/Mugs/mug_fondo_color/taza-coleccion-dragon-ball-z-goku-vegeta-azul.jpeg';
+import imgMugMagicaGlitter from '../assets/Products/Mugs/Mug-magico-escarchado/taza-magica-glitter-galaxia-personalizada.jpeg';
+import imgMugNeonCyberpunk from '../assets/Products/Mugs/mug-neon/taza-neon-verde-diseno-cyberpunk-sci-fi.jpeg';
+import imgMugNeonAmarillo from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-amarillo-neon-brillante.jpeg';
+import imgMugNeonRosado from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-rosado-neon-brillante.jpeg';
+import imgMugNeonAnaranjado from '../assets/Products/Mugs/mug-neon/taza-ceramica-acabado-anaranjado-neon-brillante.jpeg';
+import imgMugPikachuCharizard from '../assets/Products/Mugs/mug_fondo_color/taza-oficial-pokemon-pikachu-charizard-amarilla.jpeg';
+import imgMugDeathNote from '../assets/Products/Mugs/mug_fondo_color/taza-personalizada-death-note-anime-diseno-exclusivo.jpeg';
+import imgMugHoraAventura from '../assets/Products/Mugs/mug_fondo_color/taza-personalizada-hora-de-aventura-fin-jake-verde.jpeg';
+import imgMugDoradaRomantica from '../assets/Products/Mugs/mug-borde-dorado/taza-romantica-personalizada-dorada-aniversario.jpeg';
+import imgMugLuffyRojo from '../assets/Products/Mugs/mug_fondo_color/taza-sublimada-one-piece-luffy-diseno-rojo.jpeg';
+import imgMugColoresVariados from '../assets/Products/Mugs/mug_fondo_color/tazas-ceramica-colores-variados-personalizables.jpeg';
+import imgMugParejas1 from '../assets/Products/Mugs/pack-mug-pareja/tazas-personalizadas-pareja.jpeg';
+import imgMugParejas2 from '../assets/Products/Mugs/pack-mug-pareja/tazas-personalizadas-pareja-ilustracion-romantica.jpeg';
 
 // Rompecabezas imports
-import imgPuzzleSaintSeiyaHades from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-caballeros-del-zodiaco-magneticos/rompecabezas-caballeros-zodiaco-saint-seiya-hades.png';
-import imgPuzzleSaintSeiya from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-caballeros-del-zodiaco-magneticos/rompecabezas-caballeros-zodiaco-saint-seiya.png';
-import imgPuzzleGohan from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-gohan.png';
-import imgPuzzleGokuFrieza from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-goku-frieza.png';
-import imgPuzzleGokuShenlong from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-goku-shenlong.png';
-import imgPuzzleGokuFamiliar from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-familiar-dragon-ball-goku.png';
-import imgPuzzleLuffyZoroDuelo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-luffy-zoro-duelo.png';
-import imgPuzzleZoroEspadas from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-roronoa-zoro-espadas.png';
-import imgPuzzleTripulacion from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.png';
-import imgPuzzlePokemon from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-pokemon-magneticos/rompecabezas-pokemon-pikachu-bulbasaur-charmander.png';
-import imgPuzzleSailorMoonGato from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-sailor-moon-magneticos/rompecabezas-sailor-moon-gato-luna.png';
-import imgPuzzleSailorMoonGuerreras from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-sailor-moon-magneticos/rompecabezas-sailor-moon-guerreras-luna.png';
-import imgPuzzleMarioBros from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-mario-bross-magneticos/rompecabezas-super-mario-bros-aventura.png';
-import imgPuzzleYugiohDragonBlanco from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-dragon-blanco-ojos-azules.png';
-import imgPuzzleYugiohDragonRojo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-dragon-rojo-fuego.png';
-import imgPuzzleYugiohExodia from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-exodia-cartas.png';
-import imgPuzzleYugiohMagoOscuro from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-mago-oscuro-yugi.png';
+import imgPuzzleSaintSeiyaHades from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-caballeros-del-zodiaco-magneticos/rompecabezas-caballeros-zodiaco-saint-seiya-hades.jpeg';
+import imgPuzzleSaintSeiya from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-caballeros-del-zodiaco-magneticos/rompecabezas-caballeros-zodiaco-saint-seiya.jpeg';
+import imgPuzzleGohan from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-gohan.jpeg';
+import imgPuzzleGokuFrieza from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-goku-frieza.jpeg';
+import imgPuzzleGokuShenlong from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-dragon-ball-z-goku-shenlong.jpeg';
+import imgPuzzleGokuFamiliar from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-dragon-ball-z-magneticos/rompecabezas-familiar-dragon-ball-goku.jpeg';
+import imgPuzzleLuffyZoroDuelo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-luffy-zoro-duelo.jpeg';
+import imgPuzzleZoroEspadas from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-roronoa-zoro-espadas.jpeg';
+import imgPuzzleTripulacion from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.jpeg';
+import imgPuzzlePokemon from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-pokemon-magneticos/rompecabezas-pokemon-pikachu-bulbasaur-charmander.jpeg';
+import imgPuzzleSailorMoonGato from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-sailor-moon-magneticos/rompecabezas-sailor-moon-gato-luna.jpeg';
+import imgPuzzleSailorMoonGuerreras from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-sailor-moon-magneticos/rompecabezas-sailor-moon-guerreras-luna.jpeg';
+import imgPuzzleMarioBros from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-mario-bross-magneticos/rompecabezas-super-mario-bros-aventura.jpeg';
+import imgPuzzleYugiohDragonBlanco from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-dragon-blanco-ojos-azules.jpeg';
+import imgPuzzleYugiohDragonRojo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-dragon-rojo-fuego.jpeg';
+import imgPuzzleYugiohExodia from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-exodia-cartas.jpeg';
+import imgPuzzleYugiohMagoOscuro from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/rompecabezas-yu-gi-oh-mago-oscuro-yugi.jpeg';
 import videoPuzzleYugioh from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-yugi-oh-magneticos/video-rompecabezas-magnetico-yugioh-coleccionable-bogota.mp4';
 import videoPuzzleOnePieceDuelo from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/video-rompecabezas-magnetico-one-piece-luffy-zoro-bogota.mp4';
 
 // Variedades imports
-import imgMousePadWow from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.png';
-import imgMousePadGelCrash from '../assets/Products/Variedades/Pad_mouses/pad-mouse-ergonomico/mouse-pad-gel-crash-bandicoot-diseno-gaming.png';
+import imgMousePadWow from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-mapa-world-of-warcraft-personalizado.jpeg';
+import imgMousePadGelCrash from '../assets/Products/Variedades/Pad_mouses/pad-mouse-ergonomico/mouse-pad-gel-crash-bandicoot-diseno-gaming.jpeg';
 import imgPlacaPerroPanelita from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
-import imgRelojDespertadorCubo from '../assets/Products/Variedades/relojes/reloj-despertador-cubo-personajes-cartoon-network-breaklab.png';
+import imgRelojDespertadorCubo from '../assets/Products/Variedades/relojes/reloj-despertador-cubo-personajes-cartoon-network-breaklab.jpeg';
 
 // Imanes 3D 16cm imports
 import imgImanSet16cm from '../assets/Products/Hogar_Break_lab/imanes-nevera-puerta-3d-16cm-personajes-coleccionables/set-imanes-nevera-16cm-wile-e-coyote-pato-lucas-pikachu-3d.jpeg';
@@ -173,13 +173,13 @@ import imgVasoOpalizadoVerde from '../assets/Products/Vasos/Vaso-opalizado-fondo
 import imgTermoAnimalitos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
 
 // Combos imports
-import imgComboAvengersTazaMarvelVengadoresHulkWolverineGrupo from '../assets/Products/Combos_mugs/Combo_Avengers/taza-marvel-vengadores-hulk-wolverine-grupo.png';
-import imgComboAvengersSpiderman from '../assets/Products/Combos_mugs/Combo_Avengers/taza-cafe-spiderman-comic-marvel-personalizada.png';
-import imgComboAvengersHulk from '../assets/Products/Combos_mugs/Combo_Avengers/taza-coleccionable-the-incredible-hulk-marvel-regalo.png';
-import imgComboAvengersPersonalizada from '../assets/Products/Combos_mugs/Combo_Avengers/taza-personalizada-avengers-marvel-comics-coleccionable.png';
-import imgComboAvengersSuperheroes from '../assets/Products/Combos_mugs/Combo_Avengers/taza-superheroes-marvel-avengers-hulk-ironman.png';
-import imgComboAvengersWolverine from '../assets/Products/Combos_mugs/Combo_Avengers/taza-wolverine-xmen-marvel-comics-coleccion-geek.png';
-import imgComboBatmanGrupo from '../assets/Products/Combos_mugs/Combo_batman/taza-the-batman-rojo-grupo.png';
+import imgComboAvengersTazaMarvelVengadoresHulkWolverineGrupo from '../assets/Products/Combos_mugs/Combo_Avengers/taza-marvel-vengadores-hulk-wolverine-grupo.jpeg';
+import imgComboAvengersSpiderman from '../assets/Products/Combos_mugs/Combo_Avengers/taza-cafe-spiderman-comic-marvel-personalizada.jpeg';
+import imgComboAvengersHulk from '../assets/Products/Combos_mugs/Combo_Avengers/taza-coleccionable-the-incredible-hulk-marvel-regalo.jpeg';
+import imgComboAvengersPersonalizada from '../assets/Products/Combos_mugs/Combo_Avengers/taza-personalizada-avengers-marvel-comics-coleccionable.jpeg';
+import imgComboAvengersSuperheroes from '../assets/Products/Combos_mugs/Combo_Avengers/taza-superheroes-marvel-avengers-hulk-ironman.jpeg';
+import imgComboAvengersWolverine from '../assets/Products/Combos_mugs/Combo_Avengers/taza-wolverine-xmen-marvel-comics-coleccion-geek.jpeg';
+import imgComboBatmanGrupo from '../assets/Products/Combos_mugs/Combo_batman/taza-the-batman-rojo-grupo.jpeg';
 import imgComboBatmanLogoAmarillo from '../assets/Products/Combos_mugs/Combo_batman/taza-the-batman-logo-amarillo-negro-ceramica-alta-calidad-breaklab.jpeg';
 import imgComboBatmanBatisenal from '../assets/Products/Combos_mugs/Combo_batman/taza-batman-batisenal-roja-coleccionable-breaklab.jpeg';
 import imgComboBatmanComicRetro from '../assets/Products/Combos_mugs/Combo_batman/taza-batman-comic-retro-vintage-regalo-falso-breaklab.jpeg';
@@ -188,7 +188,7 @@ import imgComboBatmanDuoBatimovil from '../assets/Products/Combos_mugs/Combo_bat
 import imgComboBobEsponjaPirataGrupo from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.jpeg';
 import imgComboBobEsponjaSonriente from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-sonriente-rostro-ceramica-amarilla-breaklab.jpeg';
 import imgComboBobEsponjaCalamardo from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-calamardo-guapo-serio-bob-esponja-coleccionable-breaklab.jpeg';
-import imgComboBobEsponjaDonCangrejo from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-don-cangrejo-ojos-de-dinero-regalo-original-breaklab.png';
+import imgComboBobEsponjaDonCangrejo from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-don-cangrejo-ojos-de-dinero-regalo-original-breaklab.jpeg';
 import imgComboBobEsponjaPatricio from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-patricio-estrella-fondo-de-bikini-ceramica-breaklab.jpeg';
 import imgComboCaballerosDelZodiacoColeccionManga from '../assets/Products/Combos_mugs/Combo_Caballeros_del_zodiaco/mug-ceramica-los-caballeros-del-zodiaco-saint-seiya-armaduras-bronce-oro-diseno-manga-coleccion.jpeg';
 import imgComboCaballerosDelZodiacoPegasoSeiya from '../assets/Products/Combos_mugs/Combo_Caballeros_del_zodiaco/mug-saint-seiya-pegaso-seiya-v1-armadura-roja-blanca-caja-regalo-tematica.jpeg';
@@ -196,29 +196,29 @@ import imgComboCaballerosDelZodiacoDragonShiryu from '../assets/Products/Combos_
 import imgComboCaballerosDelZodiacoCisneHyoga from '../assets/Products/Combos_mugs/Combo_Caballeros_del_zodiaco/mug-caballeros-del-zodiaco-cisne-hyoga-v3-armadura-blanca-poseidon-ataque-polvo-diamantes.jpeg';
 import imgComboCaballerosDelZodiacoAndromedaShun from '../assets/Products/Combos_mugs/Combo_Caballeros_del_zodiaco/mug-saint-seiya-andromeda-shun-v3-armadura-rosa-cadenas-nebulosas-caja-pandora.jpeg';
 import imgComboCaballerosDelZodiacoFenixIkki from '../assets/Products/Combos_mugs/Combo_Caballeros_del_zodiaco/mug-caballeros-del-zodiaco-fenix-ikki-v3-armadura-fuego-cadena-nebulosa-anime.jpeg';
-import imgComboFriendsTazaFriendsChandlerBingVerde from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-chandler-bing-verde.png';
-import imgComboFriendsTazaFriendsJoeyTribbianiDisfrazDoctorNegra from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-joey-tribbiani-disfraz-doctor-negra.png';
-import imgComboFriendsTazaFriendsMonicaGellerChefAzul from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-monica-geller-chef-azul.png';
-import imgComboFriendsTazaFriendsPrincessLeiaStarWarsAmarillaRachel from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-princess-leia-star-wars-amarilla-rachel.png';
-import imgComboFriendsTazaFriendsRachelGreenChibiMoradaPhoebe from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-rachel-green-chibi-morada_phoebe.png';
-import imgComboFriendsTazaFriendsRossGellerNegra from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-ross-geller-negra.png';
-import imgComboLooneyTunesCapturaDePantalla20260716171907 from '../assets/Products/Combos_mugs/Combo_Looney_tunes/combo-tazas-looney-tunes-personajes.png';
-import imgComboLooneyTunesCapturaDePantalla20260716171914 from '../assets/Products/Combos_mugs/Combo_Looney_tunes/set-mugs-looney-tunes-decorativo.png';
-import imgComboLooneyTunesTazaBugsBunnySombreroSketchAzul from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-bugs-bunny-sombrero-sketch-azul.png';
-import imgComboLooneyTunesTazaMickeyMouseBocetosClasicosRoja from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-mickey-mouse-bocetos-clasicos-roja.png';
-import imgComboLooneyTunesTazaPatoLucasBreaklabAmarilla from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-pato-lucas-breaklab-amarilla.png';
-import imgComboLooneyTunesTazaPepeLePewVerde from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-pepe-le-pew-verde.png';
-import imgComboLooneyTunesTazaPiolinAmarilloBreaklab from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-piolin-amarillo-breaklab.png';
-import imgComboLooneyTunesTazaRoadRunnerBocetosAmarillaCorreCaminos from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-road-runner-bocetos-amarilla-corre-caminos.png';
-import imgComboLooneyTunesTazaSilvestreGatoBocetosBlanca from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-silvestre-gato-bocetos-blanca.png';
-import imgComboLooneyTunesTazaTazDemonioDeTasmaniaBocetosNegra from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-taz-demonio-de-tasmania-bocetos-negra.png';
-import imgComboLooneyTunesTazaWileECoyoteBocetosTecnicosNegra from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-wile-e-coyote-bocetos-tecnicos-negra.png';
-import imgComboLosSimpsonCapturaDePantalla20260716171812 from '../assets/Products/Combos_mugs/Combo_Los_simpson/combo-tazas-los-simpson-coleccion.png';
-import imgComboLosSimpsonTazaAyudanteDeSantaHuesosDestruyendoPlanoBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-ayudante-de-santa-huesos-destruyendo-plano-breaklab.png';
-import imgComboLosSimpsonTazaLisaSimpsonSaxofonSketchArtAmarilla from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-lisa-simpson-saxofon-sketch-art-amarilla.png';
-import imgComboLosSimpsonTazaMaggieSimpsonBocetosCaracterizacionAmarilla from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-maggie-simpson-bocetos-caracterizacion-amarilla.png';
-import imgComboLosSimpsonTazaMargeSimpsonAnimacionSketchAmarillaBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-marge-simpson-animacion-sketch-amarilla-breaklab.png';
-import imgComboLosSimpsonTazonHomerSimpsonEdicionSketchAsaAmarillaBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/tazon-homer-simpson-edicion-sketch-asa-amarilla-breaklab.png';
+import imgComboFriendsTazaFriendsChandlerBingVerde from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-chandler-bing-verde.jpeg';
+import imgComboFriendsTazaFriendsJoeyTribbianiDisfrazDoctorNegra from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-joey-tribbiani-disfraz-doctor-negra.jpeg';
+import imgComboFriendsTazaFriendsMonicaGellerChefAzul from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-monica-geller-chef-azul.jpeg';
+import imgComboFriendsTazaFriendsPrincessLeiaStarWarsAmarillaRachel from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-princess-leia-star-wars-amarilla-rachel.jpeg';
+import imgComboFriendsTazaFriendsRachelGreenChibiMoradaPhoebe from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-rachel-green-chibi-morada_phoebe.jpeg';
+import imgComboFriendsTazaFriendsRossGellerNegra from '../assets/Products/Combos_mugs/Combo_Friends/taza-friends-ross-geller-negra.jpeg';
+import imgComboLooneyTunesCapturaDePantalla20260716171907 from '../assets/Products/Combos_mugs/Combo_Looney_tunes/combo-tazas-looney-tunes-personajes.jpeg';
+import imgComboLooneyTunesCapturaDePantalla20260716171914 from '../assets/Products/Combos_mugs/Combo_Looney_tunes/set-mugs-looney-tunes-decorativo.jpeg';
+import imgComboLooneyTunesTazaBugsBunnySombreroSketchAzul from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-bugs-bunny-sombrero-sketch-azul.jpeg';
+import imgComboLooneyTunesTazaMickeyMouseBocetosClasicosRoja from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-mickey-mouse-bocetos-clasicos-roja.jpeg';
+import imgComboLooneyTunesTazaPatoLucasBreaklabAmarilla from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-pato-lucas-breaklab-amarilla.jpeg';
+import imgComboLooneyTunesTazaPepeLePewVerde from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-pepe-le-pew-verde.jpeg';
+import imgComboLooneyTunesTazaPiolinAmarilloBreaklab from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-piolin-amarillo-breaklab.jpeg';
+import imgComboLooneyTunesTazaRoadRunnerBocetosAmarillaCorreCaminos from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-road-runner-bocetos-amarilla-corre-caminos.jpeg';
+import imgComboLooneyTunesTazaSilvestreGatoBocetosBlanca from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-silvestre-gato-bocetos-blanca.jpeg';
+import imgComboLooneyTunesTazaTazDemonioDeTasmaniaBocetosNegra from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-taz-demonio-de-tasmania-bocetos-negra.jpeg';
+import imgComboLooneyTunesTazaWileECoyoteBocetosTecnicosNegra from '../assets/Products/Combos_mugs/Combo_Looney_tunes/taza-wile-e-coyote-bocetos-tecnicos-negra.jpeg';
+import imgComboLosSimpsonCapturaDePantalla20260716171812 from '../assets/Products/Combos_mugs/Combo_Los_simpson/combo-tazas-los-simpson-coleccion.jpeg';
+import imgComboLosSimpsonTazaAyudanteDeSantaHuesosDestruyendoPlanoBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-ayudante-de-santa-huesos-destruyendo-plano-breaklab.jpeg';
+import imgComboLosSimpsonTazaLisaSimpsonSaxofonSketchArtAmarilla from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-lisa-simpson-saxofon-sketch-art-amarilla.jpeg';
+import imgComboLosSimpsonTazaMaggieSimpsonBocetosCaracterizacionAmarilla from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-maggie-simpson-bocetos-caracterizacion-amarilla.jpeg';
+import imgComboLosSimpsonTazaMargeSimpsonAnimacionSketchAmarillaBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/taza-marge-simpson-animacion-sketch-amarilla-breaklab.jpeg';
+import imgComboLosSimpsonTazonHomerSimpsonEdicionSketchAsaAmarillaBreaklab from '../assets/Products/Combos_mugs/Combo_Los_simpson/tazon-homer-simpson-edicion-sketch-asa-amarilla-breaklab.jpeg';
 import imgComboMugsOnePieceWantedCarteles from '../assets/Products/Combos_mugs/Combo_mugs_one_piece/taza-one-piece-interior-negro-carteles-recompensa-wanted-luffy-zoro.jpeg';
 import imgComboMugsOnePieceLuffyNamiZoro from '../assets/Products/Combos_mugs/Combo_mugs_one_piece/taza-ceramica-one-piece-luffy-nami-zoro-interior-negro.jpeg';
 import imgComboMugsOnePieceJollyRoger from '../assets/Products/Combos_mugs/Combo_mugs_one_piece/taza-negra-interior-one-piece-jolly-roger-luffy-bandera.jpeg';
@@ -227,19 +227,19 @@ import imgComboMugsOnePieceRostros from '../assets/Products/Combos_mugs/Combo_mu
 import imgComboMugsOnePieceThousandSunny from '../assets/Products/Combos_mugs/Combo_mugs_one_piece/taza-one-piece-thousand-sunny-tripulacion-interior-negro.jpeg';
 
 // Impresiones 3D imports
-import img3dBombMarioBrossCajaBombMarioBross1 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-1.png';
-import img3dBombMarioBrossCajaBombMarioBross2 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-2.png';
-import img3dBombMarioBrossCajaBombMarioBross3 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-3.png';
-import img3dBowserFiguraBowser16cmImpresion3dColeccionable1 from '../assets/Products/Impresiones_3d/Bowser/figura-bowser-16cm-impresion-3d-coleccionable-1.png';
-import img3dBowserFiguraBowser16cmImpresion3dColeccionable2 from '../assets/Products/Impresiones_3d/Bowser/figura-bowser-16cm-impresion-3d-coleccionable-2.png';
+import img3dBombMarioBrossCajaBombMarioBross1 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-1.jpeg';
+import img3dBombMarioBrossCajaBombMarioBross2 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-2.jpeg';
+import img3dBombMarioBrossCajaBombMarioBross3 from '../assets/Products/Impresiones_3d/Bomb_Mario_Bross/caja-sorpresa-bomba-mario-bros-impresion-3d-3.jpeg';
+import img3dBowserFiguraBowser16cmImpresion3dColeccionable1 from '../assets/Products/Impresiones_3d/Bowser/figura-bowser-16cm-impresion-3d-coleccionable-1.jpeg';
+import img3dBowserFiguraBowser16cmImpresion3dColeccionable2 from '../assets/Products/Impresiones_3d/Bowser/figura-bowser-16cm-impresion-3d-coleccionable-2.jpeg';
 import img3dGengar3DPrintedGengarFigureShowcase202606301718 from '../assets/Products/Impresiones_3d/Gengar/video-figura-coleccionable-gengar-pokemon-impresion-3d.mp4';
-import img3dGengarGeminiGeneratedImageItdohiitdohiitdo from '../assets/Products/Impresiones_3d/Gengar/figura-gengar-pokemon-impresion-3d-translucida.png';
-import img3dPokebolaPokebolaGengarEdicion9cmImpresion3d1 from '../assets/Products/Impresiones_3d/Pokebola/pokebola-gengar-edicion-9cm-impresion-3d-1.png';
-import img3dPokebolaPokebolaGengarEdicion9cmImpresion3d2 from '../assets/Products/Impresiones_3d/Pokebola/pokebola-gengar-edicion-9cm-impresion-3d-2.png';
-import img3dMewtwoFiguraColeccionableMewtwoArmadura1 from '../assets/Products/Impresiones_3d/Newtwo/figura-coleccionable-mewtwo-armadura-pokemon-impresion-3d-breaklab.png';
-import img3dMewtwoPerfil3CuartosMewtwoArmadura2 from '../assets/Products/Impresiones_3d/Newtwo/perfil-3-cuartos-mewtwo-armadura-figura-impresion-3d-calidad.png';
+import img3dGengarGeminiGeneratedImageItdohiitdohiitdo from '../assets/Products/Impresiones_3d/Gengar/figura-gengar-pokemon-impresion-3d-translucida.jpeg';
+import img3dPokebolaPokebolaGengarEdicion9cmImpresion3d1 from '../assets/Products/Impresiones_3d/Pokebola/pokebola-gengar-edicion-9cm-impresion-3d-1.jpeg';
+import img3dPokebolaPokebolaGengarEdicion9cmImpresion3d2 from '../assets/Products/Impresiones_3d/Pokebola/pokebola-gengar-edicion-9cm-impresion-3d-2.jpeg';
+import img3dMewtwoFiguraColeccionableMewtwoArmadura1 from '../assets/Products/Impresiones_3d/Newtwo/figura-coleccionable-mewtwo-armadura-pokemon-impresion-3d-breaklab.jpeg';
+import img3dMewtwoPerfil3CuartosMewtwoArmadura2 from '../assets/Products/Impresiones_3d/Newtwo/perfil-3-cuartos-mewtwo-armadura-figura-impresion-3d-calidad.jpeg';
 import video3dMewtwoVideoFiguraColeccionableMewtwoArmadura from '../assets/Products/Impresiones_3d/Newtwo/video-figura-coleccionable-mewtwo-armadura-pokemon-impresion-3d-breaklab.mp4';
-import img3dMewtwoVistaTraseraMewtwoArmadura3 from '../assets/Products/Impresiones_3d/Newtwo/vista-trasera-mewtwo-armadura-figura-impresion-3d-detalle-cola.png';
+import img3dMewtwoVistaTraseraMewtwoArmadura3 from '../assets/Products/Impresiones_3d/Newtwo/vista-trasera-mewtwo-armadura-figura-impresion-3d-detalle-cola.jpeg';
 
 // Figuras Coleccionables Wile E. Coyote y Correcaminos ACME imports
 import img3dCoyoteSet from '../assets/Products/Impresiones_3d/figuras-coleccionables-wile-e-coyote-correcaminos-acme-3d/set-figuras-coleccionables-wile-e-coyote-y-correcaminos-acme.jpeg';
@@ -272,7 +272,7 @@ import video3dTRexSoporte from '../assets/Products/Soportes_celulares_controles_
 
 // Soporte Porta Control GTA VI imports (Soportes celulares y controles)
 import imgSoporteGtaViWanted from '../assets/Products/Soportes_celulares_controles_play_xbox/recursos_soporte_porta_control_gta_vi_impresion_3d_regalo_breaklab/soporte_porta_control_gta_vi_wanted_impresion_3d_regalo_breaklab.jpeg';
-import imgSoporteGtaViGamertag from '../assets/Products/Soportes_celulares_controles_play_xbox/recursos_soporte_porta_control_gta_vi_impresion_3d_regalo_breaklab/porta_control_gta_vi_gamertag_impresion_3d_regalo_breaklab.png';
+import imgSoporteGtaViGamertag from '../assets/Products/Soportes_celulares_controles_play_xbox/recursos_soporte_porta_control_gta_vi_impresion_3d_regalo_breaklab/porta_control_gta_vi_gamertag_impresion_3d_regalo_breaklab.jpeg';
 import imgSoporteGtaViAuto from '../assets/Products/Soportes_celulares_controles_play_xbox/recursos_soporte_porta_control_gta_vi_impresion_3d_regalo_breaklab/porta_control_gta_vi_gamertag_impresion_3d_regalo_breaklab_auto.jpeg';
 import videoSoporteGtaVi from '../assets/Products/Soportes_celulares_controles_play_xbox/recursos_soporte_porta_control_gta_vi_impresion_3d_regalo_breaklab/video_soporte_porta_control_gta_vi_impresion_3d_re.mp4';
 
@@ -307,7 +307,7 @@ import imgPesebreAmorNavidad from '../assets/Products/Impresiones_3d/pesebre-amo
 import videoPesebreAmorNavidad from '../assets/Products/Impresiones_3d/pesebre-amor-navidad-impresion-3d-breaklab-colombia/video-pesebre-amor-navidad-impresion-3d-360-breaklab-colombia.mp4';
 
 // Rompecabezas extra imports
-import imgPuzzleMarioMagneticoExtra from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-mario-bross-magneticos/RompecabezasPersonalizadoSuperMario.png';
+import imgPuzzleMarioMagneticoExtra from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-mario-bross-magneticos/RompecabezasPersonalizadoSuperMario.jpeg';
 import imgPuzzleRickMortyCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-circular-rick-y-morty-carton-studio.jpeg';
 import imgPuzzleDonkeyKongCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-donkey-kong-carton-marco-studio.jpeg';
 import imgPuzzleMdfScreenshot from '../assets/Products/Rompecabezas/Rompecabezas MDF/rompecabezas-madera-mdf-personalizado-studio.jpeg';
@@ -393,8 +393,8 @@ import imgPortavasosHuesitosConMug from '../assets/Products/Hogar_Break_lab/port
 import imgPortavasosColeccion from '../assets/Products/Hogar_Break_lab/portavasos-articulado-huesitos-dry-bones-impresion-3d-breaklab-colombia/portavasos-articulados-impresion-3d-psyduck-squirtle-huesitos-breaklab-colombia.jpeg';
 import videoPortavasosHuesitos from '../assets/Products/Hogar_Break_lab/portavasos-articulado-huesitos-dry-bones-impresion-3d-breaklab-colombia/video-portavasos-articulado-huesitos-dry-bones-imp.mp4';
 
-import imgPortavasosSquirtleFrente from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-frente-breaklab-colombia.png';
-import imgPortavasosSquirtleEnUso from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-en-uso-breaklab-colombia.png';
+import imgPortavasosSquirtleFrente from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-frente-breaklab-colombia.jpeg';
+import imgPortavasosSquirtleEnUso from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-en-uso-breaklab-colombia.jpeg';
 import videoPortavasosSquirtle from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/video-portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia.mp4';
 
 
