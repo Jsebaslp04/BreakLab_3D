@@ -6,7 +6,7 @@ import { useSEO } from '../hooks/useSEO';
 
 import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
 import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
-import imgCatTermos from '../assets/Products/Termos_caramañolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramañola.jpeg';
+import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
 import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.png';
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
 import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';

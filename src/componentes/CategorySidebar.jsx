@@ -5,7 +5,7 @@ import { getCategoryProducts } from '../data/products';
 
 // Miniaturas reales para cada categoría de los menús
 import imgDragonSet from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/set-regalo-pareja-toothless-light-fury-tazas-puzzle-corazon-spotify-chimuelo.jpeg';
-import imgBoxTematica from '../assets/Products/Boxs/Box temática/gelatorta-tematica-one-piece-set-regalo.png';
+import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.png';
 
 import imgComboAvengers from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.png';
 import imgComboBatman from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.png';
@@ -18,7 +18,7 @@ import imgComboOnePiece from '../assets/banner-combos-mugs-coleccionables-breakl
 
 import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
 import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
-import imgCatTermos from '../assets/Products/Termos_caramañolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramañola.jpeg';
+import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
 import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.png';
 import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
 import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
@@ -37,7 +37,7 @@ import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gam
 import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
 import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
 import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
-import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojín_lentejuelas_magico_personalizado_con_foto.jpeg';
+import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.jpeg';
 import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
 
 import imgNavidadBolasNombres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/bolas_navidad_nombres_flotantes_personalizados_impresion_3d_regalo_breaklab.jpeg';

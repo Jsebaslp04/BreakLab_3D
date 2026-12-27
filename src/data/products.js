@@ -34,11 +34,11 @@ import imgVasoBambuRosado from '../assets/Products/Vasos/Vaso-vidrio-tapa-bambu/
 import imgVasoBambuVerde from '../assets/Products/Vasos/Vaso-vidrio-tapa-bambu/vaso-vidrio-esmerilado-tapa-bambu-verde.jpeg';
 import imgLlaveroMdfCorazon from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.jpeg';
 import imgLlaveroMdfCuadrado from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-cuadrado.jpeg';
-import imgLlaveroMdfRedondo from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-círculo-redondo.jpeg';
+import imgLlaveroMdfRedondo from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-circulo-redondo.jpeg';
 import imgLlaveroMdfRectangular from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-rectangular.jpeg';
 import imgBoxLlaveroMetalicoEscudo from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero-metalico-placa-frontal-escudo.jpeg';
-import imgBoxCojinLentejuelas from '../assets/Products/Variedades/cojines-personalizados/cojín_lentejuelas_magico_personalizado_con_foto.jpeg';
-import imgBoxMousePadErgonomico from '../assets/Products/Variedades/Pad_mouses/pad-mouse-ergonomico/mouse_pad_ergonomico_con_reposamuñecas_blanco.jpeg';
+import imgBoxCojinLentejuelas from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.jpeg';
+import imgBoxMousePadErgonomico from '../assets/Products/Variedades/Pad_mouses/pad-mouse-ergonomico/mouse_pad_ergonomico_con_reposamunecas_blanco.jpeg';
 import imgRelojCuboLedPersonalizado from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
 import imgRelojCuboLedSublimado from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_sublimados.jpeg';
 import imgRelojParedVidrio from '../assets/Products/Variedades/relojes/reloj-vidrio-personalizado.jpeg';
@@ -60,7 +60,7 @@ import imgDragonTazaJuan from '../assets/Products/Boxs/kit-regalo-personalizado-
 import videoDragonPuzzle from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/video-demostracion-puzzle-corazon-spotify-regalo-pareja-toothless-light-fury.mp4';
 
 // Boxs / Box temática imports
-import imgBoxTematica from '../assets/Products/Boxs/Box temática/gelatorta-tematica-one-piece-set-regalo.png';
+import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.png';
 
 // Llaveros imports — Llaveros Acrílicos Personalizados
 import imgLlaveroMarioLuigi from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/llavero-cuadrado-acrilico-mario-luigi-bros.png';
@@ -147,12 +147,12 @@ import imgImanPikachu from '../assets/Products/Hogar_Break_lab/imanes-nevera-pue
 import videoImanCoyote from '../assets/Products/Hogar_Break_lab/imanes-nevera-puerta-3d-16cm-personajes-coleccionables/iman-nevera-wile-e-coyote-18cm-cartel-help-ventana-bogota.mp4';
 
 // Lagartija Moto / Bici 3D imports
-import imgLagartijaMotoDivertida from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/figura_decorativa_para_moto_lagartija_divertida.jpeg';
-import imgLagartijaColeccion from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/coleccion_figuras_impresion_3d_lagartijas_divertidas.jpeg';
-import imgLagartijaManubrio from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/adorno_divertido_para_manubrio_de_moto.jpeg';
-import imgLagartijaBici from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/figura_decorativa_para_ciclista_con_lagartija_3d.jpg';
-import imgLagartijaRuta from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/accesorio_divertido_para_bicicleta_de_ruta_lagartija.jpg';
-import videoLagartijaMoto from '../assets/Products/Variedades/regalo_lagartija_moto_acompañante_3d/coleccion_figuras_impresion_3d_lagartija_moto.mp4';
+import imgLagartijaMotoDivertida from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/figura_decorativa_para_moto_lagartija_divertida.jpeg';
+import imgLagartijaColeccion from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/coleccion_figuras_impresion_3d_lagartijas_divertidas.jpeg';
+import imgLagartijaManubrio from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/adorno_divertido_para_manubrio_de_moto.jpeg';
+import imgLagartijaBici from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/figura_decorativa_para_ciclista_con_lagartija_3d.jpg';
+import imgLagartijaRuta from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/accesorio_divertido_para_bicicleta_de_ruta_lagartija.jpg';
+import videoLagartijaMoto from '../assets/Products/Variedades/regalo_lagartija_moto_acompanante_3d/coleccion_figuras_impresion_3d_lagartija_moto.mp4';
 
 // Huevo Frito Wall Hanger imports
 import imgColgadorHuevoFrito from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
@@ -160,17 +160,17 @@ import imgColgadorHuevoFritoGancho from '../assets/Products/Hogar_Break_lab/colg
 import videoColgadorHuevoFrito from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/video-proceso-colgador-huevo-frito-3d.mp4';
 
 // Vasos imports
-import imgVasoNeonMorado from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-morado-neón-opalizada.jpeg';
-import imgVasoNeonRojo from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-rojo-neón-opalizada.jpeg';
-import imgVasoNeonAmarillo from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-amarillo-neón-opalizada.jpeg';
-import imgVasoNeonAzul from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-azul-neón-opalizada.jpeg';
-import imgVasoNeonNegro from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-negro-neón-opalizada.jpeg';
+import imgVasoNeonMorado from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-morado-neon-opalizada.jpeg';
+import imgVasoNeonRojo from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-rojo-neon-opalizada.jpeg';
+import imgVasoNeonAmarillo from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-amarillo-neon-opalizada.jpeg';
+import imgVasoNeonAzul from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-azul-neon-opalizada.jpeg';
+import imgVasoNeonNegro from '../assets/Products/Vasos/Vaso_neon_fondo_color/taza-vidrio-esmerilado-degrade-negro-neon-opalizada.jpeg';
 import imgVasoOpalizadoColores from '../assets/Products/Vasos/Vaso-opalizado-fondo-color-tapa/vaso_esmerilado_rcolor_opalizado.jpeg';
 import imgVasoOpalizadoRosado from '../assets/Products/Vasos/Vaso-opalizado-fondo-color-tapa/vaso_esmerilado_rosado_opalizado.jpeg';
 import imgVasoOpalizadoVerde from '../assets/Products/Vasos/Vaso-opalizado-fondo-color-tapa/vaso_esmerilado_verde_opalizado.jpeg';
 
 // Termos y Caramañolas imports
-import imgTermoAnimalitos from '../assets/Products/Termos_caramañolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramañola.jpeg';
+import imgTermoAnimalitos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
 
 // Combos imports
 import imgComboAvengersTazaMarvelVengadoresHulkWolverineGrupo from '../assets/Products/Combos_mugs/Combo_Avengers/taza-marvel-vengadores-hulk-wolverine-grupo.png';

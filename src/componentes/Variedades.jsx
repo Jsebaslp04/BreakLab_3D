@@ -8,7 +8,7 @@ import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gam
 import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
 import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
 import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
-import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojín_lentejuelas_magico_personalizado_con_foto.jpeg';
+import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.jpeg';
 import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
 
 export const Variedades = () => {
