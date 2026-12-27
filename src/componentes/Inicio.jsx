@@ -76,7 +76,7 @@ export function HeroPromoBanner() {
                     </div>
                 </div>
 
-                {/* Mitad derecha: Impresora 3D interactiva con Pikachu, Goku, Sonic y Gengar */}
+                {/* Mitad derecha: Impresora 3D interactiva con Pikachu, Goku, Sonic y Mario Bros */}
                 <div className={styles.hero_promo_media}>
                     <HeroPrinterAnimation />
                 </div>

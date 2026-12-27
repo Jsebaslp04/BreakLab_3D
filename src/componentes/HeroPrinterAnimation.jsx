@@ -32,13 +32,13 @@ const CHARACTERS = [
         effect: "rings",
     },
     {
-        id: "gengar",
-        label: "Gengar",
-        emoji: "👻",
-        filaments: ["#8050cc", "#ff4365"],
-        particleColors: ["#a875ff", "#ff4d73", "#ffd166", "#64e9ff"],
-        auraColor: "rgba(148, 92, 232, 0.3)",
-        effect: "ghost",
+        id: "mario",
+        label: "Mario Bros",
+        emoji: "🍄",
+        filaments: ["#e52521", "#2265d8"],
+        particleColors: ["#ffd43b", "#ff4747", "#38d9ff", "#fff3a1"],
+        auraColor: "rgba(229, 37, 33, 0.28)",
+        effect: "coins",
     },
 ];
 
@@ -89,6 +89,24 @@ function drawGoldRing(ctx, x, y, r, alpha) {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.restore();
+}
+
+function drawMarioCoin(ctx, x, y, r, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#ffd43b";
+    ctx.strokeStyle = "#c9850c";
+    ctx.lineWidth = Math.max(1.4, r * 0.18);
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 0.82, r * 1.05, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Ranura central brillante de moneda clásica
+    ctx.fillStyle = "#fff4a3";
+    ctx.beginPath();
+    ctx.roundRect(x - r * 0.16, y - r * 0.48, r * 0.32, r * 0.96, r * 0.14);
+    ctx.fill();
     ctx.restore();
 }
 
@@ -782,116 +800,266 @@ function drawSonic(ctx, s, anim) {
 }
 
 // ============================================================
-// PERSONAJE 4: GENGAR (Pokémon 3D favorito de BreakLab)
+// PERSONAJE 4: MARIO BROS (Chibi Coleccionable 3D)
 // ============================================================
-function drawGengar(ctx, s, anim) {
+function drawMario(ctx, s, anim) {
     const { celebrate, wave, blink } = anim;
 
-    // Piernitas moradas
+    // Botas cafés clásicas
     for (const side of [-1, 1]) {
-        ctx.fillStyle = "#542e96";
+        ctx.save();
+        const bx = side * 18 * s;
+        const bootGrad = ctx.createLinearGradient(bx - 16 * s, -22 * s, bx + 16 * s, 0);
+        bootGrad.addColorStop(0, "#8f4b24");
+        bootGrad.addColorStop(0.55, "#6e3516");
+        bootGrad.addColorStop(1, "#4a210c");
+        ctx.fillStyle = bootGrad;
         ctx.beginPath();
-        ctx.ellipse(side * 24 * s, -12 * s, 16 * s, 12 * s, side * 0.2, 0, Math.PI * 2);
+        ctx.ellipse(bx + side * 3 * s, -10 * s, 17 * s, 10.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Suela oscura
+        ctx.fillStyle = "#3a1909";
+        ctx.beginPath();
+        ctx.ellipse(bx + side * 3 * s, -3 * s, 15.5 * s, 3.2 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Brillo sutil en la punta
+        ctx.fillStyle = "rgba(255, 224, 195, 0.28)";
+        ctx.beginPath();
+        ctx.ellipse(bx + side * 5 * s, -14 * s, 6 * s, 2.6 * s, side * -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    // Camiseta roja (base del torso)
+    const shirtGrad = ctx.createLinearGradient(-34 * s, -74 * s, 34 * s, -22 * s);
+    shirtGrad.addColorStop(0, "#ff3b36");
+    shirtGrad.addColorStop(0.55, "#e52521");
+    shirtGrad.addColorStop(1, "#ad1512");
+    ctx.fillStyle = shirtGrad;
+    ctx.beginPath();
+    ctx.roundRect(-33 * s, -72 * s, 66 * s, 44 * s, [18 * s, 18 * s, 14 * s, 14 * s]);
+    ctx.fill();
+
+    // Overol azul icónico
+    const overallGrad = ctx.createLinearGradient(-34 * s, -62 * s, 34 * s, -14 * s);
+    overallGrad.addColorStop(0, "#3478f6");
+    overallGrad.addColorStop(0.55, "#1f56c9");
+    overallGrad.addColorStop(1, "#143a8f");
+    ctx.fillStyle = overallGrad;
+    // Parte inferior del overol
+    ctx.beginPath();
+    ctx.roundRect(-34 * s, -48 * s, 68 * s, 32 * s, [10 * s, 10 * s, 16 * s, 16 * s]);
+    ctx.fill();
+    // Pechera delantera del overol
+    ctx.beginPath();
+    ctx.roundRect(-22 * s, -64 * s, 44 * s, 24 * s, 6 * s);
+    ctx.fill();
+    // Tirantes azules sobre los hombros
+    ctx.fillRect(-22 * s, -72 * s, 10 * s, 16 * s);
+    ctx.fillRect(12 * s, -72 * s, 10 * s, 16 * s);
+
+    // Dos botones amarillos dorados del overol
+    for (const side of [-1, 1]) {
+        ctx.fillStyle = "#ffd93b";
+        ctx.strokeStyle = "#b87a08";
+        ctx.lineWidth = 1.3 * s;
+        ctx.beginPath();
+        ctx.arc(side * 16.5 * s, -54 * s, 5.2 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.beginPath();
+        ctx.arc(side * 16.5 * s - 1.5 * s, -55.8 * s, 1.8 * s, 0, Math.PI * 2);
         ctx.fill();
     }
 
-    // Brazos
+    // Brazos con mangas rojas y guantes blancos icónicos (salto puño arriba al celebrar)
     const drawArm = (side, angleDeg) => {
         ctx.save();
-        ctx.translate(side * 44 * s, -58 * s);
+        ctx.translate(side * 33 * s, -60 * s);
         ctx.rotate((angleDeg * Math.PI) / 180);
-        ctx.fillStyle = "#6c3fb8";
+        // Manga roja
+        ctx.fillStyle = "#e52521";
         ctx.beginPath();
-        ctx.ellipse(side * 10 * s, 8 * s, 13 * s, 18 * s, side * -0.45, 0, Math.PI * 2);
+        ctx.ellipse(side * 8 * s, 9 * s, 9.5 * s, 15 * s, side * -0.28, 0, Math.PI * 2);
         ctx.fill();
+        // Puño del guante blanco
+        ctx.fillStyle = "#f1f5f9";
+        ctx.beginPath();
+        ctx.roundRect(side * 3 * s - 6 * s, 13 * s, 15 * s, 6 * s, 3 * s);
+        ctx.fill();
+        // Guante blanco redondeado
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "rgba(60, 45, 40, 0.18)";
+        ctx.lineWidth = 1.2 * s;
+        ctx.beginPath();
+        ctx.arc(side * 11 * s, 23 * s, 9.5 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
     };
-    drawArm(-1, celebrate ? 115 + Math.sin(wave) * 14 : 18);
-    drawArm(1, celebrate ? -115 - Math.sin(wave) * 14 : -18);
+    drawArm(-1, celebrate ? 42 + Math.sin(wave) * 10 : 22);
+    drawArm(1, celebrate ? -148 - Math.sin(wave) * 12 : -22);
 
-    // Silueta redonda con orejas largas y picos en la corona
-    const bodyGrad = ctx.createRadialGradient(-18 * s, -95 * s, 12 * s, 0, -68 * s, 78 * s);
-    bodyGrad.addColorStop(0, "#9768e0");
-    bodyGrad.addColorStop(0.55, "#6e3fbb");
-    bodyGrad.addColorStop(1, "#45237d");
-    ctx.fillStyle = bodyGrad;
-
-    ctx.beginPath();
-    ctx.moveTo(-48 * s, -68 * s);
-    ctx.lineTo(-56 * s, -138 * s); // oreja izq
-    ctx.lineTo(-22 * s, -116 * s);
-    ctx.lineTo(-14 * s, -132 * s); // pico 1
-    ctx.lineTo(-4 * s, -119 * s);
-    ctx.lineTo(2 * s, -136 * s);   // pico 2
-    ctx.lineTo(12 * s, -119 * s);
-    ctx.lineTo(22 * s, -130 * s);  // pico 3
-    ctx.lineTo(26 * s, -115 * s);
-    ctx.lineTo(56 * s, -138 * s);  // oreja der
-    ctx.lineTo(48 * s, -68 * s);
-    ctx.bezierCurveTo(54 * s, -22 * s, 32 * s, -12 * s, 0, -12 * s);
-    ctx.bezierCurveTo(-32 * s, -12 * s, -54 * s, -22 * s, -48 * s, -68 * s);
-    ctx.closePath();
-    ctx.fill();
-
-    // Brillo suave en la cabeza
-    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-    ctx.beginPath();
-    ctx.ellipse(-18 * s, -100 * s, 16 * s, 7 * s, -0.35, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Ojos rojos pícaros inclinados
+    // Orejas
     for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.translate(side * 20 * s, -84 * s);
+        ctx.fillStyle = "#f4b78c";
+        ctx.beginPath();
+        ctx.ellipse(side * 35 * s, -98 * s, 6.5 * s, 9.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Cabello castaño en la nuca/patillas
+    ctx.fillStyle = "#5c2e14";
+    ctx.beginPath();
+    ctx.arc(0, -104 * s, 37 * s, Math.PI * 0.85, Math.PI * 2.15);
+    ctx.fill();
+    for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.ellipse(side * 31 * s, -102 * s, 7 * s, 11 * s, side * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Cabeza chibi
+    const faceGrad = ctx.createRadialGradient(-10 * s, -106 * s, 8 * s, 0, -96 * s, 42 * s);
+    faceGrad.addColorStop(0, "#ffe4cc");
+    faceGrad.addColorStop(0.65, "#f9c49e");
+    faceGrad.addColorStop(1, "#e29f74");
+    ctx.fillStyle = faceGrad;
+    ctx.beginPath();
+    ctx.arc(0, -97 * s, 34 * s, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ojos azules brillantes + cejas cafés
+    for (const side of [-1, 1]) {
+        const ex = side * 13 * s;
+        const ey = -102 * s;
+        // Ceja café
+        ctx.strokeStyle = "#4d240f";
+        ctx.lineWidth = 3.2 * s;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(ex, ey - 5 * s, 8 * s, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+
         if (blink > 0.5) {
-            ctx.strokeStyle = "#ff4568";
-            ctx.lineWidth = 3 * s;
+            ctx.strokeStyle = "#3b1d0d";
+            ctx.lineWidth = 2.6 * s;
             ctx.beginPath();
-            ctx.moveTo(-9 * s, 0);
-            ctx.lineTo(9 * s, 0);
+            ctx.arc(ex, ey + 2 * s, 6 * s, Math.PI * 1.15, Math.PI * 1.85);
             ctx.stroke();
         } else {
-            ctx.fillStyle = "#ff3b5c";
+            ctx.fillStyle = "#ffffff";
             ctx.beginPath();
-            ctx.moveTo(-side * 12 * s, -6 * s);
-            ctx.lineTo(side * 12 * s, 4 * s);
-            ctx.quadraticCurveTo(0, 12 * s, -side * 12 * s, -6 * s);
-            ctx.closePath();
+            ctx.ellipse(ex, ey, 6.8 * s, 8.6 * s, 0, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = "#210b16";
+            ctx.fillStyle = "#1e88e5";
             ctx.beginPath();
-            ctx.arc(0, 1 * s, 3.2 * s, 0, Math.PI * 2);
+            ctx.ellipse(ex, ey + 0.5 * s, 4.6 * s, 6.2 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#101824";
+            ctx.beginPath();
+            ctx.ellipse(ex, ey + 0.8 * s, 2.5 * s, 3.8 * s, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = "#ffffff";
             ctx.beginPath();
-            ctx.arc(-1.4 * s, -0.8 * s, 1.5 * s, 0, Math.PI * 2);
+            ctx.arc(ex - 1.8 * s, ey - 2.6 * s, 2.1 * s, 0, Math.PI * 2);
             ctx.fill();
         }
-        ctx.restore();
     }
 
-    // Gran sonrisa traviesa blanca con dientes
-    ctx.save();
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#311657";
-    ctx.lineWidth = 1.8 * s;
+    // Sonrisa alegre debajo del bigote
+    if (celebrate) {
+        ctx.fillStyle = "#8a2234";
+        ctx.beginPath();
+        ctx.moveTo(-11 * s, -79 * s);
+        ctx.quadraticCurveTo(0, -77 * s, 11 * s, -79 * s);
+        ctx.quadraticCurveTo(9 * s, -68 * s, 0, -68 * s);
+        ctx.quadraticCurveTo(-9 * s, -68 * s, -11 * s, -79 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#ff7c96";
+        ctx.beginPath();
+        ctx.ellipse(0, -71 * s, 5.5 * s, 2.6 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+    } else {
+        ctx.strokeStyle = "#5c2e1c";
+        ctx.lineWidth = 2.2 * s;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(0, -82 * s, 9 * s, 0.25, Math.PI - 0.25);
+        ctx.stroke();
+    }
+
+    // Bigote icónico ondulado
+    ctx.fillStyle = "#3a1c0d";
     ctx.beginPath();
-    ctx.moveTo(-32 * s, -62 * s);
-    ctx.quadraticCurveTo(0, -49 * s, 32 * s, -62 * s);
-    ctx.quadraticCurveTo(28 * s, -36 * s, 0, -35 * s);
-    ctx.quadraticCurveTo(-28 * s, -36 * s, -32 * s, -62 * s);
+    ctx.moveTo(-24 * s, -86 * s);
+    ctx.quadraticCurveTo(-18 * s, -93 * s, 0, -90 * s);
+    ctx.quadraticCurveTo(18 * s, -93 * s, 24 * s, -86 * s);
+    ctx.quadraticCurveTo(22 * s, -78 * s, 14 * s, -80 * s);
+    ctx.quadraticCurveTo(10 * s, -76 * s, 4 * s, -79 * s);
+    ctx.quadraticCurveTo(0, -76 * s, -4 * s, -79 * s);
+    ctx.quadraticCurveTo(-10 * s, -76 * s, -14 * s, -80 * s);
+    ctx.quadraticCurveTo(-22 * s, -78 * s, -24 * s, -86 * s);
     ctx.closePath();
     ctx.fill();
+
+    // Nariz redonda icónica de Mario
+    const noseGrad = ctx.createRadialGradient(-3 * s, -94 * s, 2 * s, 0, -91 * s, 12 * s);
+    noseGrad.addColorStop(0, "#ffdfbe");
+    noseGrad.addColorStop(0.65, "#f7b58a");
+    noseGrad.addColorStop(1, "#da8e62");
+    ctx.fillStyle = noseGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -91 * s, 11.5 * s, 9 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gorra roja icónica con visera y emblema blanco "M"
+    const capGrad = ctx.createRadialGradient(-12 * s, -138 * s, 8 * s, 0, -128 * s, 46 * s);
+    capGrad.addColorStop(0, "#ff4b45");
+    capGrad.addColorStop(0.55, "#e52521");
+    capGrad.addColorStop(1, "#a6120f");
+    ctx.fillStyle = capGrad;
+    ctx.beginPath();
+    ctx.moveTo(-38 * s, -114 * s);
+    ctx.bezierCurveTo(-44 * s, -142 * s, -24 * s, -156 * s, 0, -156 * s);
+    ctx.bezierCurveTo(24 * s, -156 * s, 44 * s, -142 * s, 38 * s, -114 * s);
+    ctx.closePath();
+    ctx.fill();
+
+    // Visera curva de la gorra
+    ctx.fillStyle = "#c91b18";
+    ctx.beginPath();
+    ctx.ellipse(0, -114 * s, 39 * s, 10 * s, 0, Math.PI, Math.PI * 2);
+    ctx.quadraticCurveTo(0, -108 * s, -39 * s, -114 * s);
+    ctx.closePath();
+    ctx.fill();
+
+    // Emblema circular blanco en el frente de la gorra
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(0, -133 * s, 12.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Letra "M" roja clásica dentro del emblema
+    ctx.strokeStyle = "#e52521";
+    ctx.lineWidth = 2.8 * s;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(-6.2 * s, -128.5 * s);
+    ctx.lineTo(-4.8 * s, -137.8 * s);
+    ctx.lineTo(0, -132.2 * s);
+    ctx.lineTo(4.8 * s, -137.8 * s);
+    ctx.lineTo(6.2 * s, -128.5 * s);
     ctx.stroke();
 
-    // Divisiones de los dientes
+    // Brillo glossy en la gorra
+    ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
     ctx.beginPath();
-    for (const dx of [-18, -9, 0, 9, 18]) {
-        ctx.moveTo(dx * s, -57 * s);
-        ctx.lineTo(dx * s, -38 * s);
-    }
-    ctx.stroke();
-    ctx.restore();
+    ctx.ellipse(-18 * s, -142 * s, 11 * s, 4.5 * s, -0.45, 0, Math.PI * 2);
+    ctx.fill();
 }
 
 // Envuelve cualquier personaje con el efecto de impresión 3D capa por capa + salto
@@ -943,7 +1111,7 @@ function drawCharacterWithPrintEffect(ctx, charObj, cx, baseY, s, state) {
     if (charObj.id === "pikachu") drawPikachu(ctx, s, anim);
     else if (charObj.id === "goku") drawGoku(ctx, s, anim);
     else if (charObj.id === "sonic") drawSonic(ctx, s, anim);
-    else drawGengar(ctx, s, anim);
+    else drawMario(ctx, s, anim);
 
     // Estrías horizontales de impresión 3D FDM durante la impresión
     if (layerLineAlpha > 0.03) {
@@ -1311,7 +1479,7 @@ export function HeroPrinterAnimation() {
                 overallAlpha,
             });
 
-            // 4. Partículas temáticas durante la celebración (anillos de Sonic, destellos de Goku/Pikachu/Gengar)
+            // 4. Partículas temáticas durante la celebración (anillos de Sonic, monedas de Mario, destellos de Goku/Pikachu)
             if (celebrate && overallAlpha > 0.1) {
                 const ct = clamp((elapsed - 2.7) / 2.2, 0, 1);
                 for (let i = 0; i < particleSeeds.length; i++) {
@@ -1326,6 +1494,8 @@ export function HeroPrinterAnimation() {
 
                     if (charObj.effect === "rings" && i % 3 === 0) {
                         drawGoldRing(ctx, px, py, p.size * 1.15 * s, alpha);
+                    } else if (charObj.effect === "coins" && i % 3 === 0) {
+                        drawMarioCoin(ctx, px, py, p.size * 1.25 * s, alpha);
                     } else {
                         drawStar4(ctx, px, py, p.size * 1.4 * s, p.size * 0.45 * s, elapsed * 2 + p.angle, color, alpha);
                     }

@@ -588,7 +588,7 @@ export const PRODUCTS_DB = {
             id: 'kit-regalo-como-entrenar-a-tu-dragon',
             name: 'Kit Regalo Pareja: "Cómo Entrenar a Tu Dragón"',
             subtitle: 'Tazas personalizadas, puzzle corazón Spotify y 2 llaveros 🐉✨',
-            description: 'El regalo de pareja más especial y romántico. Incluye 2 tazas de cerámica premium de Chimuelo (Toothless) y Furia Luminosa personalizadas con nombres y código interactivo escaneable de Spotify, más rompecabezas magnético en forma de corazón interactivo con tu canción especial y 2 llaveros personalizados de los personajes.',
+            description: 'El regalo de pareja más especial y romántico.',
             price: 83500,
             isNew: true,
             image: imgDragonSet,
