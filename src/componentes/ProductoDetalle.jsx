@@ -365,7 +365,7 @@ function ProductoDetalleContent({ id, product }) {
                                         ) : (
                                             <img
                                                 src={img}
-                                                alt={`Vista alternativa ${idx + 1}`}
+                                                alt={`${product.name} - ${is3dProduct ? 'figura en impresión 3D PLA' : 'producto personalizado BreakLab 3D'} vista ${idx + 1}`}
                                                 className={styles.thumbnailImg}
                                                 loading="lazy"
                                                 decoding="async"
@@ -420,7 +420,7 @@ function ProductoDetalleContent({ id, product }) {
                             ) : (
                                 <img
                                     src={productImages[safeImageIdx] || product.image}
-                                    alt={`Fotografía de ${product.name} - Detalle de regalo de BreakLab`}
+                                    alt={`${product.name} - ${is3dProduct ? 'figura en impresión 3D PLA multicolor' : 'sublimación y regalo personalizado'} en BreakLab 3D Bogotá`}
                                     className={styles.detailImage}
                                     loading="eager"
                                     decoding="async"
@@ -673,9 +673,10 @@ function ProductoDetalleContent({ id, product }) {
                                     >
                                         <img
                                             src={sug.image}
-                                            alt={sug.name}
+                                            alt={`${sug.name} - Regalo personalizado sugerido en BreakLab 3D`}
                                             className={styles.sugThumb}
                                             loading="lazy"
+                                            decoding="async"
                                         />
                                         <div className={styles.sugInfo}>
                                             <strong className={styles.sugName}>{sug.name}</strong>
@@ -752,7 +753,7 @@ function ProductoDetalleContent({ id, product }) {
                                 <div className={styles.relatedImageWrap}>
                                     <img
                                         src={item.image}
-                                        alt={item.name}
+                                        alt={`${item.name} - Catálogo BreakLab 3D Bogotá`}
                                         className={styles.relatedImage}
                                         loading="lazy"
                                         decoding="async"
@@ -811,8 +812,9 @@ function ProductoDetalleContent({ id, product }) {
                         ) : (
                             <img
                                 src={productImages[safeLightboxIdx] || product.image}
-                                alt={`Ampliación de ${product.name} - Imagen ${safeLightboxIdx + 1}`}
+                                alt={`${product.name} - Vista ampliada ${safeLightboxIdx + 1} en BreakLab 3D Bogotá`}
                                 className={styles.lightboxImage}
+                                decoding="async"
                             />
                         )}
 

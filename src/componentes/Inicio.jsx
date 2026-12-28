@@ -204,51 +204,11 @@ export function Banner() {
 }
 
 export function Inicio() {
-    const localBusinessSchema = {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "BreakLab",
-        "image": window.location.origin + "/break_lab_logo.png",
-        "@id": window.location.origin + "/#localbusiness",
-        "url": window.location.origin,
-        "telephone": "+573208738961",
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Calle 86a #111 a 49",
-            "addressLocality": "Bogotá",
-            "addressRegion": "Bogotá D.C.",
-            "addressCountry": "CO"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 4.7110,
-            "longitude": -74.0721
-        },
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday"
-            ],
-            "opens": "06:00",
-            "closes": "20:00"
-        },
-        "sameAs": [
-            "https://wa.me/573208738961"
-        ]
-    };
-
     useSEO({
-        title: "BreakLab 3D - Impresiones 3D y Productos Personalizados en Bogotá",
-        description: "Somos BreakLab 3D: impresiones 3D y productos personalizados en Bogotá. Figuras 3D, mugs, vasos frost, rompecabezas, llaveros y kits temáticos con entrega a domicilio.",
-        keywords: "breaklab 3d, impresiones 3d bogota, productos personalizados bogota, mugs personalizados, figuras 3d coleccionables",
-        schema: localBusinessSchema
+        title: "BreakLab 3D Bogotá | Impresión 3D PLA Multicolor, Mugs Sublimados y Regalos Personalizados",
+        description: "BreakLab 3D en Bogotá (Engativá): figuras coleccionables en impresión 3D PLA multicolor, mugs sublimados, rompecabezas magnéticos y regalos personalizados con entrega a domicilio en Colombia.",
+        keywords: "impresión 3D Bogotá, figuras 3D PLA multicolor, mugs sublimados personalizados, rompecabezas magnéticos personalizados, regalos personalizados Bogotá, Engativá, BreakLab 3D",
+        canonical: "/"
     });
 
     const [dailyProducts, setDailyProducts] = useState([]);
@@ -578,17 +538,17 @@ export function Inicio() {
 
                         <div className={styles.specialties_grid}>
                             <div className={styles.specialty_card}>
-                                <img src={img3d} className={styles.specialty_img} alt="Coleccionables impresos en 3D" loading="lazy" decoding="async" />
+                                <img src={img3d} className={styles.specialty_img} alt="Figuras coleccionables en impresión 3D PLA multicolor de anime y videojuegos en BreakLab 3D Bogotá" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Coleccionables impresos en 3D</p>
                                 <p>Damos vida a tus personajes favoritos de videojuegos y anime.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={img3} className={styles.specialty_img} alt="Mugs y vasos personalizados" loading="lazy" decoding="async" />
+                                <img src={img3} className={styles.specialty_img} alt="Mugs sublimados y vasos frost personalizados en alta definición BreakLab 3D Bogotá" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Mugs y vasos personalizados</p>
                                 <p>Diseños a tu medida con sublimación de alta definición, acabados mágicos, neón y detalles que hacen único cada producto.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos hechos a mano con alma" loading="lazy" decoding="async" />
+                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos personalizados hechos a medida en Bogotá por BreakLab 3D" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Regalos hechos a mano con alma</p>
                                 <p>Desde piezas en 3D hasta detalles personalizados que cuentan tu historia.</p>
                             </div>
@@ -691,7 +651,7 @@ export function Inicio() {
                             <div className={styles.result_celebration}>🎉 ¡Tenemos la coincidencia perfecta! 🎉</div>
                             <div className={styles.result_card}>
                                 <div className={styles.result_image_wrapper}>
-                                    <img src={finderResult.image} alt={finderResult.name} className={styles.result_image} />
+                                    <img src={finderResult.image} alt={`${finderResult.name} - Regalo personalizado recomendado por BreakLab 3D Bogotá`} className={styles.result_image} loading="lazy" decoding="async" />
                                     {finderResult.isNew && <span className={styles.new_badge}>Nuevo</span>}
                                 </div>
                                 <div className={styles.result_info}>
@@ -728,7 +688,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 1</div>
                             <div className={styles.step_icon}>
-                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Ocasión perfecta" loading="lazy" decoding="async" />
+                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Paso 1: Elige tu regalo personalizado o figura 3D en BreakLab" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Elige tu experiencia</p>
                             <p>Selecciona la ocasión perfecta o diseña desde cero una box o detalle, que  capture exactamente lo que quieres regalar.</p>
@@ -736,7 +696,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 2</div>
                             <div className={styles.step_icon}>
-                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Diseña desde cero" loading="lazy" decoding="async" />
+                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Paso 2: Personaliza tu mug sublimado, rompecabezas o figura en impresión 3D PLA" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Hazlo único</p>
                             <p>Añade detalles con alma: fotos, recuerdos, ideas llaveros o piezas impresas en 3D. ¡Tú diriges la personalización!</p>
@@ -744,7 +704,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 3</div>
                             <div className={styles.step_icon}>
-                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Confirmación y preparación" loading="lazy" decoding="async" />
+                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Paso 3: Confirma tu pedido de productos personalizados en BreakLab 3D" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Confirma tu pedido</p>
                             <p>Revisa tu selección, completa tus datos de envío en nuestro checkout seguro y despreocúpate.</p>
@@ -752,7 +712,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 4</div>
                             <div className={styles.step_icon}>
-                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Envíos a domicilio" loading="lazy" decoding="async" />
+                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Paso 4: Envíos a domicilio en Bogotá y Colombia desde BreakLab 3D" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>¡Recibe y enamora!</p>
                             <p>Coordinamos la entrega en Bogotá y te mantenemos al tanto por WhatsApp hasta que tu sorpresa llegue a su destino.</p>
@@ -811,9 +771,10 @@ export function Inicio() {
                                                         ) : (
                                                             <img
                                                                 src={product.image}
-                                                                alt={product.name}
+                                                                alt={`${product.name} - Producto personalizado BreakLab 3D Bogotá`}
                                                                 className={styles.rec_product_image}
                                                                 loading="lazy"
+                                                                decoding="async"
                                                             />
                                                         )}
                                                         {product.isNew && <span className={styles.rec_new_badge}>Nuevo</span>}

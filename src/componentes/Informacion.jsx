@@ -117,7 +117,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={nequiLogo} alt="Logo Nequi" className={styles.payment_logo_img} />
+                                        <img src={nequiLogo} alt="Pago con Nequi aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} loading="lazy" decoding="async" />
                                     </div>
                                     <h3>Nequi</h3>
                                 </div>
@@ -133,7 +133,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={daviplataLogo} alt="Logo DaviPlata" className={styles.payment_logo_img} />
+                                        <img src={daviplataLogo} alt="Pago con DaviPlata aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} loading="lazy" decoding="async" />
                                     </div>
                                     <h3>DaviPlata</h3>
                                 </div>
@@ -149,7 +149,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={bancolombiaLogo} alt="Logo Bancolombia" className={styles.payment_logo_img} />
+                                        <img src={bancolombiaLogo} alt="Transferencia Bancolombia aceptada en BreakLab 3D Colombia" className={styles.payment_logo_img} loading="lazy" decoding="async" />
                                     </div>
                                     <h3>Bancolombia</h3>
                                 </div>

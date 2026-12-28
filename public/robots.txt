@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /carrito
 
-Sitemap: https://breaklab.com/sitemap.xml
+Sitemap: https://breaklab3d.com/sitemap.xml

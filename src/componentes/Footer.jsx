@@ -12,7 +12,7 @@ export function Footer() {
             <div className={styles.footer_content}>
                 <div className={styles.col}>
                     <div className={styles.logo_container}>
-                        <img src={logoImg} alt="BreakLab Logo" className={styles.logo_img} />
+                        <img src={logoImg} alt="Logo de BreakLab 3D - Impresión 3D PLA multicolor, sublimación y regalos personalizados en Bogotá" className={styles.logo_img} loading="lazy" decoding="async" />
                         <div className={styles.logo_text_wrap}>
                             <span className={styles.logo_text}>BreakLab 3D</span>
                             <span className={styles.logo_subtitle}>Impresiones y Personalizados</span>
@@ -51,19 +51,19 @@ export function Footer() {
                     <h3>Síguenos</h3>
                     <div className={styles.social_container}>
                         <a href="https://wa.me/573208738961" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.whatsapp}`}>
-                            <img src={whatsappIcon} alt="WhatsApp" className={styles.social_icon} />
+                            <img src={whatsappIcon} alt="WhatsApp de contacto BreakLab 3D Bogotá" className={styles.social_icon} loading="lazy" decoding="async" />
                             <span>WhatsApp</span>
                         </a>
                         <a href="https://www.facebook.com/profile.php?id=61573469891570&locale=es_LA" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.facebook}`}>
-                            <img src={facebookIcon} alt="Facebook" className={styles.social_icon} />
+                            <img src={facebookIcon} alt="Facebook oficial BreakLab 3D Colombia" className={styles.social_icon} loading="lazy" decoding="async" />
                             <span>Facebook</span>
                         </a>
                         <a href="https://www.instagram.com/breaklab.colombia/" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.instagram}`}>
-                            <img src={instagramIcon} alt="Instagram" className={styles.social_icon} />
+                            <img src={instagramIcon} alt="Instagram @breaklab.colombia - Impresión 3D y sublimación" className={styles.social_icon} loading="lazy" decoding="async" />
                             <span>Instagram</span>
                         </a>
                         <a href="https://www.tiktok.com/@breaklab6" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.tiktok}`}>
-                            <img src={tiktokIcon} alt="TikTok" className={styles.social_icon} />
+                            <img src={tiktokIcon} alt="TikTok @breaklab6 - Figuras en impresión 3D PLA" className={styles.social_icon} loading="lazy" decoding="async" />
                             <span>TikTok</span>
                         </a>
                     </div>

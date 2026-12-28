@@ -376,9 +376,10 @@ export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose 
                                             <span className={styles.categoryThumbWrapper}>
                                                 <img
                                                     src={item.image}
-                                                    alt=""
+                                                    alt={`${item.label} personalizados en BreakLab 3D Bogotá`}
                                                     className={styles.categoryThumb}
                                                     loading="lazy"
+                                                    decoding="async"
                                                 />
                                             </span>
                                             <span className={styles.categoryName}>{item.label}</span>

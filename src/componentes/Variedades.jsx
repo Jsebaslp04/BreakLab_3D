@@ -102,9 +102,10 @@ export const Variedades = () => {
                                 <div className={styles.imageWrapper}>
                                     <img
                                         src={cat.image}
-                                        alt={`Categoría ${cat.name} BreakLab`}
+                                        alt={`${cat.name} personalizados en Bogotá - BreakLab 3D`}
                                         className={styles.categoryImg}
                                         loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
                                 <h2 className={styles.cardTitle}>{cat.name}</h2>

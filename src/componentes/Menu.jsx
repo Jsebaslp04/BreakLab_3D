@@ -219,7 +219,7 @@ export const Menu = () => {
 
                 <Link to="/" className={styles.logoSection}>
                     <span className={styles.logoIcon}>
-                        <img src={break_lab_logo} alt="Logo de BreakLab 3D - Impresiones 3D y Productos Personalizados" />
+                        <img src={break_lab_logo} alt="Logo de BreakLab 3D - Impresión 3D en PLA multicolor, sublimación y regalos personalizados en Bogotá" decoding="async" />
                     </span>
                     <div className={styles.logoText}>
                         <strong className={styles.title}>BreakLab 3D</strong>
@@ -260,7 +260,7 @@ export const Menu = () => {
                                                 className={styles.searchResultItem}
                                                 onClick={handleSuggestionClick}
                                             >
-                                                <img src={product.image} alt={product.name} className={styles.searchResultImage} />
+                                                <img src={product.image} alt={`${product.name} - Producto personalizado BreakLab 3D`} className={styles.searchResultImage} loading="lazy" decoding="async" />
                                                 <div className={styles.searchResultInfo}>
                                                     <span className={styles.searchResultName}>{product.name}</span>
                                                     <span className={styles.searchResultSubtitle}>{product.subtitle}</span>
@@ -492,34 +492,34 @@ export const Menu = () => {
                             <div className={`${styles.drawerSubLinks} ${drawerSections.combos ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Combos" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todos los Packs →</Link>
                                 <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgDragonSet} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Kit Pareja Dragón
+                                    <img src={imgDragonSet} alt="Kit Pareja Dragón con mugs sublimados y rompecabezas magnético" className={styles.drawerThumb} loading="lazy" decoding="async" /> Kit Pareja Dragón
                                 </Link>
                                 <Link to="/producto/box-tematica-one-piece" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgBoxTematica} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Boxs Temáticas
+                                    <img src={imgBoxTematica} alt="Boxs Temáticas personalizadas BreakLab 3D Bogotá" className={styles.drawerThumb} loading="lazy" decoding="async" /> Boxs Temáticas
                                 </Link>
                                 <Link to="/producto/combo-avengers-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboAvengers} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Avengers
+                                    <img src={imgComboAvengers} alt="Pack de mugs sublimados Avengers Marvel BreakLab 3D" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Avengers
                                 </Link>
                                 <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBatman} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Batman
+                                    <img src={imgComboBatman} alt="Pack de mugs sublimados Batman coleccionable" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Batman
                                 </Link>
                                 <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBobEsponja} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Bob Esponja
+                                    <img src={imgComboBobEsponja} alt="Pack de mugs sublimados Bob Esponja en cerámica" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Bob Esponja
                                 </Link>
                                 <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboCaballeros} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Caballeros
+                                    <img src={imgComboCaballeros} alt="Pack de mugs sublimados Caballeros del Zodíaco" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Caballeros
                                 </Link>
                                 <Link to="/producto/combo-friends-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboFriends} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Friends
+                                    <img src={imgComboFriends} alt="Pack de mugs sublimados serie Friends" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Friends
                                 </Link>
                                 <Link to="/producto/combo-looney-tunes-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLooneyTunes} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Mugs Looney Tunes
+                                    <img src={imgComboLooneyTunes} alt="Mugs sublimados coleccionables Looney Tunes" className={styles.drawerThumb} loading="lazy" decoding="async" /> Mugs Looney Tunes
                                 </Link>
                                 <Link to="/producto/combo-los-simpson-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLosSimpson} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Los Simpson
+                                    <img src={imgComboLosSimpson} alt="Pack de mugs sublimados Los Simpson" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Los Simpson
                                 </Link>
                                 <Link to="/producto/combo-mugs-one-piece-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboOnePiece} alt="" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack One Piece
+                                    <img src={imgComboOnePiece} alt="Pack de mugs sublimados One Piece coleccionable" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack One Piece
                                 </Link>
                             </div>
                         </div>

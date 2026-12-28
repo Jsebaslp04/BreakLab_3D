@@ -16,12 +16,14 @@ export function useSEO({
     schema
 }) {
     useEffect(() => {
+        const SITE_ORIGIN = 'https://breaklab3d.com';
+
         // Helper para convertir rutas relativas a URLs absolutas (esencial para buscadores y redes sociales)
         const getAbsoluteUrl = (path) => {
             if (!path) return '';
             if (/^https?:\/\//i.test(path)) return path;
             const cleanPath = path.startsWith('/') ? path : `/${path}`;
-            return `${window.location.origin}${cleanPath}`;
+            return `${SITE_ORIGIN}${cleanPath}`;
         };
 
         // 1. Título de la página
@@ -45,22 +47,29 @@ export function useSEO({
         updateOrCreateMeta('name', 'description', description);
         updateOrCreateMeta('name', 'keywords', keywords);
 
-        // 3. Open Graph (Para redes sociales y mensajería como WhatsApp)
+        // 3. Open Graph (Para redes sociales y mensajería como WhatsApp e Instagram)
+        const resolvedOgImage = getAbsoluteUrl(ogImage || '/break_lab_logo.png');
+        const resolvedUrl = getAbsoluteUrl(ogUrl || window.location.pathname);
+        updateOrCreateMeta('property', 'og:site_name', 'BreakLab 3D');
+        updateOrCreateMeta('property', 'og:locale', 'es_CO');
         updateOrCreateMeta('property', 'og:title', ogTitle || title);
         updateOrCreateMeta('property', 'og:description', ogDescription || description);
-        updateOrCreateMeta('property', 'og:image', getAbsoluteUrl(ogImage || '/break_lab_logo.png'));
-        updateOrCreateMeta('property', 'og:url', getAbsoluteUrl(ogUrl || (window.location.origin + window.location.pathname)));
+        updateOrCreateMeta('property', 'og:image', resolvedOgImage);
+        updateOrCreateMeta('property', 'og:image:secure_url', resolvedOgImage);
+        updateOrCreateMeta('property', 'og:image:alt', ogTitle || title || 'BreakLab 3D - Impresión 3D y Sublimación en Bogotá');
+        updateOrCreateMeta('property', 'og:url', resolvedUrl);
         updateOrCreateMeta('property', 'og:type', 'website');
 
         // 4. Twitter Cards
         updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
         updateOrCreateMeta('name', 'twitter:title', ogTitle || title);
         updateOrCreateMeta('name', 'twitter:description', ogDescription || description);
-        updateOrCreateMeta('name', 'twitter:image', getAbsoluteUrl(ogImage || '/break_lab_logo.png'));
+        updateOrCreateMeta('name', 'twitter:image', resolvedOgImage);
+        updateOrCreateMeta('name', 'twitter:image:alt', ogTitle || title || 'BreakLab 3D Bogotá');
 
         // 5. Enlace Canónico (Evita penalizaciones por contenido duplicado, limpia query parameters y hash)
         let canonicalLink = document.querySelector('link[rel="canonical"]');
-        const hrefVal = canonical ? getAbsoluteUrl(canonical) : (window.location.origin + window.location.pathname);
+        const hrefVal = canonical ? getAbsoluteUrl(canonical) : getAbsoluteUrl(window.location.pathname);
         if (!canonicalLink) {
             canonicalLink = document.createElement('link');
             canonicalLink.setAttribute('rel', 'canonical');

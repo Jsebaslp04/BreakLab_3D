@@ -102,9 +102,10 @@ export const Cart = () => {
                                                     ) : (
                                                         <img
                                                             src={item.image}
-                                                            alt={item.name}
+                                                            alt={`${item.name} en tu carrito de BreakLab 3D`}
                                                             className={styles.itemImage}
                                                             loading="lazy"
+                                                            decoding="async"
                                                         />
                                                     )
                                                 ) : item.icon ? (

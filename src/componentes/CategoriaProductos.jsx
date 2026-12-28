@@ -51,11 +51,20 @@ export function ProductCard({ product }) {
                                 />
                             );
                         }
+                        const lowerName = (product.name || '').toLowerCase();
+                        const lowerId = (product.id || '').toLowerCase();
+                        const altContext = (lowerId.includes('3d') || lowerId.startsWith('figura-') || lowerName.includes('3d'))
+                            ? 'figura en impresión 3D PLA multicolor'
+                            : lowerName.includes('mug') || lowerName.includes('taza') || lowerName.includes('pocillo')
+                                ? 'mug sublimado personalizado'
+                                : lowerName.includes('rompecabezas') || lowerName.includes('puzzle')
+                                    ? 'rompecabezas personalizado'
+                                    : 'regalo personalizado BreakLab 3D Bogotá';
                         return (
                             <img
                                 key={currentIdx}
                                 src={activeImg}
-                                alt={`Detalle de ${product.name} - Imagen ${currentIdx + 1}`}
+                                alt={`${product.name} - ${altContext} (vista ${currentIdx + 1})`}
                                 className={`${styles.productImage} ${styles.imageActive}`}
                                 loading="lazy"
                                 decoding="async"

@@ -70,9 +70,10 @@ export const Impresiones3D = () => {
                                 <div className={styles.imageWrapper}>
                                     <img
                                         src={cat.image}
-                                        alt={`Categoría ${cat.name} BreakLab 3D`}
+                                        alt={`${cat.name} en impresión 3D PLA multicolor - BreakLab 3D Bogotá`}
                                         className={styles.categoryImg}
                                         loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
                                 <h2 className={styles.cardTitle}>{cat.name}</h2>
