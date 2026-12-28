@@ -387,6 +387,10 @@ import img3dBugsBunnySupermanFrente from '../assets/Products/Impresiones_3d/figu
 import img3dBugsBunnySupermanEspalda from '../assets/Products/Impresiones_3d/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-breaklab-colombia/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-espalda-capa-breaklab-colombia.jpeg';
 import video3dBugsBunnySuperman from '../assets/Products/Impresiones_3d/figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d-breaklab-colombia/video-figura-bugs-bunny-superman-looney-tunes-dc-impresion-3d.mp4';
 
+import img3dInspectorGadgetFrente from '../assets/Products/Impresiones_3d/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia.jpeg';
+import img3dInspectorGadgetEspalda from '../assets/Products/Impresiones_3d/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia/figura-inspector-gadget-impresion-3d-lupa-espalda-breaklab-colombia.jpeg';
+import video3dInspectorGadget from '../assets/Products/Impresiones_3d/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia/video-figura-inspector-gadget-impresion-3d-frontal.mp4';
+
 // Hogar BreakLab 3D imports (Lámpara y Portavasos Articulados)
 import imgLamparaFrutaDiablo17cm from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/lampara-fruta-diablo-gomu-gomu-one-piece-17cm-impresion-3d-breaklab-colombia.jpeg';
 import imgLamparaFrutaDiabloMorada from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/fruta-del-diablo-one-piece-impresion-3d-morada-breaklab-colombia-lampara.jpeg';
@@ -2235,6 +2239,27 @@ export const PRODUCTS_DB = {
             ]
         }
     ],
+    'figuras-3d-inspector-gadget': [
+        {
+            id: 'figura-3d-inspector-gadget',
+            name: 'Inspector Gadget',
+            subtitle: 'Clásico detective retro con su icónica gabardina, sombrero y lupa en PLA 🔍🕵️',
+            description: 'Figura coleccionable del icónico Inspector Gadget con su clásico sombrero, brazos mecánicos desplegables con lupa, gabardina gris y guantes amarillos, fabricada en impresión 3D de alta definición en material PLA. Un detalle retro inolvidable para coleccionistas y amantes de las caricaturas clásicas.',
+            price: 51900,
+            isNew: true,
+            highlightBadge: 'Retro · PLA 🔍',
+            image: img3dInspectorGadgetFrente,
+            images: [
+                img3dInspectorGadgetFrente,
+                img3dInspectorGadgetEspalda,
+                video3dInspectorGadget
+            ],
+            included: [
+                'Figura coleccionable de Inspector Gadget impresa en 3D.',
+                'Material: PLA de alta resistencia y acabado detallado.'
+            ]
+        }
+    ],
     'figuras-3d-bugs-bunny-superman': [
         {
             id: 'figura-3d-bugs-bunny-superman',
@@ -3376,6 +3401,7 @@ export const getCategoryProducts = (categoryId) => {
     if (categoryId === 'figuras-3d') {
         const seen = new Set();
         return [
+            ...getCategoryProducts('figuras-3d-inspector-gadget'),
             ...getCategoryProducts('figuras-3d-bugs-bunny-superman'),
             ...getCategoryProducts('figuras-3d-oliver-atom'),
             ...getCategoryProducts('figuras-3d-pato-lucas-batman'),

@@ -173,7 +173,7 @@ export const Menu = () => {
         'llaveros-3d', 'llaveros-impresion-3d',
         'figuras-3d-bowser', 'figuras-3d-gengar', 'figuras-3d-pokebola',
         'figuras-3d-mewtwo', 'figuras-3d-t-rex',
-        'figuras-3d-silvestre-piolin', 'figuras-3d-bugs-bunny-superman', 'figuras-3d-oliver-atom', 'figuras-3d-pato-lucas-batman', 'figuras-3d-coyote-batman', 'figuras-3d-coyote-correcaminos',
+        'figuras-3d-silvestre-piolin', 'figuras-3d-inspector-gadget', 'figuras-3d-bugs-bunny-superman', 'figuras-3d-oliver-atom', 'figuras-3d-pato-lucas-batman', 'figuras-3d-coyote-batman', 'figuras-3d-coyote-correcaminos',
         'figuras-3d-anime-coleccion', 'figuras-3d-et-extraterrestre', 'figuras-3d-pantera-rosa',
         'figuras-3d-conde-patula-clasico', 'figuras-3d-estrella-fidget',
         'soporte-porta-control-gta-vi'
