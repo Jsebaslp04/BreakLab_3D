@@ -217,14 +217,20 @@ export function Inicio() {
     const [isHovered, setIsHovered] = useState(false);
 
     useEffect(() => {
-        const allProducts = Object.entries(PRODUCTS_DB).flatMap(([category, items]) =>
-            items.map(item => ({
-                ...item,
-                category,
-                image: item.image || breakLabLogo,
-                subtitle: item.subtitle || 'Detalle único y especial'
-            }))
-        );
+        const seenDailyIds = new Set();
+        const allProducts = [];
+        for (const [category, items] of Object.entries(PRODUCTS_DB)) {
+            for (const item of items) {
+                if (!item || !item.id || seenDailyIds.has(item.id)) continue;
+                seenDailyIds.add(item.id);
+                allProducts.push({
+                    ...item,
+                    category,
+                    image: item.image || breakLabLogo,
+                    subtitle: item.subtitle || 'Detalle único y especial'
+                });
+            }
+        }
 
         function seededRandom(seed) {
             let x = Math.sin(seed++) * 10000;

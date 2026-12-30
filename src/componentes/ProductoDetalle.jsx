@@ -183,12 +183,15 @@ function ProductoDetalleContent({ id, product }) {
         const optString = optValues.join(', ');
         const optId = optValues.join('-');
 
-        let selectedImage = product.images?.[activeImageIdx] || product.image;
+        const activeMedia = product.images?.[activeImageIdx];
+        let selectedImage = (typeof activeMedia === 'string' && !activeMedia.endsWith('.mp4'))
+            ? activeMedia
+            : product.image;
         const imgMap = product.imageMap || (selectedOptions.color ? product.colorImageMap : null);
         if (imgMap && product.images) {
             for (const optVal of Object.values(selectedOptions)) {
                 const imgIdx = imgMap[optVal];
-                if (imgIdx !== undefined && product.images[imgIdx]) {
+                if (imgIdx !== undefined && product.images[imgIdx] && !product.images[imgIdx].endsWith('.mp4')) {
                     selectedImage = product.images[imgIdx];
                     break;
                 }

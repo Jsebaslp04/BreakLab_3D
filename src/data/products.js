@@ -391,6 +391,9 @@ import img3dInspectorGadgetFrente from '../assets/Products/Impresiones_3d/figura
 import img3dInspectorGadgetEspalda from '../assets/Products/Impresiones_3d/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia/figura-inspector-gadget-impresion-3d-lupa-espalda-breaklab-colombia.jpeg';
 import video3dInspectorGadget from '../assets/Products/Impresiones_3d/figura-inspector-gadget-impresion-3d-coleccionable-breaklab-colombia/video-figura-inspector-gadget-impresion-3d-frontal.mp4';
 
+import img3dTomYJerry from '../assets/Products/Impresiones_3d/figura-tom-y-jerry-impresion-3d-coleccionable-breaklab-colombia/figura-tom-y-jerry-impresion-3d-breaklab-colombia.jpeg';
+import video3dTomYJerry from '../assets/Products/Impresiones_3d/figura-tom-y-jerry-impresion-3d-coleccionable-breaklab-colombia/video-figura-tom-y-jerry-impresion-3d-360-breaklab.mp4';
+
 // Hogar BreakLab 3D imports (Lámpara y Portavasos Articulados)
 import imgLamparaFrutaDiablo17cm from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/lampara-fruta-diablo-gomu-gomu-one-piece-17cm-impresion-3d-breaklab-colombia.jpeg';
 import imgLamparaFrutaDiabloMorada from '../assets/Products/Hogar_Break_lab/fruta-del-diablo-one-piece-impresion-3d-breaklab-colombia/fruta-del-diablo-one-piece-impresion-3d-morada-breaklab-colombia-lampara.jpeg';
@@ -404,6 +407,11 @@ import videoPortavasosHuesitos from '../assets/Products/Hogar_Break_lab/portavas
 import imgPortavasosSquirtleFrente from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-frente-breaklab-colombia.jpeg';
 import imgPortavasosSquirtleEnUso from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-squirtle-pokemon-impresion-3d-en-uso-breaklab-colombia.jpeg';
 import videoPortavasosSquirtle from '../assets/Products/Hogar_Break_lab/portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia/video-portavasos-articulado-squirtle-pokemon-impresion-3d-breaklab-colombia.mp4';
+
+import imgPortavasosPsyduckFrente from '../assets/Products/Hogar_Break_lab/portavasos-articulado-psyduck-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-psyduck-pokemon-impresion-3d-frente-breaklab-colombia.jpeg';
+import imgPortavasosPsyduckConMug from '../assets/Products/Hogar_Break_lab/portavasos-articulado-psyduck-pokemon-impresion-3d-breaklab-colombia/portavasos-articulado-psyduck-pokemon-impresion-3d-con-mug-breaklab-colombia.jpeg';
+import imgPortavasosPsyduckColeccion from '../assets/Products/Hogar_Break_lab/portavasos-articulado-psyduck-pokemon-impresion-3d-breaklab-colombia/portavasos-articulados-impresion-3d-psyduck-squirtle-huesitos-breaklab-colombia.jpeg';
+import videoPortavasosPsyduck from '../assets/Products/Hogar_Break_lab/portavasos-articulado-psyduck-pokemon-impresion-3d-breaklab-colombia/video-portavasos-articulado-psyduck-pokemon-impres.mp4';
 
 
 export {
@@ -1735,6 +1743,23 @@ export const PRODUCTS_DB = {
             options: []
         },
         {
+            id: 'portavasos-articulado-psyduck-3d',
+            name: 'Portavasos Articulado Psyduck (Pokémon)',
+            subtitle: 'Al poner tu bebida encima levanta su cabecita y patitas 🦆☕',
+            description: 'Divertido portavasos interactivo de Psyduck impreso en 3D multicolor en PLA. Al apoyar tu mug o vaso sobre su espalda, se articula y levanta su cabeza y patitas de forma súper original. Funcional y perfecto para fans de Pokémon.',
+            price: 24900,
+            isNew: true,
+            highlightBadge: 'Pokémon 3D 🦆',
+            image: imgPortavasosPsyduckFrente,
+            images: [
+                imgPortavasosPsyduckFrente,
+                imgPortavasosPsyduckConMug,
+                imgPortavasosPsyduckColeccion,
+                videoPortavasosPsyduck
+            ],
+            options: []
+        },
+        {
             id: 'portavasos-articulado-huesitos-3d',
             name: 'Portavasos Articulado Huesitos (Dry Bones)',
             subtitle: 'Se levanta y articula al poner tu mug encima 🦴☕',
@@ -2158,10 +2183,10 @@ export const PRODUCTS_DB = {
             description: 'Impresionante figura de Gengar impresa en 3D.',
             price: 49900,
             isNew: true,
-            image: img3dGengar3DPrintedGengarFigureShowcase202606301718,
+            image: img3dGengarGeminiGeneratedImageItdohiitdohiitdo,
             images: [
-                img3dGengar3DPrintedGengarFigureShowcase202606301718,
-                img3dGengarGeminiGeneratedImageItdohiitdohiitdo
+                img3dGengarGeminiGeneratedImageItdohiitdohiitdo,
+                img3dGengar3DPrintedGengarFigureShowcase202606301718
             ]
         }
     ],
@@ -2236,6 +2261,44 @@ export const PRODUCTS_DB = {
                 img3dSilvestreFigura,
                 img3dPiolinFigura,
                 video3dSilvestrePiolin
+            ]
+        }
+    ],
+    'figuras-3d-tom-y-jerry': [
+        {
+            id: 'figura-3d-tom-y-jerry',
+            name: 'Tom y Jerry',
+            subtitle: 'Tom (24 cm) y Jerry (15 cm) impresos en PLA full color 🐱🐭',
+            description: 'Clásicas figuras coleccionables de Tom y Jerry impresas en 3D en material PLA full color con gran nivel de detalle y colores vibrantes. Elige a Tom (24 cm de alto) o a Jerry (15 cm de alto) para tu colección retro.',
+            price: 34500,
+            pricePrefix: 'Desde',
+            priceMap: {
+                'Tom (24 cm)': 45600,
+                'Jerry (15 cm)': 34500
+            },
+            cardNotice: 'Tom (24 cm) $45.600 · Jerry (15 cm) $34.500',
+            options: [
+                {
+                    name: 'personaje',
+                    label: 'Elige tu personaje:',
+                    choices: [
+                        'Tom (24 cm)',
+                        'Jerry (15 cm)'
+                    ],
+                    default: 'Tom (24 cm)'
+                }
+            ],
+            isNew: true,
+            highlightBadge: 'PLA Full Color 🐱🐭',
+            image: img3dTomYJerry,
+            images: [
+                img3dTomYJerry,
+                video3dTomYJerry
+            ],
+            included: [
+                'Figura coleccionable impresa en 3D en material PLA full color.',
+                'Tom: 24 cm de alto ($45.600) · Jerry: 15 cm de alto ($34.500).',
+                'Acabado detallado ideal para colección o regalo retro.'
             ]
         }
     ],
@@ -3401,6 +3464,7 @@ export const getCategoryProducts = (categoryId) => {
     if (categoryId === 'figuras-3d') {
         const seen = new Set();
         return [
+            ...getCategoryProducts('figuras-3d-tom-y-jerry'),
             ...getCategoryProducts('figuras-3d-inspector-gadget'),
             ...getCategoryProducts('figuras-3d-bugs-bunny-superman'),
             ...getCategoryProducts('figuras-3d-oliver-atom'),
@@ -3458,6 +3522,7 @@ export const getCategoryProducts = (categoryId) => {
         'imanes-3d-16cm-personajes-coleccionables',
         'lagartija-moto-bici-3d',
         'lampara-fruta-del-diablo-one-piece-3d',
+        'portavasos-articulado-psyduck-3d',
         'portavasos-articulado-huesitos-3d',
         'portavasos-articulado-squirtle-3d'
     ]);
