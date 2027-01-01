@@ -53,43 +53,115 @@ function ProductoDetalleContent({ id, product }) {
         }
     }
 
-    const schemaImages = (product.images && product.images.length > 0 ? product.images : [product.image || "/break_lab_logo.png"])
-        .map(img => img.startsWith('http') ? img : `${window.location.origin}${img.startsWith('/') ? img : '/' + img}`);
+    const SITE_ORIGIN = 'https://breaklab3d.com';
+    const isVideoAsset = (src) => typeof src === 'string' && /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(src);
+    const toAbsoluteAssetUrl = (src) => {
+        if (!src || typeof src !== 'string') return `${SITE_ORIGIN}/break_lab_logo.png`;
+        if (/^https?:\/\//i.test(src)) return src;
+        return `${SITE_ORIGIN}${src.startsWith('/') ? src : '/' + src}`;
+    };
+    const sanitizeSchemaText = (text) => {
+        if (!text || typeof text !== 'string') return '';
+        return text
+            .replace(/[\uFFFD\u200D\uFE0F]/g, '')
+            .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+            .replace(/\p{Extended_Pictographic}/gu, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    };
+
+    const primaryImageSrc =
+        (typeof product.image === 'string' && !isVideoAsset(product.image) ? product.image : null) ||
+        productImages.find((img) => typeof img === 'string' && !isVideoAsset(img)) ||
+        '/break_lab_logo.png';
+    const primaryImageAbsUrl = toAbsoluteAssetUrl(primaryImageSrc);
+    const canonicalProductPath = `/producto/${product.id}`;
+    const canonicalProductUrl = `${SITE_ORIGIN}${canonicalProductPath}`;
+    const cleanDescription = sanitizeSchemaText(product.description || product.subtitle || product.name);
 
     const nextYear = new Date().getFullYear() + 1;
     const priceValidUntil = `${nextYear}-12-31`;
 
+    const numericPrice = typeof currentPrice === 'number' && Number.isFinite(currentPrice) && currentPrice > 0
+        ? currentPrice
+        : null;
+    const mapNumericPrices = product.priceMap
+        ? Object.values(product.priceMap).filter((v) => typeof v === 'number' && Number.isFinite(v) && v > 0)
+        : [];
+
+    let productOffers;
+    if (numericPrice !== null) {
+        productOffers = {
+            "@type": "Offer",
+            "url": canonicalProductUrl,
+            "priceCurrency": "COP",
+            "price": numericPrice,
+            "priceValidUntil": priceValidUntil,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+                "@type": "Organization",
+                "name": "BreakLab 3D"
+            }
+        };
+    } else if (mapNumericPrices.length > 0) {
+        productOffers = {
+            "@type": "AggregateOffer",
+            "url": canonicalProductUrl,
+            "priceCurrency": "COP",
+            "lowPrice": Math.min(...mapNumericPrices),
+            "highPrice": Math.max(...mapNumericPrices),
+            "offerCount": mapNumericPrices.length,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+                "@type": "Organization",
+                "name": "BreakLab 3D"
+            }
+        };
+    } else {
+        productOffers = {
+            "@type": "Offer",
+            "url": canonicalProductUrl,
+            "priceCurrency": "COP",
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+                "@type": "Organization",
+                "name": "BreakLab 3D"
+            }
+        };
+    }
+
     const productSchema = {
-        "@context": "https://schema.org",
+        "@context": "https://schema.org/",
         "@type": "Product",
         "name": product.name,
-        "description": product.description,
-        "image": schemaImages,
+        "description": cleanDescription,
+        "image": primaryImageAbsUrl,
         "sku": product.id,
         "mpn": product.id,
         "brand": {
             "@type": "Brand",
-            "name": "BreakLab"
+            "name": "BreakLab 3D"
         },
-        "offers": {
-            "@type": "Offer",
-            "url": window.location.href,
-            "priceCurrency": "COP",
-            ...(currentPrice != null ? { "price": currentPrice, "priceValidUntil": priceValidUntil } : {}),
-            "availability": "https://schema.org/InStock",
-            "seller": {
-                "@type": "Organization",
-                "name": "BreakLab"
-            }
-        }
+        "offers": productOffers
     };
 
+    const metaDescription = cleanDescription
+        ? `${cleanDescription} Disponible en BreakLab 3D Bogotá con entrega a domicilio en Colombia.`
+        : `${product.name}. Personalización e impresión 3D de alta calidad en BreakLab 3D Bogotá.`;
+
     useSEO({
-        title: `${product.name} | BreakLab 3D Impresiones y Productos Personalizados`,
-        description: `${product.description}. Personalización e impresión 3D de alta calidad en BreakLab 3D Bogotá.`,
-        keywords: `${product.name.toLowerCase()}, comprar ${product.name.toLowerCase()}, impresiones 3d bogota, productos personalizados breaklab 3d`,
-        ogImage: product.images?.[0] || product.image,
-        schema: productSchema
+        title: `${product.name} | BreakLab 3D Bogotá`,
+        description: metaDescription,
+        keywords: `${product.name.toLowerCase()}, comprar ${product.name.toLowerCase()}, impresión 3D Bogotá, productos personalizados BreakLab 3D`,
+        ogImage: primaryImageAbsUrl,
+        ogUrl: canonicalProductUrl,
+        ogType: 'product',
+        canonical: canonicalProductPath,
+        schema: productSchema,
+        schemaId: 'jsonld-product-schema'
     });
 
     useEffect(() => {

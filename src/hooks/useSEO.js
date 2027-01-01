@@ -12,9 +12,13 @@ export function useSEO({
     ogDescription,
     ogImage,
     ogUrl,
+    ogType = 'website',
     canonical,
-    schema
+    schema,
+    schemaId = 'jsonld-schema'
 }) {
+    const schemaJson = schema ? JSON.stringify(schema) : null;
+
     useEffect(() => {
         const SITE_ORIGIN = 'https://breaklab3d.com';
 
@@ -49,7 +53,7 @@ export function useSEO({
 
         // 3. Open Graph (Para redes sociales y mensajería como WhatsApp e Instagram)
         const resolvedOgImage = getAbsoluteUrl(ogImage || '/break_lab_logo.png');
-        const resolvedUrl = getAbsoluteUrl(ogUrl || window.location.pathname);
+        const resolvedUrl = getAbsoluteUrl(ogUrl || canonical || window.location.pathname);
         updateOrCreateMeta('property', 'og:site_name', 'BreakLab 3D');
         updateOrCreateMeta('property', 'og:locale', 'es_CO');
         updateOrCreateMeta('property', 'og:title', ogTitle || title);
@@ -58,7 +62,7 @@ export function useSEO({
         updateOrCreateMeta('property', 'og:image:secure_url', resolvedOgImage);
         updateOrCreateMeta('property', 'og:image:alt', ogTitle || title || 'BreakLab 3D - Impresión 3D y Sublimación en Bogotá');
         updateOrCreateMeta('property', 'og:url', resolvedUrl);
-        updateOrCreateMeta('property', 'og:type', 'website');
+        updateOrCreateMeta('property', 'og:type', ogType);
 
         // 4. Twitter Cards
         updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
@@ -77,29 +81,28 @@ export function useSEO({
         }
         canonicalLink.setAttribute('href', hrefVal);
 
-        // 6. Esquema de Datos Estructurados JSON-LD
-        let schemaScript = document.getElementById('jsonld-schema');
-        if (schema) {
+        // 6. Esquema de Datos Estructurados JSON-LD (crea o actualiza sin duplicar)
+        let schemaScript = document.getElementById(schemaId);
+        if (schemaJson) {
             if (!schemaScript) {
                 schemaScript = document.createElement('script');
                 schemaScript.setAttribute('type', 'application/ld+json');
-                schemaScript.setAttribute('id', 'jsonld-schema');
+                schemaScript.setAttribute('id', schemaId);
                 document.head.appendChild(schemaScript);
             }
-            schemaScript.innerHTML = JSON.stringify(schema);
-        } else {
-            if (schemaScript) {
-                schemaScript.remove();
-            }
+            schemaScript.textContent = schemaJson;
+        } else if (schemaScript) {
+            schemaScript.remove();
         }
 
-        // Cleanup al desmontar el componente
+        // Cleanup al desmontar o cambiar de vista: elimina el script JSON-LD dinámico para no mezclarlo con LocalBusiness
         return () => {
-            // El esquema se elimina o actualiza al cambiar de ruta, pero limpiamos el script si no se provee
-            const currentSchema = document.getElementById('jsonld-schema');
-            if (currentSchema && !schema) {
-                currentSchema.remove();
+            if (schemaJson) {
+                const currentSchema = document.getElementById(schemaId);
+                if (currentSchema) {
+                    currentSchema.remove();
+                }
             }
         };
-    }, [title, description, keywords, ogTitle, ogDescription, ogImage, ogUrl, canonical, schema]);
+    }, [title, description, keywords, ogTitle, ogDescription, ogImage, ogUrl, ogType, canonical, schemaJson, schemaId]);
 }
