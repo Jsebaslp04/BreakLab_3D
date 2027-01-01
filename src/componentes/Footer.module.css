@@ -17,6 +17,7 @@
     align-items: start;
 }
 
+.col h2,
 .col h3 {
     font-family: 'Playfair Display', serif;
     color: var(--primary);
@@ -153,10 +154,10 @@
 }
 
 .whatsapp:hover {
-    background-color: #25d366;
+    background-color: #0f7a5a;
     color: white;
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    box-shadow: 0 4px 12px rgba(15, 122, 90, 0.32);
 }
 
 .facebook {

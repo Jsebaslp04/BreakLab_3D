@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.jpeg';
-import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
-import imgLlaverosMdf from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.jpeg';
+import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.webp';
+import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.webp';
+import imgLlaverosMdf from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.webp';
 
 export const LlaverosSublimados = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -67,7 +67,7 @@ export const LlaverosSublimados = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                         <h1 className={styles.title}>Llaveros Sublimados y Personalizados</h1>
                         <p className={styles.subtitle}>
@@ -83,6 +83,8 @@ export const LlaverosSublimados = () => {
                                         src={cat.image}
                                         alt={`${cat.name} sublimados personalizados en Bogotá - BreakLab 3D`}
                                         className={styles.categoryImg}
+                                        width="400"
+                                        height="400"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -92,7 +94,7 @@ export const LlaverosSublimados = () => {
                             </Link>
                         ))}
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

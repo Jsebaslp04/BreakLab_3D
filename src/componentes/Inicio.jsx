@@ -4,18 +4,18 @@ import styles from './Inicio.module.css'
 import { useSEO } from '../hooks/useSEO'
 import { getProductById, PRODUCTS_DB, breakLabLogo, formatPrice } from '../data/products'
 import { HeroPrinterAnimation } from './HeroPrinterAnimation'
-import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-personalizada-breaklab.jpeg'
-import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.jpeg'
-import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.jpeg'
-import img3 from '../assets/Swiper/vaso-frost-personalizado-mascotas.jpeg'
-import img3d from '../assets/productos_impresiones 3d.jpeg'
-import imgRegalos from '../assets/regalos-personalizados-hechos-a-mano-detalles-unicos.jpeg'
+import imgBanner3d from '../assets/Swiper/banner-promocional-impresion-3d-personalizada-breaklab.webp'
+import img1 from '../assets/Swiper/impresion-3d-personajes-videojuegos.webp'
+import img2 from '../assets/Swiper/rompecabezas-magnetico-one-piece-luffy.webp'
+import img3 from '../assets/Swiper/vaso-frost-personalizado-mascotas.webp'
+import img3d from '../assets/productos_impresiones 3d.webp'
+import imgRegalos from '../assets/regalos-personalizados-hechos-a-mano-detalles-unicos.webp'
 
 // Step icon imports
-import iconOcasion from '../assets/Images_inicio/breaklab-icono-ocasion-perfecta.jpeg'
-import iconDisena from '../assets/Images_inicio/breaklab-icono-disena-desde-cero.jpeg'
-import iconExperiencias from '../assets/Images_inicio/breaklab-icono-experiencias-tematicas.jpeg'
-import iconEnvios from '../assets/Images_inicio/breaklab-icono-envios-domicilios.jpeg'
+import iconOcasion from '../assets/Images_inicio/breaklab-icono-ocasion-perfecta.webp'
+import iconDisena from '../assets/Images_inicio/breaklab-icono-disena-desde-cero.webp'
+import iconExperiencias from '../assets/Images_inicio/breaklab-icono-experiencias-tematicas.webp'
+import iconEnvios from '../assets/Images_inicio/breaklab-icono-envios-domicilios.webp'
 
 
 export function HeroPromoBanner() {
@@ -165,7 +165,7 @@ export function Banner() {
                     style={{ transform: `translateX(${(idx - current) * 100}%)` }}
                 >
                     <Link to={slide.link} className={styles.swiper_image_link} aria-label={slide.alt || slide.title}>
-                        <img src={slide.image} alt={slide.alt} className={styles.swiper_image} loading={idx === 0 ? "eager" : "lazy"} />
+                        <img src={slide.image} alt={slide.alt} className={styles.swiper_image} width="1080" height="607" loading={idx === 0 ? "eager" : "lazy"} decoding="async" />
                     </Link>
                     {!slide.hideOverlay && (
                         <div className={styles.swiper_overlay}>
@@ -544,17 +544,17 @@ export function Inicio() {
 
                         <div className={styles.specialties_grid}>
                             <div className={styles.specialty_card}>
-                                <img src={img3d} className={styles.specialty_img} alt="Figuras coleccionables en impresión 3D PLA multicolor de anime y videojuegos en BreakLab 3D Bogotá" loading="lazy" decoding="async" />
+                                <img src={img3d} className={styles.specialty_img} alt="Figuras coleccionables en impresión 3D PLA multicolor de anime y videojuegos en BreakLab 3D Bogotá" width="538" height="720" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Coleccionables impresos en 3D</p>
                                 <p>Damos vida a tus personajes favoritos de videojuegos y anime.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={img3} className={styles.specialty_img} alt="Mugs sublimados y vasos frost personalizados en alta definición BreakLab 3D Bogotá" loading="lazy" decoding="async" />
+                                <img src={img3} className={styles.specialty_img} alt="Mugs sublimados y vasos frost personalizados en alta definición BreakLab 3D Bogotá" width="1080" height="607" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Mugs y vasos personalizados</p>
                                 <p>Diseños a tu medida con sublimación de alta definición, acabados mágicos, neón y detalles que hacen único cada producto.</p>
                             </div>
                             <div className={styles.specialty_card}>
-                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos personalizados hechos a medida en Bogotá por BreakLab 3D" loading="lazy" decoding="async" />
+                                <img src={imgRegalos} className={styles.specialty_img} alt="Regalos personalizados hechos a medida en Bogotá por BreakLab 3D" width="540" height="720" loading="lazy" decoding="async" />
                                 <p className={styles.specialty_title}>Regalos hechos a mano con alma</p>
                                 <p>Desde piezas en 3D hasta detalles personalizados que cuentan tu historia.</p>
                             </div>
@@ -657,7 +657,7 @@ export function Inicio() {
                             <div className={styles.result_celebration}>🎉 ¡Tenemos la coincidencia perfecta! 🎉</div>
                             <div className={styles.result_card}>
                                 <div className={styles.result_image_wrapper}>
-                                    <img src={finderResult.image} alt={`${finderResult.name} - Regalo personalizado recomendado por BreakLab 3D Bogotá`} className={styles.result_image} loading="lazy" decoding="async" />
+                                    <img src={finderResult.image} alt={`${finderResult.name} - Regalo personalizado recomendado por BreakLab 3D Bogotá`} className={styles.result_image} width="320" height="320" loading="lazy" decoding="async" />
                                     {finderResult.isNew && <span className={styles.new_badge}>Nuevo</span>}
                                 </div>
                                 <div className={styles.result_info}>
@@ -694,7 +694,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 1</div>
                             <div className={styles.step_icon}>
-                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Paso 1: Elige tu regalo personalizado o figura 3D en BreakLab" loading="lazy" decoding="async" />
+                                <img src={iconOcasion} className={`${styles.step_icon_img} ${styles.icon_step1}`} alt="Paso 1: Elige tu regalo personalizado o figura 3D en BreakLab" width="196" height="240" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Elige tu experiencia</p>
                             <p>Selecciona la ocasión perfecta o diseña desde cero una box o detalle, que  capture exactamente lo que quieres regalar.</p>
@@ -702,7 +702,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 2</div>
                             <div className={styles.step_icon}>
-                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Paso 2: Personaliza tu mug sublimado, rompecabezas o figura en impresión 3D PLA" loading="lazy" decoding="async" />
+                                <img src={iconDisena} className={`${styles.step_icon_img} ${styles.icon_step2}`} alt="Paso 2: Personaliza tu mug sublimado, rompecabezas o figura en impresión 3D PLA" width="196" height="240" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Hazlo único</p>
                             <p>Añade detalles con alma: fotos, recuerdos, ideas llaveros o piezas impresas en 3D. ¡Tú diriges la personalización!</p>
@@ -710,7 +710,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 3</div>
                             <div className={styles.step_icon}>
-                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Paso 3: Confirma tu pedido de productos personalizados en BreakLab 3D" loading="lazy" decoding="async" />
+                                <img src={iconExperiencias} className={`${styles.step_icon_img} ${styles.icon_step3}`} alt="Paso 3: Confirma tu pedido de productos personalizados en BreakLab 3D" width="196" height="240" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>Confirma tu pedido</p>
                             <p>Revisa tu selección, completa tus datos de envío en nuestro checkout seguro y despreocúpate.</p>
@@ -718,7 +718,7 @@ export function Inicio() {
                         <div className={styles.step_card}>
                             <div className={styles.step_badge}>Paso 4</div>
                             <div className={styles.step_icon}>
-                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Paso 4: Envíos a domicilio en Bogotá y Colombia desde BreakLab 3D" loading="lazy" decoding="async" />
+                                <img src={iconEnvios} className={`${styles.step_icon_img} ${styles.icon_step4}`} alt="Paso 4: Envíos a domicilio en Bogotá y Colombia desde BreakLab 3D" width="196" height="240" loading="lazy" decoding="async" />
                             </div>
                             <p className={styles.step_title}>¡Recibe y enamora!</p>
                             <p>Coordinamos la entrega en Bogotá y te mantenemos al tanto por WhatsApp hasta que tu sorpresa llegue a su destino.</p>
@@ -779,6 +779,8 @@ export function Inicio() {
                                                                 src={product.image}
                                                                 alt={`${product.name} - Producto personalizado BreakLab 3D Bogotá`}
                                                                 className={styles.rec_product_image}
+                                                                width="320"
+                                                                height="320"
                                                                 loading="lazy"
                                                                 decoding="async"
                                                             />

@@ -643,7 +643,7 @@
 }
 
 .cotizarWaDetailBtn {
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    background: linear-gradient(135deg, #0f7a5a 0%, #0b5e46 100%);
     color: white;
     font-size: 1.1rem;
     font-weight: 700;
@@ -655,15 +655,15 @@
     justify-content: center;
     gap: 0.6rem;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    box-shadow: 0 6px 20px rgba(15, 122, 90, 0.35);
     transition: all 0.3s ease;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .cotizarWaDetailBtn:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
-    background: linear-gradient(135deg, #2ae36f 0%, #17a090 100%);
+    box-shadow: 0 10px 25px rgba(15, 122, 90, 0.45);
+    background: linear-gradient(135deg, #128c68 0%, #0d6d51 100%);
 }
 
 .waDetailIcon {

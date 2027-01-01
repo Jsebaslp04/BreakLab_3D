@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import styles from './Informacion.module.css';
 import { useSEO } from '../hooks/useSEO';
-import nequiLogo from '../assets/metodos_pago_break_lab/metodo_pago_nequi_logo.jpg';
-import daviplataLogo from '../assets/metodos_pago_break_lab/metodo_pago_daviplata_logo.jpg';
-import bancolombiaLogo from '../assets/metodos_pago_break_lab/metodo_pago_bancolombia_logo.png';
+import nequiLogo from '../assets/metodos_pago_break_lab/metodo_pago_nequi_logo.webp';
+import daviplataLogo from '../assets/metodos_pago_break_lab/metodo_pago_daviplata_logo.webp';
+import bancolombiaLogo from '../assets/metodos_pago_break_lab/metodo_pago_bancolombia_logo.webp';
 
 const infoData = {
     'sobre-nosotros': {
@@ -117,7 +117,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={nequiLogo} alt="Pago con Nequi aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} loading="lazy" decoding="async" />
+                                        <img src={nequiLogo} alt="Pago con Nequi aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} width="240" height="126" loading="lazy" decoding="async" />
                                     </div>
                                     <h3>Nequi</h3>
                                 </div>
@@ -133,7 +133,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={daviplataLogo} alt="Pago con DaviPlata aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} loading="lazy" decoding="async" />
+                                        <img src={daviplataLogo} alt="Pago con DaviPlata aceptado en BreakLab 3D Bogotá" className={styles.payment_logo_img} width="240" height="126" loading="lazy" decoding="async" />
                                     </div>
                                     <h3>DaviPlata</h3>
                                 </div>
@@ -149,7 +149,7 @@ export function Informacion() {
                             <div className={styles.payment_card}>
                                 <div className={styles.payment_header}>
                                     <div className={styles.brand_logos}>
-                                        <img src={bancolombiaLogo} alt="Transferencia Bancolombia aceptada en BreakLab 3D Colombia" className={styles.payment_logo_img} loading="lazy" decoding="async" />
+                                        <img src={bancolombiaLogo} alt="Transferencia Bancolombia aceptada en BreakLab 3D Colombia" className={styles.payment_logo_img} width="240" height="126" loading="lazy" decoding="async" />
                                     </div>
                                     <h3>Bancolombia</h3>
                                 </div>

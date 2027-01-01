@@ -159,6 +159,7 @@
     height: 90px;
 }
 
+.emptyState h2,
 .emptyState h3 {
     font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
@@ -214,6 +215,7 @@
     text-align: left;
 }
 
+.itemInfo h2,
 .itemInfo h4 {
     margin: 0 0 0.6rem 0;
     color: var(--text-dark);
@@ -380,7 +382,7 @@
 
 .whatsappBtn {
     width: 100%;
-    background: #25d366;
+    background: #0f7a5a;
     color: white;
     border: none;
     padding: 1.5rem;
@@ -449,7 +451,8 @@
         border-radius: 14px;
     }
 
-    .itemInfo h4 {
+    .itemInfo h2,
+.itemInfo h4 {
         font-size: 1.05rem;
         margin-bottom: 0.35rem;
     }

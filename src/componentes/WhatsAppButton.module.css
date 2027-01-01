@@ -14,11 +14,11 @@
 .floating_btn {
     width: 56px;
     height: 56px;
-    background-color: #25D366;
+    background-color: #0f7a5a;
     color: white;
     border-radius: 50px;
     border: 2px solid white;
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3), 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(15, 122, 90, 0.34), 0 4px 12px rgba(0, 0, 0, 0.15);
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -38,7 +38,7 @@
     left: -4px;
     right: -4px;
     bottom: -4px;
-    border: 2px solid #25D366;
+    border: 2px solid #0f7a5a;
     border-radius: 50px;
     opacity: 0;
     animation: pulse_ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
@@ -47,8 +47,8 @@
 
 .floating_btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4), 0 6px 15px rgba(0, 0, 0, 0.2);
-    background-color: #20ba5a;
+    box-shadow: 0 12px 30px rgba(15, 122, 90, 0.42), 0 6px 15px rgba(0, 0, 0, 0.2);
+    background-color: #0b6349;
 }
 
 @media (min-width: 769px) {

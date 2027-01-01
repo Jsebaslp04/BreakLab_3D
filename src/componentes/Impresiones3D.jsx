@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
-import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
-import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
-import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
-import imgEspecialNavidad from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.jpeg';
+import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.webp';
+import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.webp';
+import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.webp';
+import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.webp';
+import imgEspecialNavidad from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.webp';
 
 export const Impresiones3D = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -56,7 +56,7 @@ export const Impresiones3D = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                         <h1 className={styles.title}>Impresiones 3D</h1>
                         <p className={styles.subtitle}>
@@ -72,6 +72,8 @@ export const Impresiones3D = () => {
                                         src={cat.image}
                                         alt={`${cat.name} en impresión 3D PLA multicolor - BreakLab 3D Bogotá`}
                                         className={styles.categoryImg}
+                                        width="400"
+                                        height="400"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -81,7 +83,7 @@ export const Impresiones3D = () => {
                             </Link>
                         ))}
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

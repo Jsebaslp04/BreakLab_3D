@@ -4,50 +4,50 @@ import styles from './CategorySidebar.module.css';
 import { getCategoryProducts } from '../data/products';
 
 // Miniaturas reales para cada categoría de los menús
-import imgDragonSet from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/set-regalo-pareja-toothless-light-fury-tazas-puzzle-corazon-spotify-chimuelo.jpeg';
-import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.jpeg';
+import imgDragonSet from '../assets/Products/Boxs/kit-regalo-personalizado-como-entrenar-a-tu-dragon-tazas-puzzle/set-regalo-pareja-toothless-light-fury-tazas-puzzle-corazon-spotify-chimuelo.webp';
+import imgBoxTematica from '../assets/Products/Boxs/Box_tematica/gelatorta-tematica-one-piece-set-regalo.webp';
 
-import imgComboAvengers from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.jpeg';
-import imgComboBatman from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.jpeg';
-import imgComboBobEsponja from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.jpeg';
-import imgComboCaballeros from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.jpeg';
-import imgComboFriends from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.jpeg';
-import imgComboLooneyTunes from '../assets/banner-combos-mugs-coleccionables-breaklab/tazas-looney-tunes-piolin-taz-coleccion-breaklab.jpeg';
-import imgComboLosSimpson from '../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.jpeg';
-import imgComboOnePiece from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.jpeg';
+import imgComboAvengers from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.webp';
+import imgComboBatman from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.webp';
+import imgComboBobEsponja from '../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.webp';
+import imgComboCaballeros from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.webp';
+import imgComboFriends from '../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.webp';
+import imgComboLooneyTunes from '../assets/banner-combos-mugs-coleccionables-breaklab/tazas-looney-tunes-piolin-taz-coleccion-breaklab.webp';
+import imgComboLosSimpson from '../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.webp';
+import imgComboOnePiece from '../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.webp';
 
-import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
-import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
-import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
-import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.jpeg';
-import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.jpeg';
-import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.jpeg';
-import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.jpeg';
-import imgLlaverosMdf from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.jpeg';
-import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.jpeg';
-import imgRompecabezasMagneticos from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.jpeg';
-import imgRompecabezasCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-circular-rick-y-morty-carton-studio.jpeg';
-import imgRompecabezasMdf from '../assets/Products/Rompecabezas/Rompecabezas MDF/rompecabezas-madera-mdf-personalizado-studio.jpeg';
-import imgRompecabezasPersonalizados from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_forma_corazon.jpeg';
-import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
-import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.jpeg';
-import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.jpeg';
-import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
-import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-dragon-ball-personalizado.jpeg';
-import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
-import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
-import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
-import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.jpeg';
-import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
+import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.webp';
+import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.webp';
+import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.webp';
+import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.webp';
+import imgLlaveros3D from '../assets/Products/Llaveros/Llaveros_impresion_3d/Llavero_3D_Promocionales_Hello_Kitty/llavero_coleccionable_hello_kitty_rosa.webp';
+import imgLlaverosAcrilicos from '../assets/Products/Llaveros/Llaveros_acrilicos_personalizados/coleccion-llaveros-acrilicos-personalizados-breaklab/breaklab-llavero-acrilico-redondo-personalizable-marmol.webp';
+import imgLlaverosMetalizados from '../assets/Products/Llaveros/Llaveros_metalizados_personalizados/llavero-rectangular-personalizado/llavero_rectangular_metalico_sublimacion_portafolio.webp';
+import imgLlaverosMdf from '../assets/Products/Llaveros/llaveros-mdf/llavero-mdf-personalizado-corazon.webp';
+import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.webp';
+import imgRompecabezasMagneticos from '../assets/Products/Rompecabezas/Rompecabezas_magneticos/Rompecabezas-one-piece-magneticos/rompecabezas-one-piece-tripulacion-piratas.webp';
+import imgRompecabezasCarton from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-circular-rick-y-morty-carton-studio.webp';
+import imgRompecabezasMdf from '../assets/Products/Rompecabezas/Rompecabezas MDF/rompecabezas-madera-mdf-personalizado-studio.webp';
+import imgRompecabezasPersonalizados from '../assets/Products/Rompecabezas/Rompecabezas de carton/rompecabezas-corazon/rompecabezas_sublimacion_forma_corazon.webp';
+import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.webp';
+import imgSoportes from '../assets/Products/Soportes_celulares_controles_play_xbox/Portacelulares_T_Rex/soporte-celular-esqueleto-dinosaurio-pla-15cm.webp';
+import imgAccesorios3D from '../assets/Products/Hogar_Break_lab/colgador-3d-huevo-frito/colgador-pared-huevo-frito-impresion-3d.webp';
+import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.webp';
+import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-dragon-ball-personalizado.webp';
+import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.webp';
+import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.webp';
+import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.webp';
+import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.webp';
+import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.webp';
 
-import imgNavidadBolasNombres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/bolas_navidad_nombres_flotantes_personalizados_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadPesebreLove from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadHuellasMascotas from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/colgantes_navidenos_huellas_mascotas_personalizados_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadJengibreMickey from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/adornos_navidad_jengibre_mickey_personalizados_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadEsferasGrinch from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/esferas_navidenas_grinch_personalizadas_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadRenos from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/figuras_navidad_renos_personalizados_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadSantaClaus from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/colgantes_navidad_santa_claus_personalizados_impresion_3d_regalo_breaklab.jpeg';
-import imgNavidadSueteres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/sueteres_navidenos_colgantes_personalizados_impresion_3d_regalo_breaklab.jpeg';
+import imgNavidadBolasNombres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/bolas_navidad_nombres_flotantes_personalizados_impresion_3d_regalo_breaklab.webp';
+import imgNavidadPesebreLove from '../assets/Seasons/Merry_christmas/recursos_pesebre_navideno_impresion_3d_regalo_breaklab/pesebre_navideno_love_impresion_3d_regalo_breaklab.webp';
+import imgNavidadHuellasMascotas from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/colgantes_navidenos_huellas_mascotas_personalizados_impresion_3d_regalo_breaklab.webp';
+import imgNavidadJengibreMickey from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/adornos_navidad_jengibre_mickey_personalizados_impresion_3d_regalo_breaklab.webp';
+import imgNavidadEsferasGrinch from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/esferas_navidenas_grinch_personalizadas_impresion_3d_regalo_breaklab.webp';
+import imgNavidadRenos from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/figuras_navidad_renos_personalizados_impresion_3d_regalo_breaklab.webp';
+import imgNavidadSantaClaus from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/colgantes_navidad_santa_claus_personalizados_impresion_3d_regalo_breaklab.webp';
+import imgNavidadSueteres from '../assets/Seasons/Merry_christmas/recursos_colgantes_navidenos_personalizados_impresion_3d_regalo_breaklab/sueteres_navidenos_colgantes_personalizados_impresion_3d_regalo_breaklab.webp';
 
 
 export const SECTION_CONFIG = {
@@ -354,10 +354,10 @@ export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose 
 
                     {/* Cabecera de la sección activa */}
                     <div className={styles.sectionHeader}>
-                        <h3 className={styles.sectionTitle}>
+                        <p className={styles.sectionTitle}>
                             <span className={styles.sectionDot} aria-hidden="true" />
                             {currentSection.title}
-                        </h3>
+                        </p>
                     </div>
 
                     {/* Lista exclusiva de categorías de ESTA sección (no saturada) */}
@@ -378,6 +378,8 @@ export function CategorySidebar({ activeCategoryId, sectionKey, isOpen, onClose 
                                                     src={item.image}
                                                     alt={`${item.label} personalizados en BreakLab 3D Bogotá`}
                                                     className={styles.categoryThumb}
+                                                    width="36"
+                                                    height="36"
                                                     loading="lazy"
                                                     decoding="async"
                                                 />

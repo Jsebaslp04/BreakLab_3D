@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import styles from './Footer.module.css'
-import logoImg from '../assets/break_lab.png'
-import whatsappIcon from '../assets/whatsapp.png'
-import facebookIcon from '../assets/facebook.png'
-import instagramIcon from '../assets/instagram.png'
-import tiktokIcon from '../assets/tiktok.png'
+import logoImg from '../assets/break_lab.webp'
+import whatsappIcon from '../assets/whatsapp.webp'
+import facebookIcon from '../assets/facebook.webp'
+import instagramIcon from '../assets/instagram.webp'
+import tiktokIcon from '../assets/tiktok.webp'
 
 export function Footer() {
     return (
@@ -12,7 +12,7 @@ export function Footer() {
             <div className={styles.footer_content}>
                 <div className={styles.col}>
                     <div className={styles.logo_container}>
-                        <img src={logoImg} alt="Logo de BreakLab 3D - Impresión 3D PLA multicolor, sublimación y regalos personalizados en Bogotá" className={styles.logo_img} loading="lazy" decoding="async" />
+                        <img src={logoImg} alt="Logo de BreakLab 3D - Impresión 3D PLA multicolor, sublimación y regalos personalizados en Bogotá" className={styles.logo_img} width="104" height="104" loading="lazy" decoding="async" />
                         <div className={styles.logo_text_wrap}>
                             <span className={styles.logo_text}>BreakLab 3D</span>
                             <span className={styles.logo_subtitle}>Impresiones y Personalizados</span>
@@ -30,7 +30,7 @@ export function Footer() {
                     </div>
                 </div>
                 <div className={styles.col}>
-                    <h3>Categorías</h3>
+                    <h2>Categorías</h2>
                     <ul>
                         <li><Link to="/Impresiones3D" className={styles.footer_link}>Impresiones 3D</Link></li>
                         <li><Link to="/Sublimacion" className={styles.footer_link}>Sublimación</Link></li>
@@ -38,7 +38,7 @@ export function Footer() {
                     </ul>
                 </div>
                 <div className={styles.col}>
-                    <h3>Información</h3>
+                    <h2>Información</h2>
                     <ul>
                         <li><Link to="/info/sobre-nosotros" className={styles.footer_link}>Sobre Nosotros</Link></li>
                         <li><Link to="/info/envios-entregas" className={styles.footer_link}>Envíos y Entregas</Link></li>
@@ -48,22 +48,22 @@ export function Footer() {
                     </ul>
                 </div>
                 <div className={styles.col}>
-                    <h3>Síguenos</h3>
+                    <h2>Síguenos</h2>
                     <div className={styles.social_container}>
                         <a href="https://wa.me/573208738961" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.whatsapp}`}>
-                            <img src={whatsappIcon} alt="WhatsApp de contacto BreakLab 3D Bogotá" className={styles.social_icon} loading="lazy" decoding="async" />
+                            <img src={whatsappIcon} alt="WhatsApp de contacto BreakLab 3D Bogotá" className={styles.social_icon} width="22" height="22" loading="lazy" decoding="async" />
                             <span>WhatsApp</span>
                         </a>
                         <a href="https://www.facebook.com/profile.php?id=61573469891570&locale=es_LA" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.facebook}`}>
-                            <img src={facebookIcon} alt="Facebook oficial BreakLab 3D Colombia" className={styles.social_icon} loading="lazy" decoding="async" />
+                            <img src={facebookIcon} alt="Facebook oficial BreakLab 3D Colombia" className={styles.social_icon} width="22" height="22" loading="lazy" decoding="async" />
                             <span>Facebook</span>
                         </a>
                         <a href="https://www.instagram.com/breaklab.colombia/" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.instagram}`}>
-                            <img src={instagramIcon} alt="Instagram @breaklab.colombia - Impresión 3D y sublimación" className={styles.social_icon} loading="lazy" decoding="async" />
+                            <img src={instagramIcon} alt="Instagram @breaklab.colombia - Impresión 3D y sublimación" className={styles.social_icon} width="22" height="22" loading="lazy" decoding="async" />
                             <span>Instagram</span>
                         </a>
                         <a href="https://www.tiktok.com/@breaklab6" target="_blank" rel="noopener noreferrer" className={`${styles.social_badge} ${styles.tiktok}`}>
-                            <img src={tiktokIcon} alt="TikTok @breaklab6 - Figuras en impresión 3D PLA" className={styles.social_icon} loading="lazy" decoding="async" />
+                            <img src={tiktokIcon} alt="TikTok @breaklab6 - Figuras en impresión 3D PLA" className={styles.social_icon} width="22" height="22" loading="lazy" decoding="async" />
                             <span>TikTok</span>
                         </a>
                     </div>

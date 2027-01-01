@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import styles from "./Menu.module.css";
-import break_lab_logo from "../assets/break_lab.png";
-import search from "../assets/search.png";
-import facebook from "../assets/facebook.png";
-import instagram from "../assets/instagram.png";
-import tiktok from "../assets/tiktok.png";
-import whatsapp from "../assets/whatsapp.png";
-import qr from "../assets/qr_scan.png";
-import carrito from "../assets/shopping_cart.png";
-import home from "../assets/home.png";
-import personalizacion from "../assets/personalizacion.png";
-import contacto from "../assets/contacto.png";
-import imgComboAvengers from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.jpeg";
-import imgComboBatman from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.jpeg";
-import imgComboBobEsponja from "../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.jpeg";
-import imgComboCaballeros from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.jpeg";
-import imgComboFriends from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.jpeg";
-import imgComboLooneyTunes from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-looney-tunes-piolin-taz-coleccion-breaklab.jpeg";
-import imgComboLosSimpson from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.jpeg";
-import imgComboOnePiece from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.jpeg";
+import break_lab_logo from "../assets/break_lab.webp";
+import search from "../assets/search.webp";
+import facebook from "../assets/facebook.webp";
+import instagram from "../assets/instagram.webp";
+import tiktok from "../assets/tiktok.webp";
+import whatsapp from "../assets/whatsapp.webp";
+import qr from "../assets/qr_scan.webp";
+import carrito from "../assets/shopping_cart.webp";
+import home from "../assets/home.webp";
+import personalizacion from "../assets/personalizacion.webp";
+import contacto from "../assets/contacto.webp";
+import imgComboAvengers from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-heroes-comic-marvel-dc-vengadores-breaklab.webp";
+import imgComboBatman from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-batman-logo-rojo-negro-the-batman-breaklab.webp";
+import imgComboBobEsponja from "../assets/Products/Combos_mugs/Combo_bob_esponja/taza-bob-esponja-patricio-pirata-grupo.webp";
+import imgComboCaballeros from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-caballeros-zodiaco-saint-seiya-coleccion-breaklab.webp";
+import imgComboFriends from "../assets/banner-combos-mugs-coleccionables-breaklab/taza-friends-central-perk-logo-coleccionable-breaklab.webp";
+import imgComboLooneyTunes from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-looney-tunes-piolin-taz-coleccion-breaklab.webp";
+import imgComboLosSimpson from "../assets/banner-combos-mugs-coleccionables-breaklab/tazas-los-simpson-familia-edicion-especial-breaklab.webp";
+import imgComboOnePiece from "../assets/banner-combos-mugs-coleccionables-breaklab/mug-one-piece-luffy-zoro-chopper-coleccionable-breaklab.webp";
 import { useCart } from "./context/CartContext";
 import { PRODUCTS_DB, imgDragonSet, imgBoxTematica, formatPrice } from "../data/products";
 
@@ -219,7 +219,7 @@ export const Menu = () => {
 
                 <Link to="/" className={styles.logoSection}>
                     <span className={styles.logoIcon}>
-                        <img src={break_lab_logo} alt="Logo de BreakLab 3D - Impresión 3D en PLA multicolor, sublimación y regalos personalizados en Bogotá" decoding="async" />
+                        <img src={break_lab_logo} alt="Logo de BreakLab 3D - Impresión 3D en PLA multicolor, sublimación y regalos personalizados en Bogotá" width="128" height="128" decoding="async" fetchPriority="high" />
                     </span>
                     <div className={styles.logoText}>
                         <strong className={styles.title}>BreakLab 3D</strong>
@@ -231,6 +231,7 @@ export const Menu = () => {
                     <input
                         type="text"
                         placeholder="Buscar productos (Navidad, Mugs, 3D, Personalizados...)"
+                        aria-label="Buscar productos en BreakLab 3D"
                         className={styles.searchInput}
                         value={searchQuery}
                         onChange={handleSearchChange}
@@ -240,8 +241,8 @@ export const Menu = () => {
                             }
                         }}
                     />
-                    <button className={styles.searchButton} aria-label="Buscar productos">
-                        <img src={search} alt="Buscar" />
+                    <button type="button" className={styles.searchButton} aria-label="Buscar productos">
+                        <img src={search} alt="Buscar" width="20" height="20" decoding="async" />
                     </button>
 
                     {searchQuery.trim().length > 0 && (
@@ -260,7 +261,7 @@ export const Menu = () => {
                                                 className={styles.searchResultItem}
                                                 onClick={handleSuggestionClick}
                                             >
-                                                <img src={product.image} alt={`${product.name} - Producto personalizado BreakLab 3D`} className={styles.searchResultImage} loading="lazy" decoding="async" />
+                                                <img src={product.image} alt={`${product.name} - Producto personalizado BreakLab 3D`} className={styles.searchResultImage} width="40" height="40" loading="lazy" decoding="async" />
                                                 <div className={styles.searchResultInfo}>
                                                     <span className={styles.searchResultName}>{product.name}</span>
                                                     <span className={styles.searchResultSubtitle}>{product.subtitle}</span>
@@ -284,16 +285,16 @@ export const Menu = () => {
 
                 <div className={styles.headerActions}>
                     <Link to="/carrito" className={`${styles.iconBtn} ${styles.cartBtn}`} aria-label={`Carrito de compras, ${cartCount} productos`}>
-                        <img src={carrito} alt="Carrito de compras BreakLab" />
+                        <img src={carrito} alt="Carrito de compras BreakLab" width="24" height="24" decoding="async" />
                         {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
                     </Link>
                 </div>
             </div>
 
-            <nav className={styles.navContainer}>
+            <nav className={styles.navContainer} aria-label="Navegación principal">
                 <div className={styles.navInner}>
                     <Link to="/" className={`${styles.navLink} ${isActive("/") ? styles.active : ""}`}>
-                        <span className={styles.navEmoji}><img src={home} alt="Inicio" /></span> Inicio
+                        <span className={styles.navEmoji}><img src={home} alt="Inicio" width="24" height="24" decoding="async" /></span> Inicio
                     </Link>
 
                     <div className={styles.dropdownContainer}>
@@ -305,7 +306,7 @@ export const Menu = () => {
                                 <div className={styles.megaGridCombos}>
                                     <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgDragonSet} alt="Kit Pareja Dragón" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgDragonSet} alt="Kit Pareja Dragón" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Kit Dragón <span className={styles.badgeNew}>Nuevo</span></span>
@@ -314,7 +315,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/box-tematica-one-piece" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgBoxTematica} alt="Boxs Temáticas" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgBoxTematica} alt="Boxs Temáticas" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Boxs Temáticas</span>
@@ -323,7 +324,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-avengers-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboAvengers} alt="Pack Avengers" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboAvengers} alt="Pack Avengers" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Avengers</span>
@@ -332,7 +333,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboBatman} alt="Pack Batman" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboBatman} alt="Pack Batman" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Batman</span>
@@ -341,7 +342,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboBobEsponja} alt="Pack Bob Esponja" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboBobEsponja} alt="Pack Bob Esponja" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Bob Esponja</span>
@@ -350,7 +351,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboCaballeros} alt="Pack Caballeros" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboCaballeros} alt="Pack Caballeros" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Caballeros</span>
@@ -359,7 +360,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-friends-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboFriends} alt="Pack Friends" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboFriends} alt="Pack Friends" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Friends</span>
@@ -368,7 +369,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-looney-tunes-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboLooneyTunes} alt="Pack Looney Tunes" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboLooneyTunes} alt="Pack Looney Tunes" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Mugs Looney Tunes</span>
@@ -377,7 +378,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-los-simpson-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboLosSimpson} alt="Pack Los Simpson" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboLosSimpson} alt="Pack Los Simpson" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack Los Simpson</span>
@@ -386,7 +387,7 @@ export const Menu = () => {
                                     </Link>
                                     <Link to="/producto/combo-mugs-one-piece-completo" className={styles.megaItem}>
                                         <span className={styles.megaIconImage}>
-                                            <img src={imgComboOnePiece} alt="Pack One Piece" className={styles.megaThumb} loading="lazy" decoding="async" />
+                                            <img src={imgComboOnePiece} alt="Pack One Piece" className={styles.megaThumb} width="48" height="48" loading="lazy" decoding="async" />
                                         </span>
                                         <div className={styles.megaInfo}>
                                             <span className={styles.megaTitle}>Pack One Piece</span>
@@ -397,7 +398,7 @@ export const Menu = () => {
                                 <div className={styles.megaFeaturedCombos}>
                                     <div className={styles.featuredContent}>
                                         <span className={styles.featuredEmoji}>⚡</span>
-                                        <h4 className={styles.featuredTitle}>Packs Fan</h4>
+                                        <p className={styles.featuredTitle}>Packs Fan</p>
                                         <p className={styles.featuredText}>Tus personajes y series favoritos en tazas y cajas sorpresa especiales.</p>
                                         <Link to="/Combos" className={styles.featuredBtn}>Ver Todos →</Link>
                                     </div>
@@ -423,7 +424,7 @@ export const Menu = () => {
                                 <div className={styles.megaFeaturedPersonalizamos}>
                                     <div className={styles.featuredContent}>
                                         <span className={styles.featuredEmoji}>🖨️</span>
-                                        <h4 className={styles.featuredTitle}>Taller 3D</h4>
+                                        <p className={styles.featuredTitle}>Taller 3D</p>
                                         <p className={styles.featuredText}>Piezas coleccionables y funcionales impresas en 3D con acabado de precisión.</p>
                                         <Link to="/Impresiones3D" className={styles.featuredBtn}>Ver Todo 3D →</Link>
                                     </div>
@@ -434,7 +435,7 @@ export const Menu = () => {
 
                     <div className={styles.dropdownContainer}>
                         <Link to="/Sublimacion" className={`${styles.navLink} ${isSublimacionActive ? styles.active : ""}`}>
-                            <span className={styles.navEmoji}><img src={personalizacion} alt="Sublimación y personalizados" /></span> Sublimación <span className={styles.arrowIcon}>▼</span>
+                            <span className={styles.navEmoji}><img src={personalizacion} alt="Sublimación y personalizados" width="24" height="24" decoding="async" /></span> Sublimación <span className={styles.arrowIcon}>▼</span>
                         </Link>
                         <div className={`${styles.dropdownMenu} ${styles.megaMenuPersonalizamos}`}>
                             <div className={styles.megaContainer}>
@@ -455,7 +456,7 @@ export const Menu = () => {
                                 <div className={styles.megaFeaturedPersonalizamos}>
                                     <div className={styles.featuredContent}>
                                         <span className={styles.featuredEmoji}>✨</span>
-                                        <h4 className={styles.featuredTitle}>Sublimación HD</h4>
+                                        <p className={styles.featuredTitle}>Sublimación HD</p>
                                         <p className={styles.featuredText}>Estampamos tus fotos, diseños y frases con colores vivos y duraderos.</p>
                                         <Link to="/Sublimacion" className={styles.featuredBtn}>Explorar Sublimación →</Link>
                                     </div>
@@ -465,7 +466,7 @@ export const Menu = () => {
                     </div>
 
                     <Link to="/Contacto" className={`${styles.navLink} ${isActive("/Contacto") ? styles.active : ""}`}>
-                        <span className={styles.navEmoji}><img src={contacto} alt="Formulario de contacto" /></span> Contacto
+                        <span className={styles.navEmoji}><img src={contacto} alt="Formulario de contacto" width="24" height="24" decoding="async" /></span> Contacto
                     </Link>
                 </div>
             </nav>
@@ -479,56 +480,56 @@ export const Menu = () => {
                             ✕
                         </button>
                     </div>
-                    <nav className={styles.drawerNav}>
+                    <nav className={styles.drawerNav} aria-label="Menú móvil">
                         <Link to="/" className={`${styles.drawerLink} ${isActive("/") ? styles.drawerLinkActive : ""}`} onClick={() => setIsMenuOpen(false)}>
                             🏠 Inicio
                         </Link>
 
                         <div className={styles.drawerSection}>
-                            <div className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('combos')}>
+                            <button type="button" className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('combos')} aria-expanded={drawerSections.combos}>
                                 <span className={styles.drawerSectionTitle}>☕ Packs</span>
-                                <span className={`${styles.drawerChevron} ${drawerSections.combos ? styles.chevronOpen : ""}`}>▼</span>
-                            </div>
+                                <span className={`${styles.drawerChevron} ${drawerSections.combos ? styles.chevronOpen : ""}`} aria-hidden="true">▼</span>
+                            </button>
                             <div className={`${styles.drawerSubLinks} ${drawerSections.combos ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Combos" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todos los Packs →</Link>
                                 <Link to="/producto/kit-regalo-como-entrenar-a-tu-dragon" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgDragonSet} alt="Kit Pareja Dragón con mugs sublimados y rompecabezas magnético" className={styles.drawerThumb} loading="lazy" decoding="async" /> Kit Pareja Dragón
+                                    <img src={imgDragonSet} alt="Kit Pareja Dragón con mugs sublimados y rompecabezas magnético" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Kit Pareja Dragón
                                 </Link>
                                 <Link to="/producto/box-tematica-one-piece" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgBoxTematica} alt="Boxs Temáticas personalizadas BreakLab 3D Bogotá" className={styles.drawerThumb} loading="lazy" decoding="async" /> Boxs Temáticas
+                                    <img src={imgBoxTematica} alt="Boxs Temáticas personalizadas BreakLab 3D Bogotá" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Boxs Temáticas
                                 </Link>
                                 <Link to="/producto/combo-avengers-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboAvengers} alt="Pack de mugs sublimados Avengers Marvel BreakLab 3D" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Avengers
+                                    <img src={imgComboAvengers} alt="Pack de mugs sublimados Avengers Marvel BreakLab 3D" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Avengers
                                 </Link>
                                 <Link to="/producto/combo-batman-the-batman-rojo-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBatman} alt="Pack de mugs sublimados Batman coleccionable" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Batman
+                                    <img src={imgComboBatman} alt="Pack de mugs sublimados Batman coleccionable" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Batman
                                 </Link>
                                 <Link to="/producto/combo-bob-esponja-bob-esponja-patricio-pirata-grupo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboBobEsponja} alt="Pack de mugs sublimados Bob Esponja en cerámica" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Bob Esponja
+                                    <img src={imgComboBobEsponja} alt="Pack de mugs sublimados Bob Esponja en cerámica" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Bob Esponja
                                 </Link>
                                 <Link to="/producto/combo-caballeros-del-zodiaco-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboCaballeros} alt="Pack de mugs sublimados Caballeros del Zodíaco" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Caballeros
+                                    <img src={imgComboCaballeros} alt="Pack de mugs sublimados Caballeros del Zodíaco" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Caballeros
                                 </Link>
                                 <Link to="/producto/combo-friends-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboFriends} alt="Pack de mugs sublimados serie Friends" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Friends
+                                    <img src={imgComboFriends} alt="Pack de mugs sublimados serie Friends" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Friends
                                 </Link>
                                 <Link to="/producto/combo-looney-tunes-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLooneyTunes} alt="Mugs sublimados coleccionables Looney Tunes" className={styles.drawerThumb} loading="lazy" decoding="async" /> Mugs Looney Tunes
+                                    <img src={imgComboLooneyTunes} alt="Mugs sublimados coleccionables Looney Tunes" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Mugs Looney Tunes
                                 </Link>
                                 <Link to="/producto/combo-los-simpson-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboLosSimpson} alt="Pack de mugs sublimados Los Simpson" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack Los Simpson
+                                    <img src={imgComboLosSimpson} alt="Pack de mugs sublimados Los Simpson" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack Los Simpson
                                 </Link>
                                 <Link to="/producto/combo-mugs-one-piece-completo" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>
-                                    <img src={imgComboOnePiece} alt="Pack de mugs sublimados One Piece coleccionable" className={styles.drawerThumb} loading="lazy" decoding="async" /> Pack One Piece
+                                    <img src={imgComboOnePiece} alt="Pack de mugs sublimados One Piece coleccionable" className={styles.drawerThumb} width="28" height="28" loading="lazy" decoding="async" /> Pack One Piece
                                 </Link>
                             </div>
                         </div>
 
                         <div className={styles.drawerSection}>
-                            <div className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('impresiones3d')}>
+                            <button type="button" className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('impresiones3d')} aria-expanded={drawerSections.impresiones3d}>
                                 <span className={styles.drawerSectionTitle}>🖨️ Impresiones 3D</span>
-                                <span className={`${styles.drawerChevron} ${drawerSections.impresiones3d ? styles.chevronOpen : ""}`}>▼</span>
-                            </div>
+                                <span className={`${styles.drawerChevron} ${drawerSections.impresiones3d ? styles.chevronOpen : ""}`} aria-hidden="true">▼</span>
+                            </button>
                             <div className={`${styles.drawerSubLinks} ${drawerSections.impresiones3d ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Impresiones3D" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todo Impresión 3D →</Link>
                                 <Link to="/categoria/figuras-3d" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>🤖 Figuras 3D</Link>
@@ -540,10 +541,10 @@ export const Menu = () => {
                         </div>
 
                         <div className={styles.drawerSection}>
-                            <div className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('sublimacion')}>
+                            <button type="button" className={styles.drawerSectionHeader} onClick={() => toggleDrawerSection('sublimacion')} aria-expanded={drawerSections.sublimacion}>
                                 <span className={styles.drawerSectionTitle}>🎨 Sublimación</span>
-                                <span className={`${styles.drawerChevron} ${drawerSections.sublimacion ? styles.chevronOpen : ""}`}>▼</span>
-                            </div>
+                                <span className={`${styles.drawerChevron} ${drawerSections.sublimacion ? styles.chevronOpen : ""}`} aria-hidden="true">▼</span>
+                            </button>
                             <div className={`${styles.drawerSubLinks} ${drawerSections.sublimacion ? styles.subLinksOpen : ""}`}>
                                 <Link to="/Sublimacion" className={styles.drawerSubLinkViewAll} onClick={() => setIsMenuOpen(false)}>Ver Todo Sublimación →</Link>
                                 <Link to="/categoria/mugs-personalizados" className={styles.drawerSubLink} onClick={() => setIsMenuOpen(false)}>☕ Mugs Personalizados</Link>

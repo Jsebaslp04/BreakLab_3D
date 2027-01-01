@@ -45,7 +45,7 @@ export const Combos = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                         <h1 className={styles.title}>Packs y Kits Coleccionables</h1>
                         <p className={styles.subtitle}>Descubre nuestros espectaculares packs temáticos de tazas, kits para pareja y cajas sorpresa. Llévate la colección completa de tus personajes favoritos o regala un detalle inolvidable.</p>
@@ -81,7 +81,7 @@ export const Combos = () => {
                             <ProductCard key={product.id} product={product} />
                         ))}
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

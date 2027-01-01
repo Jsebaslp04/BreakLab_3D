@@ -5,12 +5,12 @@ import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
 // Imágenes de categorías personalizadas
-import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
-import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
-import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.jpeg';
-import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.jpeg';
-import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.jpeg';
-import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
+import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.webp';
+import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.webp';
+import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.webp';
+import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.webp';
+import imgCatFiguras3D from '../assets/Categorias_menu/catalogo-impresiones-3d-figuras-coleccionables-geek.webp';
+import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.webp';
 
 export const Personalizamos = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -58,7 +58,7 @@ export const Personalizamos = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                 <h1 className={styles.title}>Personalizamos Tus Ideas</h1>
                 <p className={styles.subtitle}>Detalles únicos creados a tu medida. Elige la categoría y dale un toque especial y único a tus regalos.</p>
@@ -70,9 +70,12 @@ export const Personalizamos = () => {
                         <div className={styles.imageWrapper}>
                             <img 
                                 src={cat.image} 
-                                alt={`Categoría ${cat.name} BreakLab`} 
+                                alt={`${cat.name} personalizados en Bogotá - BreakLab 3D`} 
                                 className={styles.categoryImg} 
+                                width="400"
+                                height="400"
                                 loading="lazy" 
+                                decoding="async"
                             />
                         </div>
                         <h2 className={styles.cardTitle}>{cat.name}</h2>
@@ -80,7 +83,7 @@ export const Personalizamos = () => {
                     </Link>
                 ))}
             </div>
-        </main>
+        </div>
             </div>
         </div>
     );

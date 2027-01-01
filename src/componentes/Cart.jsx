@@ -63,7 +63,7 @@ export const Cart = () => {
                             <div className={styles.iconWrapper}>
                                 <span className={styles.giftIcon} aria-hidden="true">🎁</span>
                             </div>
-                            <h3>Tu carrito está vacío</h3>
+                            <h2>Tu carrito está vacío</h2>
                             <p>¡Agrega impresiones 3D, mugs, vasos o packs para empezar tu pedido!</p>
                             <div className={styles.emptyActions}>
                                 <Link to="/Impresiones3D" className={styles.continueBtn}>
@@ -104,6 +104,8 @@ export const Cart = () => {
                                                             src={item.image}
                                                             alt={`${item.name} en tu carrito de BreakLab 3D`}
                                                             className={styles.itemImage}
+                                                            width="96"
+                                                            height="96"
                                                             loading="lazy"
                                                             decoding="async"
                                                         />
@@ -124,7 +126,7 @@ export const Cart = () => {
                                                     </div>
                                                 ) : null}
                                                 <div className={styles.itemInfo}>
-                                                    <h4>{item.name}</h4>
+                                                    <h2>{item.name}</h2>
                                                     <div className={styles.itemPriceRow}>
                                                         <p className={styles.itemPrice}>${formatPrice(itemPrice)}</p>
                                                         {itemQty > 1 && (

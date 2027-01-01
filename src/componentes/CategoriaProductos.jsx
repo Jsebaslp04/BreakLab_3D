@@ -66,6 +66,8 @@ export function ProductCard({ product }) {
                                 src={activeImg}
                                 alt={`${product.name} - ${altContext} (vista ${currentIdx + 1})`}
                                 className={`${styles.productImage} ${styles.imageActive}`}
+                                width="400"
+                                height="400"
                                 loading="lazy"
                                 decoding="async"
                             />
@@ -748,7 +750,7 @@ export function CategoriaProductos() {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.categoryMainContent}>
+                <div className={styles.categoryMainContent}>
                     <h1 className={styles.categoryTitle}>{displayCategoryName}</h1>
 
             {heroBanner && (
@@ -828,7 +830,7 @@ export function CategoriaProductos() {
                     />
                 ))}
             </div>
-                </main>
+                </div>
             </div>
         </div>
     );

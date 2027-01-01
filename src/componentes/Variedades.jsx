@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-dragon-ball-personalizado.jpeg';
-import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.jpeg';
-import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.jpeg';
-import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.jpeg';
-import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.jpeg';
-import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.jpeg';
+import imgPadMouses from '../assets/Products/Variedades/Pad_mouses/pad-mouse-gamer/mouse-pad-gamer-dragon-ball-personalizado.webp';
+import imgPortarretratos from '../assets/Products/Portaretratos/porrta_retrato_luz_decorativo_marco_madera_mandalas.webp';
+import imgLamparas from '../assets/Products/Lamparas/lampara-espejo-led-forma-corazon-base-madera.webp';
+import imgRelojes from '../assets/Products/Variedades/relojes/reloj_digital_cubo_led_con_posavasos_sublimados_personalizado.webp';
+import imgCojines from '../assets/Products/Variedades/cojines-personalizados/cojin_lentejuelas_magico_personalizado_con_foto.webp';
+import imgPlacasMascotas from '../assets/Products/Variedades/Placa-mascota/placa-identificacion-perros-personalizada-panelita-studio.webp';
 
 export const Variedades = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -88,7 +88,7 @@ export const Variedades = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                         <h1 className={styles.title}>Detalles y Variedades</h1>
                         <p className={styles.subtitle}>
@@ -104,6 +104,8 @@ export const Variedades = () => {
                                         src={cat.image}
                                         alt={`${cat.name} personalizados en Bogotá - BreakLab 3D`}
                                         className={styles.categoryImg}
+                                        width="400"
+                                        height="400"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -113,7 +115,7 @@ export const Variedades = () => {
                             </Link>
                         ))}
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

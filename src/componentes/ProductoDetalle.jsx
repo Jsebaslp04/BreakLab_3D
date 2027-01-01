@@ -370,6 +370,8 @@ function ProductoDetalleContent({ id, product }) {
                                                 src={img}
                                                 alt={`${product.name} - ${is3dProduct ? 'figura en impresión 3D PLA' : 'producto personalizado BreakLab 3D'} vista ${idx + 1}`}
                                                 className={styles.thumbnailImg}
+                                                width="76"
+                                                height="76"
                                                 loading="lazy"
                                                 decoding="async"
                                             />
@@ -425,6 +427,8 @@ function ProductoDetalleContent({ id, product }) {
                                     src={productImages[safeImageIdx] || product.image}
                                     alt={`${product.name} - ${is3dProduct ? 'figura en impresión 3D PLA multicolor' : 'sublimación y regalo personalizado'} en BreakLab 3D Bogotá`}
                                     className={styles.detailImage}
+                                    width="600"
+                                    height="600"
                                     loading="eager"
                                     decoding="async"
                                     fetchPriority="high"
@@ -678,6 +682,8 @@ function ProductoDetalleContent({ id, product }) {
                                             src={sug.image}
                                             alt={`${sug.name} - Regalo personalizado sugerido en BreakLab 3D`}
                                             className={styles.sugThumb}
+                                            width="82"
+                                            height="82"
                                             loading="lazy"
                                             decoding="async"
                                         />
@@ -758,6 +764,8 @@ function ProductoDetalleContent({ id, product }) {
                                         src={item.image}
                                         alt={`${item.name} - Catálogo BreakLab 3D Bogotá`}
                                         className={styles.relatedImage}
+                                        width="280"
+                                        height="280"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -817,6 +825,8 @@ function ProductoDetalleContent({ id, product }) {
                                 src={productImages[safeLightboxIdx] || product.image}
                                 alt={`${product.name} - Vista ampliada ${safeLightboxIdx + 1} en BreakLab 3D Bogotá`}
                                 className={styles.lightboxImage}
+                                width="900"
+                                height="900"
                                 decoding="async"
                             />
                         )}

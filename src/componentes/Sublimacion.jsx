@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 import styles from './Personalizamos.module.css';
 import { useSEO } from '../hooks/useSEO';
 
-import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.jpeg';
-import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.jpeg';
-import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.jpeg';
-import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.jpeg';
-import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.jpeg';
-import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.jpeg';
+import imgCatMugs from '../assets/Categorias_menu/mugs-personalizados-con-disenos-de-personajes-y-frases.webp';
+import imgCatVasos from '../assets/Categorias_menu/vasos-de-vidrio-esmerilado-personalizados-con-disenos.webp';
+import imgCatTermos from '../assets/Products/Termos_caramanolas/botella-aluminio-infantil-tapa-silicona-animales-termo-caramanola.webp';
+import imgCatRompecabezas from '../assets/Categorias_menu/rompecabezas-personalizados-anime-y-geek-coleccion.webp';
+import imgCatLlaveros from '../assets/Categorias_menu/llaveros-personalizados-impresion-3d-coleccion-sublimado.webp';
+import imgCatVariedades from '../assets/Categorias_menu/catalogo-variedades-regalos-geek-y-originales.webp';
 
 export const Sublimacion = () => {
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
@@ -58,7 +58,7 @@ export const Sublimacion = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                         <h1 className={styles.title}>Sublimación y Personalizados</h1>
                         <p className={styles.subtitle}>
@@ -74,6 +74,8 @@ export const Sublimacion = () => {
                                         src={cat.image}
                                         alt={`${cat.name} con sublimación HD en Bogotá - BreakLab 3D`}
                                         className={styles.categoryImg}
+                                        width="400"
+                                        height="400"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -83,7 +85,7 @@ export const Sublimacion = () => {
                             </Link>
                         ))}
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

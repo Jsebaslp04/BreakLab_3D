@@ -65,7 +65,7 @@ export const Boxs = () => {
                     onClose={() => setIsMobileDrawerOpen(false)}
                 />
 
-                <main className={styles.mainContent}>
+                <div className={styles.mainContent}>
                     <div className={styles.header}>
                 <h1 className={styles.title}>Boxs y Kits Personalizados</h1>
                 <p className={styles.subtitle}>
@@ -78,7 +78,7 @@ export const Boxs = () => {
                     <Link to={`/categoria/${cat.id}`} key={cat.id} className={`${styles.card} ${cat.theme}`}>
                         {cat.badge && <span className={styles.badge}>{cat.badge}</span>}
                         <div className={styles.imageWrapper}>
-                            <img src={cat.image} alt={cat.alt} className={styles.categoryImg} loading="lazy" />
+                            <img src={cat.image} alt={cat.alt} className={styles.categoryImg} width="400" height="400" loading="lazy" decoding="async" />
                         </div>
                         <div className={styles.cardContent}>
                             <h2 className={styles.cardTitle}>{cat.name}</h2>
@@ -88,7 +88,7 @@ export const Boxs = () => {
                     </Link>
                 ))}
             </div>
-        </main>
+        </div>
             </div>
         </div>
     );

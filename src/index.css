@@ -20,7 +20,7 @@
   /* Neutral Text Colors */
   --text-dark: #3a2518;   /* Deep cocoa/charcoal for main text */
   --text-medium: #6b4e3f; /* Medium espresso for secondary text */
-  --text-light: #9e8679;  /* Warm taupe for placeholders/meta */
+  --text-light: #6e584c;  /* Accessible warm taupe (>= 5.8:1 contrast on ivory/white) */
   --text-white: #ffffff;  /* White text */
 
   /* Border / Outline */
