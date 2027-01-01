@@ -5,34 +5,85 @@ import { CategorySidebar } from './CategorySidebar';
 import { getCategoryProducts, isPackProduct, PACK_UNIT_PRICE, formatPrice } from '../data/products';
 import { useSEO } from '../hooks/useSEO';
 
-export function ProductCard({ product }) {
+export function ProductCard({ product, categoryId = '' }) {
     const isPack = isPackProduct(product);
     const [currentIdx, setCurrentIdx] = useState(0);
+    const [hasManualNav, setHasManualNav] = useState(false);
     const images = product.images && product.images.length > 0 ? product.images : [product.image];
     const hasMultipleImages = images.length > 1;
+
+    const lowerName = (product.name || '').toLowerCase();
+    const lowerId = (product.id || '').toLowerCase();
+    const lowerCat = (categoryId || '').toLowerCase();
+
+    const is3dItem =
+        lowerId !== 'box-soporte-fotografico-geometrico' &&
+        (lowerId.includes('3d') ||
+            lowerId.startsWith('figura-') ||
+            lowerId.includes('soporte') ||
+            lowerId.includes('portavasos') ||
+            lowerId.includes('imanes-') ||
+            lowerId.includes('colgador-') ||
+            lowerId.includes('lagartija') ||
+            lowerCat.includes('3d') ||
+            lowerCat === 'soportes' ||
+            lowerCat.includes('navidad'));
+
+    const isSublimacionHoverEligible =
+        !is3dItem &&
+        (lowerCat.includes('mug') ||
+            lowerCat.includes('termo') ||
+            lowerCat.includes('vaso') ||
+            lowerCat.includes('sublimacion') ||
+            lowerCat.includes('rompecabezas') ||
+            lowerCat.includes('llavero') ||
+            ['variedades', 'pad-mouses', 'portarretratos', 'lamparas', 'relojes', 'cojines', 'mascotas', 'personalizamos'].includes(lowerCat) ||
+            /\b(mug|mugs|taza|tazas|pocillo|pocillos|termo|termos|caramañola|botella|vaso|vasos|tarro)\b/.test(lowerName));
+
+    const secondPhotoIdx = images.findIndex(
+        (img, idx) => idx > 0 && typeof img === 'string' && !img.endsWith('.mp4')
+    );
+    const canHoverSwap = isSublimacionHoverEligible && secondPhotoIdx !== -1;
+
+    const handleMouseEnter = () => {
+        if (!canHoverSwap || hasManualNav) return;
+        setCurrentIdx(secondPhotoIdx);
+    };
+
+    const handleMouseLeave = () => {
+        if (!canHoverSwap) return;
+        setHasManualNav(false);
+        setCurrentIdx(0);
+    };
 
     const nextSlide = (e) => {
         e.preventDefault();
         e.stopPropagation();
+        setHasManualNav(true);
         setCurrentIdx(prev => (prev === images.length - 1 ? 0 : prev + 1));
     };
 
     const prevSlide = (e) => {
         e.preventDefault();
         e.stopPropagation();
+        setHasManualNav(true);
         setCurrentIdx(prev => (prev === 0 ? images.length - 1 : prev - 1));
     };
 
     const selectSlide = (idx, e) => {
         e.preventDefault();
         e.stopPropagation();
+        setHasManualNav(true);
         setCurrentIdx(idx);
     };
 
-
-
     return (
-        <Link to={`/producto/${product.id}`} className={`${styles.productCard} ${product.isPersonalizable ? styles.cardPersonalizable : ''}`}>
+        <Link
+            to={`/producto/${product.id}`}
+            className={`${styles.productCard} ${product.isPersonalizable ? styles.cardPersonalizable : ''}`}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+        >
             <div className={styles.cardImageWrapper}>
                 <div className={styles.sliderContainer}>
                     {(() => {
@@ -65,7 +116,7 @@ export function ProductCard({ product }) {
                                 key={currentIdx}
                                 src={activeImg}
                                 alt={`${product.name} - ${altContext} (vista ${currentIdx + 1})`}
-                                className={`${styles.productImage} ${styles.imageActive}`}
+                                className={`${styles.productImage} ${styles.imageActive} ${canHoverSwap && currentIdx > 0 ? styles.imageHoverReveal : ''}`}
                                 width="400"
                                 height="400"
                                 loading="lazy"
@@ -827,6 +878,7 @@ export function CategoriaProductos() {
                     <ProductCard
                         key={product.id}
                         product={product}
+                        categoryId={activeSubcategory}
                     />
                 ))}
             </div>

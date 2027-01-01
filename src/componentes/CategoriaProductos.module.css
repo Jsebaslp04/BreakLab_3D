@@ -158,6 +158,21 @@
     pointer-events: auto;
 }
 
+.imageHoverReveal {
+    animation: cardHoverFade 0.28s ease-out;
+}
+
+@keyframes cardHoverFade {
+    from {
+        opacity: 0.35;
+        transform: scale(1.03);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 .productCard:hover .imageActive {
     transform: scale(1.05);
 }
